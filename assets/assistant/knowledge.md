@@ -2267,4 +2267,8 @@ MINFin sits in the middle of a chain. An energy system model says what to build.
 
 **How do I get help or report a problem?** Use the Get Involved page of the MINFin website to contact the MINFin team.
 
+**What licence is MINFin under, and how do I cite it?** The licence and a recommended citation will be published with the code on GitHub. Until then, contact the MINFin team through the Get Involved page. Do not state a licence or a citation.
+
+**Can MINFin run online, without installing anything?** Not at present. It runs on the user's own computer.
+
 **Where are the equations?** On the Documentation page of the MINFin website, with a searchable glossary and a Word download.
