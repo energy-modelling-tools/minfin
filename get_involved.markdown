@@ -28,10 +28,10 @@ permalink: /contact/
  <img src="/assets/img/tools.svg" height="40" class="mb-3" alt="Issues">
  <h5>Open Issues & Requests</h5>
  <!-- CMS:section id=get_involved_open_issues_requests -->
- <p class="text-gray">Report bugs, request features, or propose enhancements via GitHub Issues.</p>
+ <p class="text-gray">Report bugs, request features, or propose enhancements. GitHub Issues will open when the code is published. Until then, please email the MINFin team.</p>
  <!-- /CMS:section -->
  <p class="mb-0">
- <a href="https://github.com/MINFinModel/MINFin-Excel/issues" target="_blank" class="btn btn-outline-primary sky-blue-accent">Go to Issues →</a>
+ <a href="mailto:hannah.luscombe@ouce.ox.ac.uk" class="btn btn-outline-primary sky-blue-accent">Email the team →</a>
  </p>
  </div>
 
@@ -59,7 +59,7 @@ permalink: /contact/
 
  <div class="github-container">
  <div class="unified-github-card text-center">
- <a href="https://github.com/MINFinModel/MINFin-Excel/tree/main?tab=readme-ov-file" target="_blank" class="github-link">
+ <a href="{{ '/minfin-python/' | relative_url }}" class="github-link">
  <svg height="80" viewBox="0 0 16 16" width="80" aria-hidden="true" class="mb-3">
  <path fill-rule="evenodd" fill="#0366d6" d="M8 0C3.58 0 0 3.58 0 8c0 
  3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 
@@ -81,7 +81,7 @@ permalink: /contact/
  <h5>How to contribute</h5>
  <!-- CMS:section id=get_involved_how_to_contribute -->
  <ul class="contribution-steps">
- <li>Fork the repository: <a href="https://github.com/MINFinModel/MINFin-Excel/tree/main?tab=readme-ov-file" target="_blank">github.com/MINFinModel/MINFin-Excel</a></li>
+ <li>Fork the repository (the code will be published on GitHub soon, see the <a href="{{ '/minfin-python/' | relative_url }}">Python page</a>)</li>
  <li>Create a feature branch and make your changes (code, templates, documentation, or case studies)</li>
  <li>Reference related Issue(s) where applicable</li>
  <li>Open a Pull Request with a clear description and screenshots where helpful</li>
