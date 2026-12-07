@@ -73,6 +73,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | What a parameter means, its unit, its sheet, what to type in which column | Parameter reference, Entry examples |
 | Existing plants, power purchase agreements priced plant by plant, contract resets | Existing plants and vintage contracts |
 | How a number is calculated, repayment, tax, objectives | How the model works, Variable reference |
+| A full worked example, or what a change does to the results | A complete small example |
 | "How do I model…" or "How do I test…" | Scenario recipes |
 | The results workbook, what a result means | Reading the results |
 | A warning, an error, "no solution", odd numbers | Messages the model prints, Troubleshooting |
@@ -993,6 +994,82 @@ Finance still owed after the last model year is counted in OBJ1 as TerminalFinan
 | Grants | GrantsLowerLimit and GrantsUpperLimit |
 
 If the limits cannot all be met, the model reports that no solution exists. The user must then loosen a limit.
+
+## A complete small example
+
+This example has been run in MINFin, so the results are the model's own. Use it to explain how inputs lead to results and what a scenario changes. Money is in million USD, output in GWh and tariffs in million USD per GWh, so 0.10 is the same as 0.10 USD per kWh.
+
+### The inputs
+
+A solar plant is built in 2026 for 100. It sells 300 GWh a year from 2027 to a distribution company under a power purchase agreement. The distribution company sells the same 300 GWh to consumers. The model runs from 2026 to 2040.
+
+| Sheet | Parameter | Row | Column | Value |
+| --- | --- | --- | --- | --- |
+| SETS | Technologies | | | Solar, Dist |
+| SETS | Currencies | | | USD |
+| SETS | Financiers | | | Bank, Sponsor |
+| SETS | Contracts | | | PPA with seller Solar and buyer Dist. Retail with seller Dist |
+| Other | BaseYear | | Time independent | 2026 |
+| Other | DiscountRate | Solar, Dist | Time independent | 0.10 |
+| Other | ExchangeRate | USD | Every year | 1 |
+| InvestmentNeed | CapitalCost | Solar, USD | 2026 | 100 |
+| NewFinancing | LoanTenor | Solar, Bank | Time independent | 10 |
+| NewFinancing | PrincipalGrace | Solar, Bank | Time independent | 2 |
+| NewFinancing | InterestGrace | Solar, Bank | Time independent | 0 |
+| NewFinancing | FinMode | Solar, Bank and Solar, Sponsor | Time independent | 1 |
+| NewFinancing | InterestRate | Solar, Bank, USD | Time independent | 0.06 |
+| NewFinancing | DebtFinancierShareLowerLimit and UpperLimit | Solar, Bank | Time independent | 0.7 and 0.7 |
+| NewFinancing | EquityFinancierShareUpperLimit | Solar, Bank | Time independent | 0 |
+| NewFinancing | EquityHoldingPeriod | Solar, Sponsor | Time independent | 20 |
+| NewFinancing | ReturnOnEquity | Solar, Sponsor, USD | Time independent | 0.12 |
+| NewFinancing | DebtFinancierShareUpperLimit | Solar, Sponsor | Time independent | 0 |
+| NewFinancing | ShortfallTolerance, SurplusTolerance | Solar, Dist | Every year | 999999999 |
+| NonOperatingRevenue | TotalOutput | Solar, Dist | 2027 to 2040 | 300 |
+| ContractedNetRevenue | ContractedOutput | Solar | 2027 to 2040 | 300 |
+| ContractedNetRevenue | ContractedOutputActivityRatio | PPA | 2027 to 2040 | 1 |
+| ContractedNetRevenue | ContractedOutputRate | PPA, USD | 2027 to 2040 | 0.10 |
+| Expenses | ContractedInputActivityRatio | PPA | 2027 to 2040 | 1 |
+| Expenses | FixedCost | Solar, USD | 2027 to 2040 | 5 |
+| MarketRevenue | MarketOutput | Dist | 2027 to 2040 | 300 |
+| MarketRevenue | MarketOutputActivityRatio | Retail | 2027 to 2040 | 1 |
+| MarketRevenue | MarketOutputRate | Retail, USD | 2027 to 2040 | 0.12 |
+
+The Bank lends only and the Sponsor invests equity only, which is why each has one of its share upper limits set to 0. The Bank's debt share is fixed at 0.7, so the Sponsor provides the remaining 0.3.
+
+### The results
+
+| Year | Solar FinancingRequirement | Solar FundingAvailability | Solar FinancingGap | What is happening |
+| --- | --- | --- | --- | --- |
+| 2026 | 7.80 | 0 | 7.80 shortfall | Interest of 4.20 and an equity return of 3.60 are due, but the plant is not yet selling |
+| 2027 | 7.80 | 25 | 17.20 surplus | Revenue of 30 minus fixed cost of 5. Principal is still in its grace period |
+| 2028 | 16.55 | 25 | 8.45 surplus | Principal of 8.75 starts. Interest 4.20, equity return 3.60 |
+| 2029 | 16.03 | 25 | 8.98 surplus | Interest falls as the loan is repaid |
+| 2035 | 12.88 | 25 | 12.13 surplus | Last year of the loan |
+| 2036 to 2040 | 3.60 | 25 | 21.40 surplus | Only the equity return remains |
+
+- Dist earns 300 × 0.12 = 36 from consumers and pays 300 × 0.10 = 30 to Solar, so its FundingAvailability is 6 a year.
+- OBJ1, the total discounted FinancingRequirement, is 97. This includes a TerminalFinancingRequirement of 4 for the equity returns due after 2040.
+- OBJ2, the total discounted shortfall, is 8. It is the 2026 shortfall.
+
+**The construction-year shortfall.** Financing costs start in the commitment year, before the plant earns anything. This is why new projects often show a shortfall in their first year. It can be covered by allowing a ShortfallTolerance in that year, by an InterestGrace period, or by a grant.
+
+### What changes in each scenario
+
+Each row changes one input from the example above.
+
+| Change | Input changed | Result |
+| --- | --- | --- |
+| Longer loan | LoanTenor 10 becomes 15 | FinancingRequirement in 2028 falls from 16.55 to 13.18. OBJ1 falls from 97 to 94. Payments continue for five more years |
+| Cheaper loan | InterestRate 0.06 becomes 0.04 | FinancingRequirement in 2028 falls to 15.15. OBJ1 falls to 90 |
+| Let MINFin choose the debt share | Debt share limits 0.7 and 0.7 become 0.5 and 0.8 | MINFin chooses 0.8 debt and 0.2 equity, because debt at 6% costs less than equity at 12%. OBJ1 falls to 95 |
+| A grant | A donor with GrantsUpperLimit 0.2 | MINFin draws a grant of 20, so CAPEX is 80. FinancingRequirement in 2028 falls to 13.24. OBJ1 falls to 78 |
+| Lower tariff | ContractedOutputRate 0.10 becomes 0.05 | Solar's FundingAvailability falls to 10. It has a shortfall of 6.55 in 2028. OBJ2 rises from 8 to 32. Dist's FundingAvailability rises to 21 |
+| Let MINFin set the tariff | Rate limits 0.02 and 0.20 in place of the fixed rate, ShortfallTolerance 0 from 2027 | MINFin sets the tariff each year to just cover Solar's costs. 0.0427 in 2027, 0.0718 in 2028, falling to 0.0287 from 2036. The gap is zero in every year from 2027 |
+| No shortfall allowed in any year | ShortfallTolerance 0 in 2026 as well | No solution. Solar has no revenue in 2026, so no tariff can cover the 7.80 |
+
+**How the tariff in the second-last row is worked out.** In 2028 Solar must pay 16.55 to its financiers and 5 in fixed cost, so it needs 21.55. Spread over 300 GWh, that is 21.55 ÷ 300 = 0.0718.
+
+**What the last row prints.** The terminal shows "solver status: infeasible", then "1 limit(s) cannot be met (total 8). Change these inputs, or the inputs behind them, and run again", then a line naming Solar, 2026, "SurplusTolerance / ShortfallTolerance (FRC1)" and "missed by 7.80". The fix is to allow a shortfall of at least 7.80 for Solar in 2026.
 
 ## Equation guide
 
