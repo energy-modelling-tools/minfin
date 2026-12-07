@@ -86,6 +86,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | "Help me set up my model", "where do I start", presenting results | Guiding a new user |
 | Transport, water, gas, cooking, hydrogen or any sector other than power | Using MINFin for other sectors |
 | Installing Python, proxies, no administrator rights, virtual environments | Installing Python in more detail |
+| What MINFin can tell a ministry, how to answer a policy question, where MINFin has been used | Policy questions MINFin can answer |
 | Excel problems, values not read, text numbers, formulas | Preparing the input workbook in Excel |
 
 ## What MINFin is
@@ -1429,6 +1430,39 @@ Check that every output, rate and cost in one technology uses the same unit. Exa
 - Some names refer to electricity, such as ForgoneOutput for curtailment. Use them only where the meaning fits, for example payments for service not delivered.
 - Public transport and water often recover only part of their costs from users. A FinancingGap is normal and shows the public support needed.
 
+## Policy questions MINFin can answer
+
+Decision-makers rarely ask about parameters. They ask questions like the ones below. For each, this section gives the runs to make and the result to read. Use it when a user asks what MINFin can tell them, or how to answer a question from their ministry.
+
+| Question | Runs to make | Result to read |
+| --- | --- | --- |
+| How big is the financing gap of our plan? | One run with today's financing mix and today's tariffs fixed, and large tolerances so it solves | 4 FinancingGap by year, technology and group. OBJ2 is the discounted total shortfall |
+| Where does the gap sit? | The same run | FinancingGap by technology and by group. Example. Is it the state utility, the IPPs, or the network? |
+| What tariff would make the sector pay its way? | Wide rate limits and ShortfallTolerance of 0 after construction | 3.1 Revenue shows the tariff MINFin chose each year. In the small example it is 0.0718 per kWh in 2028 |
+| What does a tariff freeze cost? | Two runs, one with tariffs fixed at today's level and one with tariffs chosen | The difference in OBJ2, and the gap by year in the frozen run |
+| How much does better financing save? | The standard set of runs, business as usual against optimised financing | The fall in OBJ1, and the new mix of financiers in 2.2 FinancingReqNew |
+| How much concessional finance do we need? | Runs with FinancingCeiling for the concessional financier raised in steps, with tariffs fixed | The step at which the gap closes, or the gap remaining at each step |
+| How much grant would close the gap? | Runs with GrantsUpperLimit raised in steps, with ShortfallTolerance of 0 | The smallest step at which the run solves |
+| What does a weaker currency cost? | Two runs with different ExchangeRate paths | The change in FinancingRequirement and FinancingGap in the reporting currency |
+| Should we borrow in local or foreign currency? | Runs with different currency share limits, under both a stable and a weakening ExchangeRate path | OBJ1 and the gap under each path. Local currency loans usually carry a higher rate, so they cost more if the currency holds its value, but they protect against a fall |
+| What does delay cost? | The base run and a run with investment moved later | The change in OBJ1 and in the years with a gap |
+| Is a net zero plan affordable compared with business as usual? | One run for each investment plan, with the same financing and tariff assumptions | The difference in FinancingRequirement, the incremental cost of finance, and the difference in gap |
+| What would carbon credits add? | A run with EmissionsSavings and CarbonPrice entered | The fall in the gap. Example. 100,000 tonnes at 20 a tonne adds 2 million a year |
+| Can our projects meet lenders' coverage requirements? | A run with MinimumDSCR entered | Whether it solves. If not, MINFin names the technology, years and shortfall |
+| What happens to existing debt if a coal plant closes early? | A run with the plant's OperationalStatus 0 from the closure year | The plant's FinancingRequirement after closure, which is debt still owed with no revenue |
+
+**Why grants and concessional finance need runs in steps.** MINFin always uses all the grant and cheap finance it is allowed, because they lower the cost of finance, which it minimises first. So a run with a high limit shows how much would be used, not how much is needed. To find the least needed, raise the limit in steps and note where the gap closes.
+
+**Example.** A plan has a shortfall of 30 in 2030. A grant limit of 0.1 of project cost leaves a shortfall of 12. A limit of 0.2 closes it. The grant needed lies between the two, and a run at 0.15 narrows it down.
+
+### Where MINFin has been used
+
+- **Zambia.** With Zambia's Ministry of Energy, MINFin was used to assess the financial viability of the Integrated Resource Plan and to align it with available concessional finance and tariff strategies. Training for 28 participants took place in March 2025.
+- **Ghana and Kenya.** A COP29 policy brief used MINFin to estimate the extra financing burden of net zero energy transitions and to compare ways of delivering international climate finance. https://climatecompatiblegrowth.com/wp-content/uploads/COP29_Policy_Brief_MinFin.pdf
+- **Training.** The financial modelling track at the Energy Modelling Platform (EMP-G) ran from 6 to 24 July 2026, with participants from Botswana, Cameroon, Ghana, Kenya, Türkiye, Uganda and Zambia.
+
+Do not give results or figures from these studies beyond what is written here. Point the user to the published brief, or to the MINFin team through the Get Involved page.
+
 ## Equation guide
 
 Every equation in MINFin has a label. The letters say which part of the model it belongs to. The full equations are on the Documentation page of the MINFin website, which can be searched by label.
@@ -1696,7 +1730,7 @@ A scenario is a copy of the base input file with a small number of inputs change
 | --- | --- | --- | --- |
 | Tariffs fixed at today's level | Set the rate lower limit equal to the upper limit | ContractedNetRevenue or MarketRevenue | 0.08 and 0.08 |
 | Let MINFin find the tariff needed | Widen the rate limits | ContractedNetRevenue or MarketRevenue | 0.06 and 0.12 |
-| Limit yearly tariff increases | Set RateEscalationUpperLimit | ContractedNetRevenue or MarketRevenue | 0.05 allows at most 5% a year |
+| Limit yearly tariff increases | Set RateEscalationUpperLimit. On ContractedNetRevenue this works only for a contract with a ContractLength | MarketRevenue, or ContractedNetRevenue for a vintage contract | 0.05 allows at most 5% a year |
 | No shortfalls allowed | Set ShortfallTolerance to 0 | NewFinancing | 0 |
 | Limit over-collection | Lower SurplusTolerance | NewFinancing | 50 |
 | Carbon revenue | Enter EmissionsSavings and CarbonPrice | NonOperatingRevenue | 100,000 tonnes at 20 a tonne gives 2 million |
@@ -1739,7 +1773,7 @@ A scenario is a copy of the base input file with a small number of inputs change
 | --- | --- | --- | --- |
 | Shorter or longer power purchase agreements | Change ContractLength | ContractedNetRevenue | 20 years becomes 15 |
 | Renegotiate an existing plant's tariff | Enter rate limits on that plant's row so MINFin can choose a new price | ContractedNetRevenue | Lower limit 0.06, upper limit 0.085 |
-| Indexed tariffs | Set both escalation limits to the index rate | ContractedNetRevenue | 0.02 and 0.02 for 2% a year |
+| Indexed tariffs | Set both escalation limits to the index rate. The contract needs a ContractLength, or the limits are not used | ContractedNetRevenue | 0.02 and 0.02 for 2% a year |
 | Add a capacity payment | Enter ContractedCapacityActivityRatio of 1 and a ContractedCapacityRate or its limits | ContractedNetRevenue | 150,000 per MW a year |
 | Pay generators for curtailment | Enter ForgoneOutput and ForgoneOutputRate | NonOperatingRevenue | 30 GWh at 0.05 per kWh |
 
