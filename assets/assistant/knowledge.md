@@ -1494,7 +1494,7 @@ Decision-makers rarely ask about parameters. They ask questions like the ones be
 | 0.4 | Solves. MINFin draws a grant of 40, so CAPEX is 60 |
 | 0.6 | Solves. MINFin draws all 60, so CAPEX is 40, although 40 was enough |
 
-So the grant needed is 40% of the project cost. The working is as follows. In 2028 Solar owes 0.1655 for every unit of CAPEX, which is 0.0875 principal, 0.042 interest and 0.036 equity return. With 10 available, CAPEX can be at most 10 ÷ 0.1655, which is 60.4. The "missed by" amounts show how close each step is.
+So the grant needed is about 40% of the project cost, 39.6 to be exact. The working is as follows. In 2028 Solar owes 0.1655 for every unit of CAPEX, which is 0.0875 principal, 0.042 interest and 0.036 equity return. With 10 available, CAPEX can be at most 10 ÷ 0.1655, which is 60.4. The "missed by" amounts show how close each step is.
 
 ### Where MINFin has been used
 
