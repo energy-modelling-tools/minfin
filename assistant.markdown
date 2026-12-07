@@ -15,8 +15,7 @@ permalink: /assistant/
       Ask how to get MINFin running, what a parameter means, how to set up a scenario or how to read your results.
     </p>
 
-    <!-- Replace the data-endpoint value with the address of your Cloudflare Worker. -->
-    <div id="minfin-assistant" data-endpoint="https://REPLACE-WITH-YOUR-WORKER.workers.dev"></div>
+    <div id="minfin-assistant" data-endpoint="https://minfin-assistant.hannahluscombe.workers.dev"></div>
 
     <p class="text-gray content-text-md mt-4">
       The assistant answers from the MINFin user documentation. It is free to use and has a daily limit.
