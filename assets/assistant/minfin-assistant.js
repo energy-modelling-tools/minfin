@@ -13,9 +13,26 @@
 
   var SUGGESTIONS = [
     "How do I get MINFin running?",
-    "Which way round is the exchange rate?",
+    "Where do I enter generation data?",
+    "What goes in the Time independent column?",
+    "How do I bring in results from an energy model?",
     "How do I test more concessional finance?",
     "What does a positive financing gap mean?",
+  ];
+
+  // Site pages the assistant refers to by name. They become links in its answers.
+  var SITE_BASE = (function () {
+    if (typeof document === "undefined") return "";
+    var el = document.currentScript || document.querySelector('script[src*="minfin-assistant.js"]');
+    var src = el && el.src ? el.src : "";
+    var i = src.indexOf("/assets/");
+    return i > -1 ? src.slice(0, i) : "";
+  })();
+  var PAGES = [
+    ["Get Involved page", "/contact"],
+    ["Documentation page", "/documentation/"],
+    ["Python page", "/minfin-python/"],
+    ["Learning page", "/learning_capacity/"],
   ];
 
   var ERRORS = {
@@ -51,7 +68,13 @@
       for (var j = 0; j < lines.length; j++) {
         var line = lines[j]
           .replace(/`([^`]+)`/g, "<code>$1</code>")
-          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/(^|[\s(])\*([^*\s][^*]*[^*\s]|[^*\s])\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+        if (SITE_BASE) {
+          for (var p = 0; p < PAGES.length; p++) {
+            line = line.split(PAGES[p][0]).join('<a href="' + SITE_BASE + PAGES[p][1] + '">' + PAGES[p][0] + "</a>");
+          }
+        }
         var ordered = /^\s*\d+[.)]\s+/.test(line);
         var bullet = /^\s*[-*]\s+/.test(line);
         var want = ordered ? "ol" : bullet ? "ul" : null;
@@ -102,13 +125,28 @@
     form.appendChild(input);
     form.appendChild(button);
 
+    var reset = el("button", "mfa-reset", "Start a new chat");
+    reset.type = "button";
+    reset.addEventListener("click", function () {
+      if (busy) return;
+      history = [];
+      while (log.children.length > 1) log.removeChild(log.lastChild);
+      log.appendChild(chips);
+      input.value = "";
+      input.focus();
+    });
+
     var note = el("p", "mfa-note",
       "Answers come from an AI model and can be wrong. Check them against the MINFin documentation. " +
       "Do not enter confidential data.");
 
+    var foot = el("div", "mfa-foot");
+    foot.appendChild(note);
+    foot.appendChild(reset);
+
     root.appendChild(log);
     root.appendChild(form);
-    root.appendChild(note);
+    root.appendChild(foot);
 
     function add(kind, html) {
       var m = el("div", "mfa-msg " + kind);
@@ -134,6 +172,9 @@
       input.value = "";
       setBusy(true);
       var waiting = add("mfa-bot mfa-waiting", "<p>Thinking…</p>");
+      var slow = setTimeout(function () {
+        if (waiting.parentNode) waiting.innerHTML = "<p>Still working. Answers can take up to 20 seconds…</p>";
+      }, 6000);
 
       fetch(endpoint, {
         method: "POST",
@@ -146,6 +187,7 @@
           });
         })
         .then(function (r) {
+          clearTimeout(slow);
           waiting.remove();
           if (r.ok && typeof r.data.reply === "string") {
             history.push({ role: "assistant", content: r.data.reply });
@@ -157,6 +199,7 @@
           }
         })
         .catch(function () {
+          clearTimeout(slow);
           waiting.remove();
           history.pop();
           add("mfa-error", "<p>" + ERRORS.default + "</p><p class=\"mfa-code\">Reference: could not reach the relay</p>");
