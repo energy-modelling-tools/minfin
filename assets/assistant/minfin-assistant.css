@@ -106,3 +106,16 @@
   .mfa-log { height: 380px; }
   .mfa-msg { max-width: 100%; }
 }
+
+.mfa-copy {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  color: #57606a;
+  background: transparent;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mfa-copy:hover, .mfa-copy:focus-visible { background: #f6f8fa; color: #0969da; }

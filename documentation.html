@@ -1314,6 +1314,8 @@ permalink: /documentation/
 .mf-table td:first-child { overflow-wrap: anywhere; min-width: 11em; }
 .mf-filter { width: 100%; max-width: 480px; }
 .mf-hidden { display: none; }
+.mf-ask { font-size: 0.75rem; margin-left: 0.3rem; padding: 0 0.35rem; border: 1px solid #d0d7de; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.mf-ask:hover { background: #ddf4ff; text-decoration: none; }
 </style>
 
 <script>
@@ -1342,6 +1344,28 @@ permalink: /documentation/
         if (cap && /^Table A\./.test(cap.textContent.trim())) cap.classList.toggle("mf-hidden", !any);
       });
       count.textContent = q ? shown + " matching entries" : "";
+    });
+  })();
+</script>
+<script>
+  // An "Ask" link beside each parameter and variable name opens the assistant with the question filled in.
+  (function () {
+    var tables = document.querySelectorAll(".mf-table");
+    Array.prototype.forEach.call(tables, function (table) {
+      var head = table.querySelector("thead th");
+      if (!head || head.textContent.trim() !== "Name") return;
+      Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (row) {
+        var cell = row.querySelector("td");
+        var name = cell && cell.textContent.trim();
+        if (!name || /\s/.test(name)) return;
+        var link = document.createElement("a");
+        link.className = "mf-ask";
+        link.href = "../assistant/?q=" + encodeURIComponent("What is " + name + " and how is it used in MINFin?");
+        link.textContent = "Ask";
+        link.title = "Ask the MINFin Assistant about " + name;
+        cell.appendChild(document.createTextNode(" "));
+        cell.appendChild(link);
+      });
     });
   })();
 </script>

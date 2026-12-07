@@ -13,10 +13,12 @@
 
   var SUGGESTIONS = [
     "How do I get MINFin running?",
+    "Help me set up MINFin for my country",
     "Where do I enter generation data?",
     "What goes in the Time independent column?",
-    "How do I bring in results from an energy model?",
+    "How do I model a single buyer with independent power producers?",
     "How do I test more concessional finance?",
+    "Can MINFin be used for transport or water?",
     "What does a positive financing gap mean?",
   ];
 
@@ -171,6 +173,25 @@
       return m;
     }
 
+    function addCopy(node, text) {
+      if (typeof navigator === "undefined" || !navigator.clipboard) return;
+      var copy = el("button", "mfa-copy", "Copy");
+      copy.type = "button";
+      copy.addEventListener("click", function () {
+        navigator.clipboard.writeText(text).then(function () {
+          copy.textContent = "Copied";
+          setTimeout(function () { copy.textContent = "Copy"; }, 1500);
+        }, function () {});
+      });
+      node.appendChild(copy);
+    }
+
+    // A link such as /assistant/?q=What+is+LoanTenor fills in the question, ready to send.
+    try {
+      var asked = new URLSearchParams(window.location.search).get("q");
+      if (asked) input.value = asked.slice(0, 2000);
+    } catch (e) {}
+
     function setBusy(state) {
       busy = state;
       button.disabled = state;
@@ -206,7 +227,8 @@
           waiting.remove();
           if (r.ok && typeof r.data.reply === "string") {
             history.push({ role: "assistant", content: r.data.reply });
-            add("mfa-bot", format(r.data.reply));
+            var answer = add("mfa-bot", format(r.data.reply));
+            addCopy(answer, r.data.reply);
           } else {
             history.pop();
             var code = r.data.error ? escapeHtml(String(r.data.error)) + (r.data.status ? " " + escapeHtml(String(r.data.status)) : "") : "no response from the relay";
