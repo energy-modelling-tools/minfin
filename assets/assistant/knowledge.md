@@ -1364,7 +1364,7 @@ Be clear about these when they matter to the question. Suggest a workaround wher
 - Equity earns ReturnOnEquity each year of its holding period. It is not paid from whatever cash is left over.
 - Tax losses give no refund and are not carried forward.
 - Demand does not respond to tariffs. A higher tariff does not reduce the output sold.
-- There is no uncertainty in a single run. Test risks with scenarios.
+- There is no uncertainty in a single run. MINFin knows every input path in advance and chooses the best financing for that one future. Test risks with scenarios.
 - It does not model the wider economy, public debt or the budget. The FinancingGap shows what has to be found elsewhere.
 
 ## Using MINFin for other sectors
@@ -1885,6 +1885,24 @@ A surplus in one technology does not offset a shortfall in another. The group ro
 - Where a technology has several small plants on vintage contracts, individual plant prices can look odd. Use VolumeWeightedContractedOutputRate, VolumeWeightedContractedCapacityRate and VolumeWeightedMarketOutputRate on the 3.1 Revenue sheet, which give the average price weighted by output.
 - Two runs can have the same objective values with a different mix. This means the model is indifferent between them.
 - If the terminal says a later objective could not be solved, the results are those of the stage before it.
+
+### Why did MINFin choose that?
+
+Users are often surprised by a choice in the results. MINFin minimises the cost of finance first, then shortfalls, then tariff revenue, within the limits it is given. Most surprises follow from that order.
+
+| The user asks | Answer |
+| --- | --- |
+| Why does MINFin give everything to one lender? | That lender is the cheapest. MINFin uses it up to its share limits and FinancingCeiling before turning to dearer ones. To force a spread, set lower limits or a FinancierContributionUpperLimit |
+| Why is all the grant used? | Grants lower the amount to finance, so they always lower the cost of finance. MINFin draws up to GrantsUpperLimit and GrantsCeiling. To test a smaller grant, lower the limits |
+| Why did it choose equity when debt is cheaper? | A limit forces it. Usually GearingUpperLimit, a debt share upper limit, a FinancingCeiling that has run out, or MinimumDSCR, which more debt would break |
+| Why does the tariff jump from year to year? | With wide rate limits and no shortfall allowed, MINFin sets each year's tariff to just cover that year's costs, which change as loans are repaid. In the small example it goes from 0.0427 in 2027 to 0.0718 in 2028. To smooth it, add escalation limits on MarketRevenue, or use a vintage contract with a ContractLength |
+| Why is the tariff at its lower limit with a surplus? | MINFin lowers tariffs as far as the limits allow. If the lower limit still gives a surplus, the limit is what keeps the tariff up |
+| Why does it borrow in dollars when our revenue is in local currency? | MINFin compares costs along the ExchangeRate path entered. If the dollar rate is lower even after the expected fall in the local currency, dollars are cheaper. It does not add a margin for the risk that the currency falls faster. Test that with a weaker ExchangeRate path, or limit the dollar share |
+| Why is there a gap in the first year when nothing is built yet? | Interest and equity returns start in the commitment year, before the plant earns anything. Allow a ShortfallTolerance in that year, add InterestGrace, or use a grant |
+| Why is OBJ1 higher than the sum of FinancingRequirement over the years? | OBJ1 also counts TerminalFinancingRequirement, the payments still due after the last model year, and all values are discounted to BaseYear |
+| Why do two runs give the same OBJ1 with a different mix? | The mixes cost the same, so MINFin has no reason to prefer one. Either is a valid answer |
+
+**Perfect foresight.** MINFin knows every input path in advance, such as exchange rates, rates and output. It chooses the financing that is best for that one future. It does not hedge against futures that differ from the inputs. Scenarios are the way to test other futures.
 
 ## Messages the model prints
 
