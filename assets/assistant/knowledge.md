@@ -1340,7 +1340,7 @@ These are illustrations only. FinTrack and FinCoRE give sources and estimates fo
 | Indexation | The price rises each year with inflation or another index | Both escalation limits equal to the index. Example. 0.02 and 0.02 for 2% a year |
 | Currency hedging and local currency lending | Borrowing in the currency of revenue removes currency risk, usually at a higher rate | A local currency financier, or DebtCurrencyShareLowerLimit on the local currency. Compare the higher rate with the currency risk avoided |
 | Guarantees and other de-risking | A third party covers some risks, so lenders charge less | Not an input in itself. Represent the effect as a lower InterestRate or a longer LoanTenor in a scenario |
-| Early retirement of a plant | A plant closes before the end of its life, often a coal plant in a transition plan | OperationalStatus 0 from the closure year, with output and costs removed. Its existing loans still fall due, which shows the stranded debt |
+| Early retirement of a plant | A plant closes before the end of its life, often a coal plant in a transition plan | The plant's own OperationalLife ends in the closure year, with output, Capacity and costs set to 0 from then. Its existing loans still fall due, which shows the stranded debt. See the worked example below |
 
 ### Worked example of currency risk
 
@@ -1355,6 +1355,23 @@ This was run in MINFin, using "A complete small example" with two currencies. Th
 **What this shows.** The currency of the contract decides who carries the currency risk. With a dollar PPA the buyer carries it, which is common in single-buyer markets and often ends up with the state. With a local currency PPA the producer carries it, so lenders will ask for higher returns or more local currency debt.
 
 **How the inputs were entered.** ExchangeRate for KES on the Other sheet, in every year column, falling by 3% a year from 0.0077. MarketOutputRate for Retail in the KES row. The USD lender and investor have DebtCurrencyShareUpperLimit and EquityCurrencyShareUpperLimit of 0 in the KES row, so they lend only in USD.
+
+### Worked example of early retirement and stranded debt
+
+This was run in MINFin. A 200 MW coal plant, built in 2020, has an existing loan of 300 at 5% over 15 years, repaid in equal principal instalments of 20 a year. It sells 1,000 GWh a year at 0.07 under a PPA, which gives 70, and costs 30 a year to run. So its FundingAvailability is 40.
+
+| Case | Inputs | Result |
+| --- | --- | --- |
+| Runs to the end of its loan | OperationalLife 40 for the technology | Debt service falls from 29 in 2026 to 21 in 2034, the last year of the loan. Revenue covers it every year with a surplus of 11 to 19 |
+| Closes in 2030 | The plant's own OperationalLife of 10 on its asset row. Output, Capacity and FixedCost 0 from 2030 | FundingAvailability is 0 from 2030, but the loan is still owed. The shortfall is 25 in 2030, falling to 21 in 2034, which totals 115. OBJ2 rises from 0 to 66 |
+
+**What this shows.** Closing a plant early stops its revenue but not its debt. The 115 is the stranded debt service that someone must pay, such as the buyer, the budget, or a transition finance package that refinances or buys out the loan.
+
+**Testing a refinancing.** Lower the loan's InterestRate or lengthen its LoanTenor on ExistingFinancing to show how a concessional refinancing changes the yearly burden.
+
+**Watch for this warning.** If the plant's own OperationalLife is not shortened, MINFin warns that the vintage capacities do not add up to Capacity from the closure year. The plant's ExistingCapacity is still counted while it is within its OperationalLife.
+
+**Another common slip.** An existing plant needs an OperationalLife and a Capacity in the year columns. Without OperationalLife MINFin warns that the plant never operates, and without Capacity its output earns nothing.
 
 ### Planning and policy terms
 
@@ -1770,7 +1787,7 @@ A scenario is a copy of the base input file with a small number of inputs change
 | Delayed project | Move CapitalCost and NewCapacity to later year columns, and shift output and costs to match | InvestmentNeed and the output sheets | Spending in 2028 moves to 2030 |
 | Lower demand or lower output | Reduce TotalOutput, ContractedOutput and MarketOutput | NonOperatingRevenue, ContractedNetRevenue, MarketRevenue | 500 GWh becomes 450 GWh |
 | Higher fuel prices | Raise VariableCost | Expenses | 40 becomes 50 |
-| Early retirement of a plant | Set OperationalStatus to 0 from the retirement year, and reduce its output, capacity and costs | Expenses and the output sheets | 0 from 2035 |
+| Early retirement of a plant | Give the plant its own OperationalLife on its asset row, equal to the closure year minus the build year. Set its output, Capacity and costs to 0 from the closure year, and OperationalStatus to 0 if depreciation is entered | Expenses and the output sheets | A plant built in 2020 that closes in 2030 gets OperationalLife 10 |
 | A different investment plan | Replace the physical inputs with those of the other plan | All sheets with capacity, output and cost | Compare a least-cost plan with a net zero plan |
 
 ### Existing debt scenarios
