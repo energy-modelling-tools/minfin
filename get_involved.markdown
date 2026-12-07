@@ -97,6 +97,47 @@ permalink: /contact/
  </div>
  </div>
 
+ <!-- Section: Related tools and links -->
+ <div class="involvement-section mt-6">
+ <h3 class="section-title text-center mb-4">🔗 Related Tools and Links</h3>
+ <!-- CMS:section id=get_involved_related_links -->
+ <p class="text-center text-gray content-max-720 mx-auto">
+ MINFin works alongside other open tools from Climate Compatible Growth. An energy system model gives the investment plan.
+ FinTrack and FinCoRE help with the financing inputs.
+ </p>
+ <div class="links-grid">
+ <div class="links-col">
+ <h5>Tools that work with MINFin</h5>
+ <ul class="contribution-steps">
+ <li><a href="https://energy-modelling-tools.github.io/fintrack" target="_blank" rel="noopener">FinTrack</a>, the Climate Finance Tracker. Concessional finance sources, their terms and likely allocations.</li>
+ <li><a href="https://wacc-forecaster.streamlit.app/" target="_blank" rel="noopener">FinCoRE</a>, the Financing Costs for Renewables Estimator. Cost of capital by country and technology.</li>
+ <li><a href="http://www.osemosys.org" target="_blank" rel="noopener">OSeMOSYS</a>, an open energy system model that can supply the investment plan.</li>
+ <li><a href="https://climatecompatiblegrowth.com/starter-kits/" target="_blank" rel="noopener">Starter Data Kits</a>, free national datasets for energy system models.</li>
+ </ul>
+ </div>
+ <div class="links-col">
+ <h5>Climate Compatible Growth</h5>
+ <ul class="contribution-steps">
+ <li><a href="https://climatecompatiblegrowth.com" target="_blank" rel="noopener">CCG website</a></li>
+ <li><a href="https://climatecompatiblegrowth.com/international-partnerships/data-and-tools/modelling-tools-and-frameworks/" target="_blank" rel="noopener">All CCG modelling tools</a></li>
+ <li><a href="https://www.linkedin.com/company/climate-compatible-growth-ccg" target="_blank" rel="noopener">CCG on LinkedIn</a></li>
+ <li><a href="https://climatecompatiblegrowth.com/newsletter/" target="_blank" rel="noopener">CCG newsletter</a></li>
+ <li><a href="https://forum.u4ria.org" target="_blank" rel="noopener">User forum</a></li>
+ </ul>
+ </div>
+ <div class="links-col">
+ <h5>Data sources</h5>
+ <ul class="contribution-steps">
+ <li><a href="https://data.worldbank.org/indicator/PA.NUS.FCRF" target="_blank" rel="noopener">World Bank exchange rates</a></li>
+ <li><a href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">IMF World Economic Outlook</a></li>
+ <li><a href="https://www.iea.org/reports/cost-of-capital-observatory" target="_blank" rel="noopener">IEA Cost of Capital Observatory</a></li>
+ <li><a href="https://www.irena.org/costs" target="_blank" rel="noopener">IRENA technology costs</a></li>
+ </ul>
+ </div>
+ </div>
+ <!-- /CMS:section -->
+ </div>
+
  <!-- Section 3: Contact -->
  <div class="involvement-section mt-6">
  <h3 class="section-title text-center mb-3">✉️ Contact</h3>
@@ -174,6 +215,24 @@ permalink: /contact/
  color: #24292e;
  font-weight: 600;
  margin-bottom: 1rem;
+}
+
+.links-grid {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 2rem;
+ margin-top: 1.5rem;
+}
+
+.links-col {
+ flex: 1;
+ min-width: 220px;
+}
+
+.links-col h5 {
+ color: #24292e;
+ font-weight: 600;
+ margin-bottom: 0.5rem;
 }
 
 .github-container {

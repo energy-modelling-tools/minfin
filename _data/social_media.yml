@@ -1,7 +1,11 @@
 - name: GitHub
   icon: bi bi-github
-  url:   https://energy-modelling-tools.github.io/minfin/minfin-python/ 
+  url:   https://energy-modelling-tools.github.io/minfin/minfin-python/
 
+- name: Climate Compatible Growth
+  icon: bi bi-globe
+  url: https://climatecompatiblegrowth.com
 
-
-
+- name: LinkedIn
+  icon: bi bi-linkedin
+  url: https://www.linkedin.com/company/climate-compatible-growth-ccg

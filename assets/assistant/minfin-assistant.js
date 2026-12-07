@@ -66,7 +66,21 @@
       var lines = blocks[i].split("\n");
       var list = null;
       for (var j = 0; j < lines.length; j++) {
+        var links = [];
+        var keep = function (url, label) {
+          var tail = "";
+          var m = /[.,;:!?]+$/.exec(url);
+          if (m) { tail = m[0]; url = url.slice(0, -tail.length); }
+          links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + (label || url) + "</a>");
+          return "\u0001" + (links.length - 1) + "\u0001" + tail;
+        };
         var line = lines[j]
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) { return keep(url, label); })
+          .replace(/https?:\/\/[^\s<>()`*]+/g, function (url) { return keep(url); })
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (addr) {
+            links.push('<a href="mailto:' + addr + '">' + addr + "</a>");
+            return "\u0001" + (links.length - 1) + "\u0001";
+          })
           .replace(/`([^`]+)`/g, "<code>$1</code>")
           .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
           .replace(/(^|[\s(])\*([^*\s][^*]*[^*\s]|[^*\s])\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
@@ -75,6 +89,7 @@
             line = line.split(PAGES[p][0]).join('<a href="' + SITE_BASE + PAGES[p][1] + '">' + PAGES[p][0] + "</a>");
           }
         }
+        line = line.replace(/\u0001(\d+)\u0001/g, function (_, n) { return links[+n]; });
         var ordered = /^\s*\d+[.)]\s+/.test(line);
         var bullet = /^\s*[-*]\s+/.test(line);
         var want = ordered ? "ol" : bullet ? "ul" : null;
