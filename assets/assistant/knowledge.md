@@ -1342,6 +1342,20 @@ These are illustrations only. FinTrack and FinCoRE give sources and estimates fo
 | Guarantees and other de-risking | A third party covers some risks, so lenders charge less | Not an input in itself. Represent the effect as a lower InterestRate or a longer LoanTenor in a scenario |
 | Early retirement of a plant | A plant closes before the end of its life, often a coal plant in a transition plan | OperationalStatus 0 from the closure year, with output and costs removed. Its existing loans still fall due, which shows the stranded debt |
 
+### Worked example of currency risk
+
+This was run in MINFin, using "A complete small example" with two currencies. The reporting currency is USD. KES starts at an ExchangeRate of 0.0077, so 1 KES is worth 0.0077 USD. Solar's loan and equity are in USD. Dist sells 300 GWh to consumers at 15.6 KES per kWh, which is 4,680 million KES, worth 36.04 million USD at 0.0077.
+
+| Case | Who carries the risk | Result |
+| --- | --- | --- |
+| Dollar PPA at 0.10 USD, KES stable | Nobody yet | Dist earns 36.04 and pays 30, so its FundingAvailability is 6.04 every year. OBJ2 is 8 |
+| Dollar PPA at 0.10 USD, KES falls 3% a year | Dist, the buyer. It earns KES but pays USD | Dist's FundingAvailability falls to 4.95 in 2027, 0.95 in 2031 and a shortfall of 3.43 in 2036. Solar is unaffected. OBJ2 rises from 8 to 18 |
+| KES PPA at 13 KES per kWh, KES falls 3% a year | Solar, the IPP. It earns KES but owes USD | Solar's FundingAvailability falls from 24.13 in 2027 to 17.14 in 2036. It still covers its USD debt in this example, so OBJ2 stays at 8. Dist is protected |
+
+**What this shows.** The currency of the contract decides who carries the currency risk. With a dollar PPA the buyer carries it, which is common in single-buyer markets and often ends up with the state. With a local currency PPA the producer carries it, so lenders will ask for higher returns or more local currency debt.
+
+**How the inputs were entered.** ExchangeRate for KES on the Other sheet, in every year column, falling by 3% a year from 0.0077. MarketOutputRate for Retail in the KES row. The USD lender and investor have DebtCurrencyShareUpperLimit and EquityCurrencyShareUpperLimit of 0 in the KES row, so they lend only in USD.
+
 ### Planning and policy terms
 
 | Term | Plain meaning | Link to MINFin |
