@@ -85,6 +85,8 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | How power sectors are organised, regulated or financed, and how to set that up | Power sector structures and how to represent them in MINFin |
 | "Help me set up my model", "where do I start", presenting results | Guiding a new user |
 | Transport, water, gas, cooking, hydrogen or any sector other than power | Using MINFin for other sectors |
+| Installing Python, proxies, no administrator rights, virtual environments | Installing Python in more detail |
+| Excel problems, values not read, text numbers, formulas | Preparing the input workbook in Excel |
 
 ## What MINFin is
 
@@ -342,6 +344,93 @@ A national model with 17 technologies and a horizon to 2070 takes about two minu
 | `Other!BaseYear is empty` | BaseYear is blank on the Other sheet | Enter the first model year in BaseYear |
 | `FileNotFoundError` naming the workbook | The terminal is in a different folder from the input file | Move into the folder holding the file, or give the full path in quotation marks |
 | Changes to the input file have no effect | The workbook was not saved, or is still open | Save and close the workbook before running |
+
+## Installing Python in more detail
+
+Many users of MINFin work on government or university laptops. These often have no administrator rights, a network proxy, or both. Use this section when the basic steps in "Getting set up" do not work.
+
+### Checking what is already installed
+
+Open a terminal and type `python --version`. On Mac or Linux also try `python3 --version`. Python 3.10 or newer is recommended. If a version number appears, Python is installed. Then type `pip --version` (or `pip3 --version`) to check the package installer.
+
+**Opening a terminal.** On Windows, press the Windows key, type "cmd" and open Command Prompt. On Mac, press Cmd and Space, type "Terminal" and press Enter. To move into a folder, type `cd` followed by a space, then drag the folder into the window and press Enter.
+
+### Installing without administrator rights
+
+| System | What to do |
+| --- | --- |
+| Windows | The installer from python.org can install for the current user only. Untick "Install for all users" and tick "Add Python to PATH". No administrator rights are needed |
+| Windows, if the installer is blocked | Install Python from the Microsoft Store, which does not need administrator rights on most machines. Or ask IT to install Python 3.12 |
+| Mac | The installer from python.org usually needs an administrator password. Without one, install Miniconda for the current user only, then use its Python |
+| Any system | Miniconda or Anaconda can be installed in the user's own folder. Then run `conda create -n minfin python=3.12`, `conda activate minfin` and `pip install -r requirements.txt` |
+
+### Keeping MINFin's packages separate
+
+A virtual environment keeps MINFin's packages apart from other Python work, which avoids clashes.
+
+1. In the MINFin folder, run `python -m venv .venv`.
+2. Activate it. On Windows run `.venv\Scripts\activate`. On Mac or Linux run `source .venv/bin/activate`.
+3. Run `pip install -r requirements.txt`.
+4. Activate the environment again each time a new terminal is opened, before running MINFin.
+
+### Behind a proxy or firewall
+
+| What the user sees | What to do |
+| --- | --- |
+| `pip` hangs, or reports a connection timeout or "Could not find a version that satisfies the requirement" | The network is blocking access. Ask IT for the proxy address, then run `pip install --proxy http://proxy.address:port -r requirements.txt` |
+| An SSL or certificate error | The network inspects secure traffic. Ask IT to allow pypi.org and files.pythonhosted.org, or for the certificate to use with `pip --cert` |
+| No internet at all on the work machine | On a machine with internet, run `pip download -r requirements.txt -d packages`. Copy the "packages" folder across, then run `pip install --no-index --find-links packages -r requirements.txt`. Both machines need the same operating system and Python version |
+
+### Other setup problems
+
+| What the user sees | Likely cause | Fix |
+| --- | --- | --- |
+| Windows says "running scripts is disabled on this system" when activating a virtual environment in PowerShell | PowerShell blocks scripts by default | Use Command Prompt instead of PowerShell, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| Typing `python` opens the Microsoft Store | Windows has a shortcut in place of real Python | Install Python, or turn off the "App execution aliases" for python in Windows settings |
+| `pip install` works but `python minfin_opt.py` still says a module is missing | pip installed into a different Python | Use `python -m pip install -r requirements.txt` so pip and Python match |
+| `PermissionError` when writing the results | The results workbook is open in Excel, or the folder is read-only or synced by OneDrive | Close the results workbook, or write to another folder with `--output` |
+| The run is very slow | A large model, or a laptop with little memory | Shorten the horizon with `--last-year`, or group similar technologies |
+| Using Jupyter or VS Code | Either works | Run the same command in the terminal inside VS Code, or in a Jupyter cell starting with `!` |
+
+## Preparing the input workbook in Excel
+
+### How MINFin reads cells
+
+MINFin reads only numbers. Anything else in a number cell is treated as blank, without a warning.
+
+| What is in the cell | How MINFin reads it |
+| --- | --- |
+| A number, such as 0.06 | 0.06 |
+| A percentage formatted as a percentage, such as 6% | 0.06, because Excel stores it as 0.06 |
+| Text that looks like a number, such as '0.06 or "6%" typed as text | Blank |
+| A formula, such as =B5*1.02 | The value Excel last calculated and saved |
+| An error, such as #N/A or #REF! | Blank |
+| A space or an empty string | Blank |
+
+**Why this matters.** A rate stored as text is read as blank. For a financing term, the run stops and names the missing value. For other inputs it silently becomes 0 or no limit. Example. A FixedCost of "5" stored as text is read as blank, so the technology looks 5 a year richer than it is.
+
+**How to find text numbers.** In Excel, cells holding numbers as text usually show a small green triangle in the corner and are aligned left. Select them, click the warning sign and choose "Convert to Number".
+
+### Formulas and links
+
+- Formulas are fine, as long as the workbook is saved in Excel or LibreOffice before running. MINFin reads the saved values.
+- A workbook built or changed by a script, without being opened and saved in Excel, has no saved values for its formulas. MINFin reads them as blank. Open it in Excel and save it once.
+- Links to other workbooks keep their last saved values. Update the links and save before running.
+- Avoid merged cells, hidden rows that hold data, and extra header rows in the data sheets.
+
+### Names must match exactly
+
+- Names of technologies, financiers, currencies, contracts and assets in the data sheets must match SETS exactly. "Solar PV" and "SolarPV" are different names.
+- Spaces before or after a name are removed, but spaces inside a name are not.
+- A parameter name that is spelt wrongly is not read. MINFin prints a warning naming the sheet and listing the rows it ignored as "not in the parameter index". Check the spelling against the Parameter reference.
+
+### Building the workbook faster
+
+- Copy one complete technology's rows and change the TECHNOLOGY name, rather than typing each row.
+- Use formulas to fill year columns. Example. In 2027 type =C5*1.02 to grow a value by 2% a year, then fill right.
+- Keep a separate sheet or workbook of raw data and sources, and link to it. Note the source of each value for the write-up.
+- Save each scenario as its own copy with a clear name. Example. "Kenya Base.xlsx" and "Kenya More Concessional.xlsx".
+- Run with `--no-solve` after each large change. It checks the file in seconds.
 
 ## The input workbook
 
