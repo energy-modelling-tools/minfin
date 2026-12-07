@@ -1488,11 +1488,15 @@ Decision-makers rarely ask about parameters. They ask questions like the ones be
 
 ### Where MINFin has been used
 
-- **Zambia.** With Zambia's Ministry of Energy, MINFin was used to assess the financial viability of the Integrated Resource Plan and to align it with available concessional finance and tariff strategies. Training for 28 participants took place in March 2025.
-- **Ghana and Kenya.** A COP29 policy brief used MINFin to estimate the extra financing burden of net zero energy transitions and to compare ways of delivering international climate finance. https://climatecompatiblegrowth.com/wp-content/uploads/COP29_Policy_Brief_MinFin.pdf
+- **Zambia.** Zambia's Ministry of Energy, supported by CCG researchers, uses MINFin to assess the financial feasibility of its Integrated Resource Plan. It links OSeMOSYS results with financing assumptions to test whether the planned investment is affordable and how external finance and tariff policy can support it. In-country training for 28 participants took place in March 2025.
+- **Kenya, COP28 policy brief.** Introduced the MINFin approach of comparing the financing costs of a net zero power transition with the sector's ability to repay, with a pilot for Kenya. https://climatecompatiblegrowth.com/wp-content/uploads/Affording-the-Climate-Transition.pdf
+- **Ghana and Kenya, COP29 policy brief.** Estimated the extra financing needed for net zero power transitions compared with business as usual, and compared grants, loans, blended finance, carbon credits and debt relief. https://climatecompatiblegrowth.com/wp-content/uploads/COP29_Policy_Brief_MinFin.pdf
+- **COP30 policy brief.** Proposes using MINFin to break the global climate finance goal (the NCQG) down into country-level needs. The link is coming soon.
+- **G20, T20 South Africa commentary.** Argues that climate finance for low- and middle-income countries should focus on affordability, not only access. https://t20southafrica.org/commentaries/from-access-to-affordability-a-new-lens-on-climate-finance-for-lmics/
+- **Universities.** Used in master's teaching and dissertations at the University of Oxford and Imperial College London.
 - **Training.** The financial modelling track at the Energy Modelling Platform (EMP-G) ran from 6 to 24 July 2026, with participants from Botswana, Cameroon, Ghana, Kenya, Türkiye, Uganda and Zambia.
 
-Do not give results or figures from these studies beyond what is written here. Point the user to the published brief, or to the MINFin team through the Get Involved page.
+The results of these studies depend on their own inputs and assumptions. Do not give results or figures from them beyond what is written here. Point the user to the published documents, the Applications page of the MINFin website, or the MINFin team through the Get Involved page.
 
 ## Equation guide
 

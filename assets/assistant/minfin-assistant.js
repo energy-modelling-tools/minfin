@@ -35,6 +35,7 @@
     ["Documentation page", "/documentation/"],
     ["Python page", "/minfin-python/"],
     ["Learning page", "/learning_capacity/"],
+    ["Applications page", "/applications/"],
   ];
 
   var ERRORS = {
