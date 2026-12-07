@@ -23,6 +23,7 @@ This folder is not published with the website. It is kept here so the relay code
 | `FALLBACK_MODEL` | Text, optional | A second model to use when the first is unavailable or over its limit |
 | `REASONING_EFFORT` | Text, optional | For example `low`. Leave unset unless the provider supports it |
 | `KNOWLEDGE_BUDGET_CHARS` | Text, optional | For example `60000`. Sends only the parts of the knowledge file that match each question, about a quarter of it. Useful for workshops where many people ask at once. Leave unset to send the whole file |
+| `LOG_QUESTIONS` | Text, optional | `1` writes each question, without the visitor's address or the answer, to the Worker's logs. If turned on, add a `data-note` to the chat box saying questions are recorded anonymously |
 
 ## What the assistant knows
 

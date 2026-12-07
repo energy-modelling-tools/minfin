@@ -154,7 +154,8 @@
       input.focus();
     });
 
-    var note = el("p", "mfa-note",
+    // data-note on the page replaces this text, for example if questions are logged.
+    var note = el("p", "mfa-note", root.getAttribute("data-note") ||
       "Answers come from an AI model and can be wrong. Check them against the MINFin documentation. " +
       "Do not enter confidential data.");
 

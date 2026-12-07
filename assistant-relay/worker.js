@@ -283,6 +283,12 @@ export default {
       : null;
     if (typeof reply !== "string" || !reply.trim()) return json({ error: "empty_reply" }, 502, origin);
 
+    // Optional: log the question only, never the visitor's address, so the team can see
+    // what people ask and where the knowledge file needs more. Off unless LOG_QUESTIONS is "1".
+    if (env.LOG_QUESTIONS === "1") {
+      const last = messages[messages.length - 1].content.replace(/\s+/g, " ").slice(0, 300);
+      console.log(`question: ${last}`);
+    }
     return json({ reply: reply.trim() }, 200, origin);
   },
 };
