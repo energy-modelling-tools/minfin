@@ -1848,6 +1848,8 @@ A useful way to show what financing choices are worth is to run three files and 
 
 **Example.** Business as usual gives an OBJ1 of 1,000 and an OBJ2 of 200. Optimised financing gives 850 and 120. Better financing saves 150 in financing cost and cuts the shortfall by 80. The remaining 120 has to come from tariffs, grants or the budget.
 
+**The same three runs on the small example, run in MINFin.** With the debt share fixed at 0.7 and the PPA price fixed at 0.10, OBJ1 is 97 and OBJ2 is 8. With the debt share free between 0.5 and 0.8, MINFin chooses 0.8 debt and OBJ1 falls to 95. With the PPA price also chosen and no shortfall allowed after construction, the gap is zero from 2027 and OBJ2 is 7. The only shortfall left is 7.2 in 2026, interest of 4.8 and an equity return of 2.4 before the plant earns anything.
+
 ### Good practice for scenarios
 
 - Change one thing at a time, so the cause of a difference is clear.
