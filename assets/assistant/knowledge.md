@@ -1933,6 +1933,8 @@ Users are often surprised by a choice in the results. MINFin minimises the cost 
 | Why is OBJ1 higher than the sum of FinancingRequirement over the years? | OBJ1 also counts TerminalFinancingRequirement, the payments still due after the last model year, and all values are discounted to BaseYear |
 | Why do two runs give the same OBJ1 with a different mix? | The mixes cost the same, so MINFin has no reason to prefer one. Either is a valid answer |
 
+**Example of a coverage rule pushing out debt.** This was run in MINFin on the small example, with the debt share free between 0.5 and 0.8. Without a coverage rule MINFin chooses 0.8 debt, and the DSCR in 2028 is 1.69. With MinimumDSCR of 1.9 from 2027, MINFin cuts debt to 0.711 and raises equity to 0.289. The DSCR in 2028 is then exactly 1.9, and OBJ1 rises from 95 to 97 because equity costs more. The working is as follows. Debt service in 2028 is D ÷ 8 + 0.06 × D, which is 0.185 × D. It must be no more than 25 ÷ 1.9, which is 13.16, so D can be at most 71.1.
+
 **Perfect foresight.** MINFin knows every input path in advance, such as exchange rates, rates and output. It chooses the financing that is best for that one future. It does not hedge against futures that differ from the inputs. Scenarios are the way to test other futures.
 
 ## Messages the model prints
