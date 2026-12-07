@@ -152,13 +152,14 @@
             add("mfa-bot", format(r.data.reply));
           } else {
             history.pop();
-            add("mfa-error", "<p>" + (ERRORS[r.data.error] || ERRORS.default) + "</p>");
+            var code = r.data.error ? escapeHtml(String(r.data.error)) + (r.data.status ? " " + escapeHtml(String(r.data.status)) : "") : "no response from the relay";
+            add("mfa-error", "<p>" + (ERRORS[r.data.error] || ERRORS.default) + "</p><p class=\"mfa-code\">Reference: " + code + "</p>");
           }
         })
         .catch(function () {
           waiting.remove();
           history.pop();
-          add("mfa-error", "<p>" + ERRORS.default + "</p>");
+          add("mfa-error", "<p>" + ERRORS.default + "</p><p class=\"mfa-code\">Reference: could not reach the relay</p>");
         })
         .then(function () {
           setBusy(false);

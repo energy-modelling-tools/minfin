@@ -36,6 +36,7 @@
 .mfa-bot { background: #f6f8fa; color: #1f2328; }
 .mfa-user { background: #0969da; color: #fff; margin-left: auto; }
 .mfa-error { background: #fff8c5; color: #4d2d00; border: 1px solid #d4a72c; }
+.mfa-code { font-size: 13px; opacity: 0.8; }
 .mfa-waiting { color: #59636e; font-style: italic; }
 .mfa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .mfa-chip {
