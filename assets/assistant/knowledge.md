@@ -25,7 +25,7 @@ This file is the only source of knowledge for the MINFin assistant. The assistan
 12. Treat "what is the X", "what does X mean", "tell me about X", "X?" and "how do I enter X" as questions about the MINFin input or result called X. Answer them. Never reply that it is not covered when X matches, or nearly matches, a name in the Parameter reference, the Variable reference or the table of everyday words.
 13. If the user uses an everyday word, find the MINFin name in "Everyday words and their MINFin names" and answer about that. Say which MINFin name it is. "Tariff" is `ContractedOutputRate` or `MarketOutputRate`.
 14. If a word could match several names, answer for the most likely one and name the others in one closing sentence. Do not refuse and do not ask first unless the answers would be completely different.
-15. Assume the user means the MINFin parameter, not a real-world figure. Only when the user names a country or asks what value to use, say that MINFin has no built-in data, explain where the value is entered, and name the kind of source to use, such as loan agreements, utility accounts or published tariff schedules.
+15. Assume the user means the MINFin parameter, not a real-world figure. Only when the user names a country or asks what value to use, say that MINFin has no built-in data, say which parameter and sheet the value goes in, and name the kind of source from \"Where to find data for the inputs\". Mention FinTrack or FinCoRE where that table does. Do not suggest a number.
 
 ### Answering a question about an input
 
@@ -234,6 +234,45 @@ The table shows where standard OSeMOSYS results go. Other models have similar ou
 11. **Run.** Run the full command and read the results.
 
 **Tip for a first run.** Keep it small. Two or three technologies, one currency and two financiers are enough to learn how the inputs behave before building a full national model.
+
+### Where to find data for the inputs
+
+MINFin has no built-in country data. These are the kinds of source that hold each input.
+
+| Input | Typical sources |
+| --- | --- |
+| Capital cost, capacity, output, fuel use, operating costs | The energy system model or national plan behind the investment programme, such as an integrated resource plan |
+| Existing loans and equity | Utility annual reports and financial statements, loan agreements, the debt records of the ministry of finance, lender project databases |
+| Terms on new concessional loans and grants | Term sheets and published lending terms of development banks and climate funds. FinTrack lists concessional finance sources and their terms |
+| Terms on new commercial loans and equity | Recent comparable transactions, bank term sheets, regulator decisions on allowed returns. FinCoRE gives estimates of the cost of capital by country and technology |
+| How much each financier can provide | Country allocations and pipelines of development banks and funds, historic lending volumes |
+| Contract prices and capacity charges | Signed power purchase agreements, regulator tariff orders, utility annual reports |
+| Retail tariffs | The regulator's published tariff schedule and the utility's revenue per unit sold |
+| Network operating costs | Utility accounts |
+| Taxes, duties and subsidies | The national tax code, the revenue authority, the budget statement |
+| Exchange rates | The central bank or international statistics for past years. A projection for future years based on expected inflation differences |
+| Discount rate | The rate used in the national plan or by the planning ministry |
+| Emissions and carbon prices | The energy model's emissions results and the carbon market or tax rules that apply |
+
+When a user asks what value to use for a named country, say that MINFin has no built-in data, name the parameter and sheet where the value goes, and point to the kind of source in this table. Do not suggest a number.
+
+**Good practice.** Keep a log of where every input value came from, with the source and the date. It makes the model easier to check, update and defend.
+
+### Common first-time mistakes
+
+| Mistake | What happens | Fix |
+| --- | --- | --- |
+| Typing 8 for 8% | Rates are 100 times too high, or a warning says a value outside 0 to 1 looks like an amount | Enter 0.08 |
+| Exchange rate the wrong way round | Results are thousands of times too large or too small | Enter units of reporting currency per unit of the other currency, such as 0.00769 for KES when reporting in USD |
+| CapitalCost in the Time independent column | The technology has no commitment year and no financing | Enter it in the year columns |
+| Tolerances left blank | No solution, with every year listed as missing FRC1 | Enter large SurplusTolerance and ShortfallTolerance values for the first run |
+| Financing terms left blank | The run stops with "Blank inputs would make financing free" | Enter the terms, or set the share upper limit to 0 for options that are not wanted |
+| An existing loan's InterestRate in the Time independent column | The run stops saying there is no InterestRate | On ExistingFinancing, enter it in the commitment year column for a fixed rate |
+| A seller with no buyer row | The buyer pays nothing for what it receives | Enter ContractedInputActivityRatio or MarketInputActivityRatio on the Expenses sheet |
+| Activity ratios that do not add up to 1 | Part of the output earns nothing, or output is sold twice | Make each seller's ratios add up to 1 in every year |
+| Mixed units | Revenue is wrong by a factor of 1,000 or more | Use one unit for output everywhere, and rates per that unit |
+| No allowance for the construction year | A shortfall in the first year, or no solution if shortfalls are forbidden | Allow a ShortfallTolerance in the commitment year, or use grace periods or grants |
+| Editing a file that is still open | Changes are not picked up | Save and close the workbook before running |
 
 ## Getting set up
 
