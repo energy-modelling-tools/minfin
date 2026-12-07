@@ -1485,7 +1485,16 @@ Decision-makers rarely ask about parameters. They ask questions like the ones be
 
 **Why grants and concessional finance need runs in steps.** MINFin always uses all the grant and cheap finance it is allowed, because they lower the cost of finance, which it minimises first. So a run with a high limit shows how much would be used, not how much is needed. To find the least needed, raise the limit in steps and note where the gap closes.
 
-**Example.** A plan has a shortfall of 30 in 2030. A grant limit of 0.1 of project cost leaves a shortfall of 12. A limit of 0.2 closes it. The grant needed lies between the two, and a run at 0.15 narrows it down.
+**Example run in MINFin.** In the small example with a PPA price of 0.05, Solar earns 10 a year after costs, which is not enough. With ShortfallTolerance 0 from 2027, runs with a grant were made at four limits.
+
+| GrantsUpperLimit | Result |
+| --- | --- |
+| 0.3 | No solution. Solar misses by 1.58 in 2028 |
+| 0.39 | No solution. Solar misses by 0.10 in 2028 |
+| 0.4 | Solves. MINFin draws a grant of 40, so CAPEX is 60 |
+| 0.6 | Solves. MINFin draws all 60, so CAPEX is 40, although 40 was enough |
+
+So the grant needed is 40% of the project cost. The working is as follows. In 2028 Solar owes 0.1655 for every unit of CAPEX, which is 0.0875 principal, 0.042 interest and 0.036 equity return. With 10 available, CAPEX can be at most 10 ÷ 0.1655, which is 60.4. The "missed by" amounts show how close each step is.
 
 ### Where MINFin has been used
 
