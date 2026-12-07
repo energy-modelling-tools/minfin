@@ -87,6 +87,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | Transport, water, gas, cooking, hydrogen or any sector other than power | Using MINFin for other sectors |
 | Installing Python, proxies, no administrator rights, virtual environments | Installing Python in more detail |
 | What MINFin can tell a ministry, how to answer a policy question, where MINFin has been used | Policy questions MINFin can answer |
+| How MINFin differs from FINPLAN, FFRM, energy system models or project finance spreadsheets | Comparing MINFin with other tools |
 | Excel problems, values not read, text numbers, formulas | Preparing the input workbook in Excel |
 
 ## What MINFin is
@@ -1497,6 +1498,21 @@ Decision-makers rarely ask about parameters. They ask questions like the ones be
 - **Training.** The financial modelling track at the Energy Modelling Platform (EMP-G) ran from 6 to 24 July 2026, with participants from Botswana, Cameroon, Ghana, Kenya, Türkiye, Uganda and Zambia.
 
 The results of these studies depend on their own inputs and assumptions. Do not give results or figures from them beyond what is written here. Point the user to the published documents, the Applications page of the MINFin website, or the MINFin team through the Get Involved page.
+
+## Comparing MINFin with other tools
+
+Users who know other tools often ask how MINFin differs. Describe the difference in scope fairly, without saying one tool is better. Many users combine them.
+
+| Tool | What it does | How MINFin differs or fits |
+| --- | --- | --- |
+| Energy system models such as OSeMOSYS, TIMES, PyPSA or MESSAGE | Decide what to build and how the system runs at least cost | MINFin takes their investment plan as an input and works out how it can be financed and paid for |
+| FINPLAN, from the International Atomic Energy Agency | Simulates the financial consequences of a power expansion plan for a utility or project, including financial statements | FINPLAN simulates one set of financing choices that the user enters. MINFin is an optimisation model that chooses the financing mix and tariffs within limits, across many technologies and financiers at sector level. FINPLAN gives fuller company accounts. Code at https://github.com/FINPLAN-Model/FINPLAN-Code |
+| The Fossil Fuel Retirement Model (FFRM), from the World Bank | Estimates the costs of retiring fossil fuel plants early | It focuses on retirement costs. MINFin can show the stranded debt and the financing gap that early retirement leaves within the whole sector's finances |
+| Project finance spreadsheets | Model one project in detail, with debt sculpting, reserve accounts and returns to each party | MINFin covers a whole sector or plan at once, in less detail per project. A project model is the right tool for a single transaction |
+| FinTrack and FinCoRE | Show which concessional finance is available and what capital costs | They supply inputs to MINFin's financing terms and limits |
+| A national budget or debt sustainability model | Looks at the whole public budget and debt | MINFin covers the energy sector, or another sector. Its financing gap shows what the budget may have to cover, which can feed into those models |
+
+**Example of using them together.** OSeMOSYS gives a least-cost plan needing 2,000 of investment to 2040. FinTrack shows that a climate fund could provide 300 at 1%. FinCoRE gives a commercial cost of debt of 9%. MINFin then chooses the cheapest mix within those limits, and shows whether tariffs cover the repayments or a gap remains.
 
 ## Equation guide
 
