@@ -227,7 +227,7 @@ The table shows where standard OSeMOSYS results go. Other models have similar ou
 6. **Existing financing.** For each existing loan or equity stake, enter Volume, cy, RepaymentSchedule and its terms on ExistingFinancing. Enter ExistingCapacity for each existing plant.
 7. **New financing.** For each technology and financier, enter the terms and the share limits on NewFinancing. Add FinancingCeiling, gearing limits and MinimumDSCR if wanted.
 8. **Contracts and prices.** Enter the activity ratios, the rates or rate limits, and ContractLength for contracts priced plant by plant.
-9. **Tolerances.** Enter ShortfallTolerance and SurplusTolerance on NewFinancing. Start with large values so the first run solves, then tighten them.
+9. **Tolerances.** Enter ShortfallTolerance and SurplusTolerance on NewFinancing for every technology and year. Blank tolerances are read as 0, which forces the gap to be exactly zero and usually gives no solution. Start with large values such as 999999999 so the first run solves, then tighten them.
 10. **Check.** Run with `--no-solve` and fix the warnings.
 11. **Run.** Run the full command and read the results.
 
@@ -529,7 +529,7 @@ One row for each technology and financier. The two rates also have a row for eac
 
 ### Financing limits
 
-These set the limits within which MINFin chooses the financing. A FinancingCeiling for one group is entered on the rows that show a group in the GROUP column.
+These set the limits within which MINFin chooses the financing. A ceiling for one group of technologies is entered on rows named FinancingCeilingGroup, with the group, financier and currency.
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -537,7 +537,7 @@ These set the limits within which MINFin chooses the financing. A FinancingCeili
 | ShortfallTolerance | Upper bound on FinancingGap for technology t in year y, in the reporting currency (FRC1). | NewFinancing | One row for each technology | currency | Leave blank. Not read | Every year it applies |
 | MinimumDSCR | Lower bound on DebtServiceCoverageRatio for technology t in year y. It applies where DebtService is positive (FRC2). | NewFinancing | One row for each technology | a ratio, such as 1.2 | Leave blank. Not read | Every year it applies |
 | MaximumDSCR | Upper bound on DebtServiceCoverageRatio for technology t in year y. It applies where DebtService is positive (FRC2). | NewFinancing | One row for each technology | a ratio, such as 1.2 | Leave blank. Not read | Every year it applies |
-| FinancingCeiling | Upper bound on the sum of new debt and equity committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FRC3) or across the technologies in group g (FRC4). It applies to each commitment year separately and does not accumulate across years. | NewFinancing | One row for each financier and currency. Group ceilings add a group | currency | Leave blank. Not read | The year the capital is committed |
+| FinancingCeiling | Upper bound on the sum of new debt and equity committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FRC3) or across the technologies in group g (FRC4). It applies to each commitment year separately and does not accumulate across years. | NewFinancing | One row for each financier and currency. A group ceiling uses rows named FinancingCeilingGroup | currency | Leave blank. Not read | The year the capital is committed |
 | EquityFinancierShareLowerLimit | Lower bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
 | EquityFinancierShareUpperLimit | Upper bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
 | EquityCurrencyShareLowerLimit | Lower bound on EquityCurrencyShare (FRC6). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
@@ -552,7 +552,7 @@ These set the limits within which MINFin chooses the financing. A FinancingCeili
 
 ### Revenue and grant limits
 
-These set the limits within which MINFin chooses tariffs and grants. A GrantsCeiling for one group is entered on the rows that show a group in the GROUP column.
+These set the limits within which MINFin chooses tariffs and grants. A grants ceiling for one group of technologies is entered on rows named GrantsCeilingGroup, with the group, financier and currency.
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -564,7 +564,7 @@ These set the limits within which MINFin chooses tariffs and grants. A GrantsCei
 | MarketOutputRateUpperLimit | Upper bound on MarketOutputRate in each year (FAC3). | MarketRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
 | GrantsLowerLimit | Lower bound on Grants from financier c in currency x to the tranche of technology t committed in year cy, as a share of InvestmentNeeds (FAC4). | NonOperatingRevenue | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
 | GrantsUpperLimit | Upper bound on Grants from financier c in currency x to the tranche of technology t committed in year cy, as a share of InvestmentNeeds (FAC4). | NonOperatingRevenue | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
-| GrantsCeiling | Upper bound on the sum of Grants committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FAC5) or across the technologies in group g (FAC6). It applies to each commitment year separately and does not accumulate across years. | NonOperatingRevenue | One row for each financier and currency. Group ceilings add a group | currency | Leave blank. Not read | The year the capital is committed |
+| GrantsCeiling | Upper bound on the sum of Grants committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FAC5) or across the technologies in group g (FAC6). It applies to each commitment year separately and does not accumulate across years. | NonOperatingRevenue | One row for each financier and currency. A group ceiling uses rows named GrantsCeilingGroup | currency | Leave blank. Not read | The year the capital is committed |
 | ContractLength | Length of the term of vintage contract k in years, counted from the commitment year of each vintage. Entering a ContractLength places the contract in KV and defines its ResetYears. | ContractedNetRevenue | One row for each contract | whole number of years | The default for every plant | A build year whose plants have a different length. An existing plant uses its own row |
 | RateEscalationLowerLimit | Lower bound on the annual proportional change in a contracted or market rate, in decimals. For vintage contracts it applies in every year after the rate is first set while the vintage operates, except reset years, and a blank value is read as 0 (FAC7). For market rates it applies in every year after the first (FAC8). | ContractedNetRevenue and MarketRevenue | One row for each contract and currency | decimal, so 8% is 0.08 | Enter the limit | Vintage contract only: a build year whose plants have a different limit |
 | RateEscalationUpperLimit | Upper bound on the annual proportional change in a contracted or market rate, in decimals. It applies in the same years as the lower bound. For vintage contracts a blank value is read as 0, so a rate with both limits blank is held until its next reset year (FAC7, FAC8). | ContractedNetRevenue and MarketRevenue | One row for each contract and currency | decimal, so 8% is 0.08 | Enter the limit | Vintage contract only: a build year whose plants have a different limit |
@@ -589,6 +589,18 @@ InterestRate and ReturnOnEquity are always inputs. MINFin never chooses them.
 **Example of fixing a share.** A sponsor must fund exactly 30% of Solar as equity. On NewFinancing, type 0.3 in EquityFinancierShareLowerLimit and 0.3 in EquityFinancierShareUpperLimit, both in the Time independent column of the Solar and Sponsor row.
 
 **Example of letting MINFin choose a tariff.** The Solar contract can be priced between 0.06 and 0.10 per kWh. On ContractedNetRevenue, type 0.06 in ContractedOutputRateLowerLimit and 0.10 in ContractedOutputRateUpperLimit for that contract and currency, in each year the contract runs. MINFin picks the lowest price in that range that keeps Solar inside its financing gap tolerances and coverage limits.
+
+### How MINFin uses the freedom it is given
+
+- **Financing shares.** MINFin gives the most to the financier with the lowest cost, up to that financier's share limits and ceilings, then moves to the next cheapest.
+- **Grants.** A grant reduces what must be financed, so MINFin draws as much grant as the limits allow.
+- **Tariffs.** MINFin sets each rate as low as its limits allow while keeping every technology inside its tolerances and coverage limits. If the tolerances are wide, rates fall to their lower limits.
+
+**Example with two lenders.** A project needs 100. A lender at 4% has a FinancingCeiling of 40 and a lender at 9% has no ceiling. MINFin takes 40 from the first lender and 60 from the second. Without the ceiling it would take all 100 from the first.
+
+**Example with a grant.** InvestmentNeeds is 100 and GrantsUpperLimit is 0.2. MINFin draws a grant of 20, so CAPEX is 80.
+
+**Example with a tariff.** A contract has rate limits of 0.02 and 0.20. With wide tolerances MINFin sets the rate to 0.02. If the seller's ShortfallTolerance is 0, MINFin raises the rate just far enough for the seller to cover its financing requirement each year.
 
 ## Entry examples
 
@@ -1025,7 +1037,7 @@ They are solved in that order. Each one keeps the result of those before it. A r
 | FRC1 | FinancingGap must lie between minus SurplusTolerance and ShortfallTolerance | SurplusTolerance, ShortfallTolerance |
 | FRC2 | FundingAvailability must be between MinimumDSCR and MaximumDSCR times DebtService, where debt service is due | MinimumDSCR, MaximumDSCR |
 | FRC3 | A financier's new debt and equity in a currency and commitment year cannot exceed its ceiling, across all technologies | FinancingCeiling |
-| FRC4 | The same, within one group | FinancingCeiling entered by group |
+| FRC4 | The same, within one group | FinancingCeilingGroup |
 | FRC5 | Limits on each financier's equity share of a tranche | EquityFinancierShareLowerLimit, EquityFinancierShareUpperLimit |
 | FRC6 | Limits on the currency split of a financier's equity | EquityCurrencyShareLowerLimit, EquityCurrencyShareUpperLimit |
 | FRC7 | A financier's debt currency shares add up to 1 | None |
@@ -1040,7 +1052,7 @@ They are solved in that order. Each one keeps the result of those before it. A r
 | FAC3 | Limits on MarketOutputRate in each year | MarketOutputRateLowerLimit, MarketOutputRateUpperLimit |
 | FAC4 | Limits on Grants as a share of InvestmentNeeds | GrantsLowerLimit, GrantsUpperLimit |
 | FAC5 | A financier's grants in a currency and commitment year cannot exceed its ceiling, across all technologies | GrantsCeiling |
-| FAC6 | The same, within one group | GrantsCeiling entered by group |
+| FAC6 | The same, within one group | GrantsCeilingGroup |
 | FAC7 | Yearly change in a vintage contract's rates, between resets | RateEscalationLowerLimit, RateEscalationUpperLimit on ContractedNetRevenue |
 | FAC8 | Yearly change in a market rate | RateEscalationLowerLimit, RateEscalationUpperLimit on MarketRevenue |
 
@@ -1416,11 +1428,14 @@ MINFin prints warnings in the terminal, each starting with an exclamation mark, 
 | `has no SETS tab` | The workbook has no sheet called SETS | Use the MINFin input template. Do not rename or delete its sheets |
 | `no header row with the columns` | A data sheet has lost its header row, or the header is below row 20 | Restore the header row with the key columns, "Time independent value" and the year columns |
 | `has no ParameterIndex tab` | The file given to `--parameter-index` has no ParameterIndex sheet | Give a workbook that has one, or leave the option out |
+| `Blank inputs would make financing free` followed by a list of problems | Some financing terms are blank. MINFin will not treat a blank rate or term as free money, so it stops and lists each one | Fix each line in the list. The lines are explained under "Messages about missing financing terms" below. Either enter the missing term, or set the share upper limit to 0 where that financing option is not wanted |
 | `every debt position with a Volume needs a RepaymentSchedule` | An existing loan has a Volume but no repayment profile | On ExistingFinancing, enter EPP, Annuity or LumpSum in the Time independent column of RepaymentSchedule for each position listed. An equity position can say Equity or be left blank |
 
 ### When the model reports that the limits cannot be met
 
 If no solution exists, MINFin works out which limits are the cause and prints them.
+
+The most common cause on a first run is blank tolerances. A blank SurplusTolerance and ShortfallTolerance are both read as 0, which means the FinancingGap must be exactly zero in every year. Any surplus or shortfall then counts as a missed limit. Enter large tolerances, such as 999999999, for every technology and year on the first run, then tighten them.
 
 | Message contains | Meaning | What to do |
 | --- | --- | --- |
@@ -1509,7 +1524,7 @@ If no solution exists, MINFin works out which limits are the cause and prints th
 
 ### Messages about missing financing terms
 
-MINFin treats a financier as allowed to fund a technology unless its share upper limit is 0. Every allowed option needs its terms. If any are missing, MINFin lists them and stops before solving.
+MINFin treats a financier as allowed to fund a technology unless its share upper limit is 0. Every allowed option needs its terms. If any are missing, MINFin lists them and stops before solving. The list appears under the heading "Blank inputs would make financing free".
 
 | Message contains | Meaning | What to do |
 | --- | --- | --- |
