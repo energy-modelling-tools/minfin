@@ -90,6 +90,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | What MINFin can tell a ministry, how to answer a policy question, where MINFin has been used | Policy questions MINFin can answer |
 | How MINFin differs from FINPLAN, FFRM, energy system models or project finance spreadsheets | Comparing MINFin with other tools |
 | Excel problems, values not read, text numbers, formulas | Preparing the input workbook in Excel |
+| A template, an empty input file, starting a new file, changing the model size | Building an empty input file |
 
 ## What MINFin is
 
@@ -394,6 +395,41 @@ A virtual environment keeps MINFin's packages apart from other Python work, whic
 | `PermissionError` when writing the results | The results workbook is open in Excel, or the folder is read-only or synced by OneDrive | Close the results workbook, or write to another folder with `--output` |
 | The run is very slow | A large model, or a laptop with little memory | Shorten the horizon with `--last-year`, or group similar technologies |
 | Using Jupyter or VS Code | Either works | Run the same command in the terminal inside VS Code, or in a Jupyter cell starting with `!` |
+
+## Building an empty input file
+
+The Input File Builder on the MINFin website builds an empty input workbook of the size the user needs. It runs in the browser and uploads nothing. Point users to it whenever they ask how to start an input file, how to get a template, or how to change the size of their model.
+
+**How to use it.**
+
+1. Open the Input File Builder page on the MINFin website.
+2. Enter how many groups, technologies, currencies, financiers, fuels, existing assets and contracts the model has. Or click "Type names instead" and type one name per line.
+3. Enter the first and last year columns and the base year. The first year must be early enough for the oldest existing loan or plant.
+4. Click "Build input file". The browser downloads "MINFin Input File.xlsx".
+
+**What the file contains.**
+
+- A Cover sheet with the chosen size and the steps to fill it in.
+- SETS, with one row for each member. Placeholder names such as TECH_01 are used if only a number was given.
+- The eight data sheets, with one row for every combination each parameter needs. Example. With 3 technologies, 2 financiers and 2 currencies, `InterestRate` on NewFinancing has 3 × 2 × 2 = 12 rows.
+- A Guide sheet that says, for every parameter, what it means and what goes in the Time independent column and the year columns.
+
+**How the names work.** The grey key columns on the data sheets are formulas that read the names on SETS. To rename a technology, change its name on SETS and every row follows. Do not type in the key columns.
+
+**After building.**
+
+1. On SETS, give each technology its Group, each existing asset its Technology, and each contract its Seller and, if it has one, its Buyer.
+2. Fill in values in the Time independent column or the year columns. Leave rows that do not apply blank.
+3. Save the file in Excel, then check it with `python minfin_opt.py "MINFin Input File.xlsx" --no-solve`.
+
+**What it leaves out.**
+
+- Rows for choices MINFin makes itself, such as `DebtFinancierShare` and `Grants`. Only their limits are included.
+- A plant's own row of a contract parameter, used for existing plants under vintage contracts. Add these by hand on ContractedNetRevenue, MarketRevenue or Expenses with the ASSET column filled in. The builder does add each existing asset's own `OperationalLife` row on Expenses.
+
+**Size.** The page shows the number of rows before building. Rows for every technology, financier and currency together grow fastest. Example. 100 technologies, 20 financiers and 10 currencies give 20,000 rows for each such parameter, about 280,000 rows in all and a 7 MB file. Above 150,000 rows the page warns that the file will be slow to build and open. Spare slots add blank members to each set, so more can be named later without building a new file.
+
+**Changing the size later.** Build a new file with the new size, then copy the values across. Or add members on SETS and copy a block of rows on each data sheet by hand.
 
 ## Preparing the input workbook in Excel
 
@@ -2208,6 +2244,8 @@ These are the only web addresses you may give. Give the full address, written ou
 | What | Address |
 | --- | --- |
 | MINFin website | https://energy-modelling-tools.github.io/minfin/ |
+| Input File Builder, to build an empty input workbook of any size | https://energy-modelling-tools.github.io/minfin/input-builder/ |
+| MINFin Assistant | https://energy-modelling-tools.github.io/minfin/assistant/ |
 | Climate Compatible Growth (CCG), the programme that develops MINFin | https://climatecompatiblegrowth.com |
 | All CCG modelling tools and frameworks | https://climatecompatiblegrowth.com/international-partnerships/data-and-tools/modelling-tools-and-frameworks/ |
 | The CCG team | https://climatecompatiblegrowth.com/team |

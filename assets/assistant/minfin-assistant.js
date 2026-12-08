@@ -36,6 +36,8 @@
     ["Python page", "/minfin-python/"],
     ["Learning page", "/learning_capacity/"],
     ["Applications page", "/applications/"],
+    ["Input File Builder", "/input-builder/"],
+    ["Input builder", "/input-builder/"],
   ];
 
   var ERRORS = {

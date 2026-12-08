@@ -25,11 +25,15 @@ permalink: /minfin-python/
  <div class="application-card mt-5 p-4 border border-gray-200 rounded text-center">
  <h3 class="alt-h3 mb-3">Code coming soon</h3>
  <p class="text-gray content-text-md mb-4">
- The MINFin code, input template and an example model are being prepared for public release on GitHub.
+ The MINFin code and an example model are being prepared for public release on GitHub.
+ You can already build an empty input workbook of any size with the Input File Builder.
  Starter Data Kits, which give users a ready-made national dataset to begin from, are also upcoming.
  </p>
  <a href="{{ '/documentation/' | relative_url }}" class="btn btn-outline-primary sky-blue-accent">
  {% octicon book height:18 %} Read the equations and glossary
+ </a>
+ <a href="{{ '/input-builder/' | relative_url }}" class="btn btn-outline-primary sky-blue-accent">
+ {% octicon table height:18 %} Build an input file
  </a>
  <a href="{{ '/assistant/' | relative_url }}" class="btn btn-outline-primary sky-blue-accent">
  {% octicon comment-discussion height:18 %} Ask the MINFin Assistant
