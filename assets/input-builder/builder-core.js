@@ -97,6 +97,10 @@ const TABS = [
 
 const HEADER_FONT = { bold: true, color: { argb: "FFFFFFFF" } };
 const HEADER_FILL = { type: "pattern", pattern: "solid", fgColor: { argb: "FF051C2C" } };
+// Cells the user types in are light blue, as in the master file (theme accent 1, 80% lighter).
+// Cells filled by formula have no fill.
+const INPUT_ARGB = "FFDCE6F2";
+const INPUT_FILL = { type: "pattern", pattern: "solid", fgColor: { argb: INPUT_ARGB } };
 
 function colLetter(n) {
   let s = "";
@@ -196,6 +200,11 @@ function buildSets(wb, norm) {
       row.getCell(1).value = s.block;
       row.getCell(1).font = { bold: true };
       if (named[i] !== undefined) row.getCell(2).value = named[i];
+      row.getCell(2).fill = INPUT_FILL;
+      row.getCell(3).fill = INPUT_FILL;
+      if (s.block === "TECHNOLOGIES") row.getCell(4).fill = INPUT_FILL;
+      if (s.block === "ASSETS") row.getCell(5).fill = INPUT_FILL;
+      if (s.block === "CONTRACTS") { row.getCell(6).fill = INPUT_FILL; row.getCell(7).fill = INPUT_FILL; }
       if (s.block === "TECHNOLOGIES") row.getCell(4).dataValidation = { type: "list", allowBlank: true, formulae: ["GroupList"] };
       if (s.block === "ASSETS") row.getCell(5).dataValidation = { type: "list", allowBlank: true, formulae: ["TechList"] };
       if (s.block === "CONTRACTS") {
@@ -279,7 +288,10 @@ function buildDataTab(wb, norm, tab, keyCols, sellerBuyer, blocks, state) {
       for (let i = 0; i < n; i++, r++) {
         const row = ws.getRow(r);
         row.getCell(1).value = name;
-        for (const k of keys) cellOf(row, k).dataValidation = { type: "list", allowBlank: true, formulae: [lists[k]] };
+        for (const k of keys) {
+          cellOf(row, k).dataValidation = { type: "list", allowBlank: true, formulae: [lists[k]] };
+          cellOf(row, k).fill = INPUT_FILL;
+        }
       }
       continue;
     }
@@ -298,6 +310,8 @@ function buildDataTab(wb, norm, tab, keyCols, sellerBuyer, blocks, state) {
         const row = ws.getRow(r);
         cellOf(row, K).dataValidation = { type: "list", allowBlank: true, formulae: ["ContractList"] };
         cellOf(row, A).dataValidation = { type: "list", allowBlank: true, formulae: ["AssetList"] };
+        cellOf(row, K).fill = INPUT_FILL;
+        cellOf(row, A).fill = INPUT_FILL;
         paramCell(row, r, name, keys, false);
         if (sellerBuyer) sellerBuyerCells(row, r);
       }
@@ -330,6 +344,16 @@ function buildDataTab(wb, norm, tab, keyCols, sellerBuyer, blocks, state) {
       if (sellerBuyer && keys.includes(K)) sellerBuyerCells(row, r);
     }
   }
+  // Value cells of every parameter row are input cells: a rule colours them once the row
+  // has a parameter name, so rows that fill in later (positions, plants) light up too.
+  if (r > 2) {
+    const ref = `${colLetter(tiCol)}2:${colLetter(header.length)}${r - 1}`;
+    ws.addConditionalFormatting({
+      ref,
+      rules: [{ type: "expression", priority: 1, formulae: ['$A2<>""'],
+        style: { fill: { type: "pattern", pattern: "solid", bgColor: { argb: INPUT_ARGB } } } }],
+    });
+  }
 }
 
 function buildCover(wb, norm) {
@@ -355,6 +379,25 @@ function buildCover(wb, norm) {
   put(r++, "Existing financing positions", String(norm.names.ASSETS.length ? norm.positions : 0), false);
   put(r++, "Plants with own contract rows", String(norm.names.ASSETS.length && norm.names.CONTRACTS.length ? norm.plants : 0), false);
   put(r++, "Years", `${norm.firstYear} to ${norm.lastYear}, and from ${norm.existingFirstYear} on ExistingFinancing`, false);
+  r++;
+  put(r++, "COLOURS", null);
+  {
+    const row = ws.getRow(r++);
+    row.getCell(2).value = "Light blue";
+    row.getCell(2).fill = INPUT_FILL;
+    row.getCell(2).font = { bold: true, size: 11 };
+    row.getCell(3).value = "Enter data here. On the data sheets a row turns light blue once it has a parameter name.";
+    const row2 = ws.getRow(r++);
+    row2.getCell(2).value = "White";
+    row2.getCell(2).font = { bold: true, size: 11 };
+    row2.getCell(2).border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } };
+    row2.getCell(3).value = "Filled in by formula from SETS. Do not type here.";
+    const row3 = ws.getRow(r++);
+    row3.getCell(2).value = "Dark blue";
+    row3.getCell(2).fill = HEADER_FILL;
+    row3.getCell(2).font = { bold: true, size: 11, color: { argb: "FFFFFFFF" } };
+    row3.getCell(3).value = "Column headings.";
+  }
   r++;
   put(r++, "HOW TO FILL IT IN", null);
   const steps = [

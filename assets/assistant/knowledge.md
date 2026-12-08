@@ -418,6 +418,8 @@ The Input File Builder on the MINFin website builds an empty input workbook of t
 - ParameterIndex, which says which column each parameter is read from. MINFin reads it, so do not delete it.
 - Guide, which says in plain words what goes in the Time independent column and the year columns for every parameter.
 
+**Colours.** Light blue cells are for the user to fill in. White cells are filled in by formula and should not be typed in. Column headings are dark blue. On the data sheets a row turns light blue once it has a parameter name, so the rows of an existing financing position or a plant light up as soon as their keys are chosen.
+
 **How the rows work.**
 
 - The key columns on the data sheets are formulas that read the names on SETS. To rename a technology, change its name on SETS and every row follows. Do not type in the key columns.

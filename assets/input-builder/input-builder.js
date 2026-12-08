@@ -208,7 +208,7 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-        status.textContent = "Done. Your file \"MINFin Input File.xlsx\" has downloaded. Open it in Excel, type your names on the SETS sheet, then fill in the values. The Cover and Guide sheets explain each step.";
+        status.textContent = "Done. Your file \"MINFin Input File.xlsx\" has downloaded. Open it in Excel, type your names on the SETS sheet, then fill in the light blue cells. White cells fill in by themselves. The Cover and Guide sheets explain each step.";
       }).catch(function (e) {
         status.textContent = "Something went wrong. " + (e && e.message ? e.message : "") ;
       }).then(function () {
