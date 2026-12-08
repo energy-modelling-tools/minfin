@@ -30,5 +30,6 @@ permalink: /input-builder/
 
 <link rel="stylesheet" href="{{ '/assets/input-builder/input-builder.css' | relative_url }}">
 <script src="{{ '/assets/input-builder/guide.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/input-builder/parameter-index.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/input-builder/builder-core.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/input-builder/input-builder.js' | relative_url }}" defer></script>

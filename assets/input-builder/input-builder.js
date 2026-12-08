@@ -13,7 +13,7 @@
     CURRENCIES: "Every currency used for costs, revenue or financing. The reporting currency is the one with an exchange rate of 1.",
     FINANCIERS: "Each lender, investor or donor, such as a development bank, a commercial bank or an equity sponsor.",
     FUELS: "Each fuel bought, such as gas or diesel. Can be 0 if no technology buys fuel.",
-    ASSETS: "Each existing plant with its own loans, capacity or life. Can be 0 for a plan with only new build.",
+    ASSETS: "Each existing plant or financing tranche with its own loans, capacity or life. Can be 0 for a plan with only new build.",
     CONTRACTS: "Each power purchase agreement and each market or tariff arrangement, such as retail sales. Both kinds are listed here.",
   };
   var DEFAULTS = { GROUPS: 2, TECHNOLOGIES: 5, CURRENCIES: 2, FINANCIERS: 4, FUELS: 1, ASSETS: 0, CONTRACTS: 4 };
@@ -99,12 +99,20 @@
       yearsBox.appendChild(row);
       return input;
     }
-    var first = yearField("mib-first", "First year column", 2000, "Early enough to cover the oldest existing loan or plant.");
-    var last = yearField("mib-last", "Last year column", 2060, "The last year of your plan.");
+    var first = yearField("mib-first", "First year column", 2010, "The first year column on every sheet except ExistingFinancing.");
+    var efFirst = yearField("mib-effirst", "First year on ExistingFinancing", 1950, "Early enough for the oldest existing loan or plant.");
+    var last = yearField("mib-last", "Last year column", 2070, "The last year of your plan.");
     var base = yearField("mib-base", "Base year", 2026, "The first year modelled. Discounted values are expressed in this year.");
-    var spare = yearField("mib-spare", "Spare slots per set", 0, "Blank slots added to each set, so you can add members later without building a new file. Each one adds rows.");
-    spare.min = "0"; spare.max = "20";
     form.appendChild(yearsBox);
+
+    var moreBox = el("fieldset", { className: "mib-years" });
+    moreBox.appendChild(el("legend", null, "Existing plants and spare room"));
+    yearsBox = moreBox;
+    var positions = yearField("mib-positions", "Existing financing positions", 0, "Each existing loan or equity stake in an existing asset, in one currency. Each becomes a Volume row on ExistingFinancing, where you choose its currency, financier and asset from lists. Needs at least one existing asset.");
+    var plants = yearField("mib-plants", "Plants with their own contract terms", 0, "Existing plants whose contract capacity, price limits or escalation differ from their contract's. Each gets its own rows on ContractedNetRevenue, where you choose its contract and asset. Needs at least one asset and one contract.");
+    var spare = yearField("mib-spare", "Empty slots on SETS", 0, "Blank slots kept in each set on SETS, so names can be added later. The other sheets only have rows for the names you have now.");
+    [positions, plants, spare].forEach(function (f) { f.min = "0"; f.max = "2000"; });
+    form.appendChild(moreBox);
 
     var estimate = el("div", { className: "mib-estimate", role: "status", "aria-live": "polite" });
     form.appendChild(estimate);
@@ -126,7 +134,9 @@
       return {
         counts: counts, names: names,
         firstYear: parseInt(first.value, 10), lastYear: parseInt(last.value, 10),
+        existingFirstYear: parseInt(efFirst.value, 10),
         baseYear: parseInt(base.value, 10) || null, spare: parseInt(spare.value, 10) || 0,
+        positions: parseInt(positions.value, 10) || 0, plants: parseInt(plants.value, 10) || 0,
       };
     }
 
@@ -141,6 +151,12 @@
           estimate.appendChild(el("p", { className: "mib-warn" }, "A model needs at least one technology, one currency and one financier."));
           build.disabled = true;
           return;
+        }
+        if (p.norm.positions && !p.norm.names.ASSETS.length) {
+          estimate.appendChild(el("p", { className: "mib-warn" }, "Existing financing positions need at least one existing asset. Add assets, or set positions to 0."));
+        }
+        if (p.norm.plants && (!p.norm.names.ASSETS.length || !p.norm.names.CONTRACTS.length)) {
+          estimate.appendChild(el("p", { className: "mib-warn" }, "Plants with their own contract terms need at least one asset and one contract."));
         }
         var base = p.norm.baseYear;
         if (base && (base < p.norm.firstYear || base > p.norm.lastYear)) {
@@ -180,7 +196,8 @@
         return new Promise(function (r) { setTimeout(r, 30); });
       }).then(function () {
         var guide = typeof GUIDE !== "undefined" ? GUIDE : null;
-        return B.buildWorkbook(window.ExcelJS, spec(), guide);
+        var index = typeof PARAMETER_INDEX !== "undefined" ? PARAMETER_INDEX : null;
+        return B.buildWorkbook(window.ExcelJS, spec(), guide, index);
       }).then(function (out) {
         return out.wb.xlsx.writeBuffer();
       }).then(function (buffer) {

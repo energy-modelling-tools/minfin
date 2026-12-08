@@ -39,6 +39,8 @@ When the question is about any input parameter, always give all of these, in thi
 6. A filled-in example showing the cells the user would type.
 7. What happens if it is left blank, if this file says.
 
+Prices are different. ContractedOutputRate, ContractedCapacityRate and MarketOutputRate are chosen by MINFin and have no input rows. Users enter their lower and upper limits instead. To fix a price, the two limits are the same value. Example. A PPA price of 0.08 is 0.08 in ContractedOutputRateLowerLimit and 0.08 in ContractedOutputRateUpperLimit.
+
 **Example of a good answer.** The user asks "what is the interest rate".
 
 `InterestRate` is the yearly interest rate a financier charges on debt, entered as a decimal.
@@ -170,7 +172,7 @@ WACC, the weighted average cost of capital, is not an input. MINFin works it out
 | Generation sold outside contracts | MarketOutput | MarketRevenue | Year |
 | Which contract each seller's output goes to | ContractedOutputActivityRatio, MarketOutputActivityRatio | ContractedNetRevenue, MarketRevenue | Year |
 | What each buyer buys | ContractedInputActivityRatio, MarketInputActivityRatio | Expenses | Year |
-| Contract and retail prices | ContractedOutputRate, ContractedCapacityRate, MarketOutputRate and their limits | ContractedNetRevenue, MarketRevenue | Year |
+| Contract and retail prices | The limits of ContractedOutputRate, ContractedCapacityRate and MarketOutputRate. A fixed price has the same lower and upper limit | ContractedNetRevenue, MarketRevenue | Year |
 | Fixed operating cost | FixedCost | Expenses | Year |
 | Fuel and other variable cost | VariableCost | Expenses | Year, by fuel |
 | Fuel quantities | InputUse | Expenses | Year, by fuel |
@@ -398,38 +400,41 @@ A virtual environment keeps MINFin's packages apart from other Python work, whic
 
 ## Building an empty input file
 
-The Input File Builder on the MINFin website builds an empty input workbook of the size the user needs. It runs in the browser and uploads nothing. Point users to it whenever they ask how to start an input file, how to get a template, or how to change the size of their model.
+The Input File Builder on the MINFin website builds an empty input workbook of the size the user needs, laid out like the MINFin master input file. It runs in the browser and uploads nothing. Point users to it whenever they ask how to start an input file, how to get a template, or how to change the size of their model.
 
 **How to use it.**
 
 1. Open the Input File Builder page on the MINFin website.
 2. Enter how many groups, technologies, currencies, financiers, fuels, existing assets and contracts the model has. Or click "Type names instead" and type one name per line.
-3. Enter the first and last year columns and the base year. The first year must be early enough for the oldest existing loan or plant.
-4. Click "Build input file". The browser downloads "MINFin Input File.xlsx".
+3. Enter the year columns. By default the sheets run from 2010 to 2070 and ExistingFinancing from 1950, so old loans fit. Enter the base year.
+4. Enter how many existing financing positions there are, and how many existing plants have their own contract terms. Both can be 0.
+5. Click "Build input file". The browser downloads "MINFin Input File.xlsx".
 
 **What the file contains.**
 
-- A Cover sheet with the chosen size and the steps to fill it in.
-- SETS, with one row for each member. Placeholder names such as TECH_01 are used if only a number was given.
+- Cover, with the size chosen and the steps to fill it in.
+- SETS, with one row for each member, then fixed lists used for drop-downs (finance type, financing sector, institution type, origin and repayment schedule). Placeholder names such as TECH_01 are used if only a number was given.
 - The eight data sheets, with one row for every combination each parameter needs. Example. With 3 technologies, 2 financiers and 2 currencies, `InterestRate` on NewFinancing has 3 × 2 × 2 = 12 rows.
-- A Guide sheet that says, for every parameter, what it means and what goes in the Time independent column and the year columns.
+- ParameterIndex, which says which column each parameter is read from. MINFin reads it, so do not delete it.
+- Guide, which says in plain words what goes in the Time independent column and the year columns for every parameter.
 
-**How the names work.** The grey key columns on the data sheets are formulas that read the names on SETS. To rename a technology, change its name on SETS and every row follows. Do not type in the key columns.
+**How the rows work.**
+
+- The key columns on the data sheets are formulas that read the names on SETS. To rename a technology, change its name on SETS and every row follows. Do not type in the key columns.
+- ExistingFinancing has one Volume row per existing loan or equity position. Choose its currency, financier and asset from the drop-down lists. The position's cy, LoanTenor, InterestRate and other rows below fill in by themselves.
+- On ContractedNetRevenue, the ContractedCapacityActivityRatio rows with an ASSET are plants with their own contract terms. Choose each plant's contract and asset there. Its rows for the rate limits, escalation limits and ContractedCapacity fill in by themselves.
+- Expenses has an OperationalLife row for each existing asset, for a plant whose life differs from its technology's.
+- Prices have no rows of their own. Enter equal lower and upper limits to fix a price.
 
 **After building.**
 
 1. On SETS, give each technology its Group, each existing asset its Technology, and each contract its Seller and, if it has one, its Buyer.
-2. Fill in values in the Time independent column or the year columns. Leave rows that do not apply blank.
+2. Fill in values. Leave rows that do not apply blank.
 3. Save the file in Excel, then check it with `python minfin_opt.py "MINFin Input File.xlsx" --no-solve`.
 
-**What it leaves out.**
+**Size.** The page shows the number of rows before building. Rows for every technology, financier and currency together grow fastest. Example. 100 technologies, 20 financiers and 10 currencies give 20,000 rows for each such parameter. Above 150,000 rows in all the page warns that the file will be slow to build and open.
 
-- Rows for choices MINFin makes itself, such as `DebtFinancierShare` and `Grants`. Only their limits are included.
-- A plant's own row of a contract parameter, used for existing plants under vintage contracts. Add these by hand on ContractedNetRevenue, MarketRevenue or Expenses with the ASSET column filled in. The builder does add each existing asset's own `OperationalLife` row on Expenses.
-
-**Size.** The page shows the number of rows before building. Rows for every technology, financier and currency together grow fastest. Example. 100 technologies, 20 financiers and 10 currencies give 20,000 rows for each such parameter, about 280,000 rows in all and a 7 MB file. Above 150,000 rows the page warns that the file will be slow to build and open. Spare slots add blank members to each set, so more can be named later without building a new file.
-
-**Changing the size later.** Build a new file with the new size, then copy the values across. Or add members on SETS and copy a block of rows on each data sheet by hand.
+**Changing the size later.** Build a new file with the new size, then copy the values across. Empty slots on SETS can be kept for names added later, but the data sheets only have rows for the names given when the file was built.
 
 ## Preparing the input workbook in Excel
 
@@ -516,15 +521,15 @@ The Parameter reference says, for every parameter, what goes in the Time indepen
 
 | Kind of input | Time independent column | Year columns | Examples |
 | --- | --- | --- | --- |
-| A value that does not change | Enter the value | Leave blank. A value here overrides the Time independent value for that year | OperationalLife, DiscountRate, ImportDutyRate, the financier share limits |
-| A value for each year | Leave blank. It is not read | Enter a value in every year it applies | TotalOutput, FixedCost, VariableCost, ExchangeRate, ShortfallTolerance, MinimumDSCR |
-| A value tied to the year capital is committed | Leave blank. It is not read | Enter in the commitment year | CapitalCost, NewCapacity, Grants, FinancingCeiling, GearingUpperLimit |
+| A value that does not change | Enter the value | Leave blank. A value here overrides the Time independent value for that year | OperationalLife, DiscountRate, DepreciationMethod |
+| A value for each year | Leave blank. It is not read | Enter a value in every year it applies | TotalOutput, FixedCost, VariableCost, ExchangeRate, ShortfallTolerance, MinimumDSCR, ImportDutyRate, CapitalVATRate |
+| A value tied to the year capital is committed | Leave blank. It is not read | Enter in the commitment year. For limits, fill every build year they apply to | CapitalCost, NewCapacity, the grant limits, GearingUpperLimit, FinancierContributionUpperLimit, and the financier and currency share limits |
 | Terms of new financing, on NewFinancing | The default for every build year | Only for a build year whose tranche has different terms | LoanTenor, PrincipalGrace, InterestGrace, EquityHoldingPeriod, FinMode, InterestRate, ReturnOnEquity |
 | Terms of an existing loan or equity stake, on ExistingFinancing | Enter the value | Leave blank | Volume, cy, RepaymentSchedule, LoanTenor, PrincipalGrace, InterestGrace, EquityHoldingPeriod, FinMode, PI |
 | The rate on an existing loan or equity stake, on ExistingFinancing | Leave blank. It is not read | Fixed rate: the column of the commitment year cy. Floating rate: every year of the term | InterestRate, ReturnOnEquity |
 | An existing plant's capacity | Leave blank. It is not used | The year the plant was built | ExistingCapacity |
-| Terms of a normal contract | Leave blank | Every year the contract runs | Activity ratios, rates and rate limits without a ContractLength |
-| Terms of a vintage contract | The default for every plant | The build-year column of the plants it applies to. Rate limits also go in the reset years | Activity ratios, rates, rate limits, ContractLength, escalation limits |
+| Terms of a normal contract or market arrangement | A value for every year, used where the year column is blank | A year whose value differs | Activity ratios, ContractedCapacity and rate limits without a ContractLength |
+| Terms of a vintage contract | The default for every plant | The build-year column of the plants it applies to. Rate limits also go in the reset years | Activity ratios, rate limits, ContractLength, escalation limits |
 
 Do not fill both the Time independent column and the year columns of one row unless the table above says a year column acts as an override.
 
@@ -605,13 +610,13 @@ Every input parameter, grouped as in the MINFin glossary. "Rows" says what each 
 | --- | --- | --- | --- | --- | --- | --- |
 | ExchangeRate | Units of reporting currency per unit of currency x, equal to 1 for the reporting currency. It is read at year y to convert annual cashflows and at year cy to convert tranche values. | Other | One row for each currency | reporting currency per unit of currency x | Leave blank. Not read | Every year it applies |
 | CapitalCost | Overnight capital cost of new infrastructure of technology t, in currency x, before import duty, VAT and subsidies (IN3). The years in which it is non-zero define CYt. | InvestmentNeed | One row for each technology and currency | currency | Leave blank. Not read | The year the capital is committed |
-| ImportedContentShare | Share of CapitalCost spent on imported goods, in decimals. It forms the base for ImportDuty and ImportSubsidy (IN4, IN5). | InvestmentNeed | One row for each technology | share between 0 and 1 | Enter the value | Leave blank. A value overrides Time independent for that year |
-| ImportDutyRate | Ad valorem import duty rate on the imported share of CapitalCost, in decimals (IN4). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
-| ImportSubsidyRate | Ad valorem rate of import duty relief on the imported share of CapitalCost, in decimals (IN5). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
-| CapitalVATRate | Ad valorem VAT rate on CapitalCost, in decimals (IN6). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
+| ImportedContentShare | Share of CapitalCost spent on imported goods, in decimals. It forms the base for ImportDuty and ImportSubsidy (IN4, IN5). | InvestmentNeed | One row for each technology | share between 0 and 1 | Leave blank. Not read | Every year it applies |
+| ImportDutyRate | Ad valorem import duty rate on the imported share of CapitalCost, in decimals (IN4). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
+| ImportSubsidyRate | Ad valorem rate of import duty relief on the imported share of CapitalCost, in decimals (IN5). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
+| CapitalVATRate | Ad valorem VAT rate on CapitalCost, in decimals (IN6). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
 | DutyInVATBase | Binary parameter equal to 1 if ImportDuty is added to the VAT base, and 0 otherwise (IN6). | InvestmentNeed | One row for each technology | 0 or 1 | Leave blank. Not read | The year the capital is committed |
 | SubsidyInVATBase | Binary parameter equal to 1 if ImportSubsidy is deducted from the VAT base, and 0 otherwise (IN6). | InvestmentNeed | One row for each technology | 0 or 1 | Leave blank. Not read | The year the capital is committed |
-| CapitalSubsidyRate | Ad valorem capital subsidy rate on CapitalCost, in decimals (IN7). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
+| CapitalSubsidyRate | Ad valorem capital subsidy rate on CapitalCost, in decimals (IN7). | InvestmentNeed | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
 | DutyInSubsidyBase | Binary parameter equal to 1 if ImportDuty is added to the capital subsidy base, and 0 otherwise (IN7). | InvestmentNeed | One row for each technology | 0 or 1 | Leave blank. Not read | The year the capital is committed |
 | SubsidyInSubsidyBase | Binary parameter equal to 1 if ImportSubsidy is deducted from the capital subsidy base, and 0 otherwise (IN7). | InvestmentNeed | One row for each technology | 0 or 1 | Leave blank. Not read | The year the capital is committed |
 
@@ -658,13 +663,13 @@ One row for each technology and financier. The two rates also have a row for eac
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
-| ContractedOutputActivityRatio | Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR3, OE16). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
+| ContractedOutputActivityRatio | Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR3, OE16). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
 | ContractedOutput | Output of technology t delivered under contract, in units of activity (OR3, OE13). | ContractedNetRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
-| ContractedCapacityActivityRatio | Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR3, OE15). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
-| ContractedCapacity | Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR3, OE15). If no value is entered, VintageCapacity is used. | ContractedNetRevenue | One row for each contract | units of capacity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
+| ContractedCapacityActivityRatio | Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR3, OE15). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
+| ContractedCapacity | Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR3, OE15). If no value is entered, VintageCapacity is used. | ContractedNetRevenue | One row for each contract | units of capacity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
 | ContractedOutputShortfall | Contracted output not delivered under contract k, in units of activity. UnderdeliveryPenaltyRate is charged on it (OR4). | ContractedNetRevenue | One row for each contract | units of activity | Leave blank. Not read | Every year it applies |
 | UnderdeliveryPenaltyRate | Penalty per unit of ContractedOutputShortfall, in currency x (OR4). | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
-| MarketOutputActivityRatio | Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR5). | MarketRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
+| MarketOutputActivityRatio | Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR5). | MarketRevenue | One row for each contract | share between 0 and 1 | A value for every year, used where the year column is blank | A year whose value differs |
 | MarketOutput | Output of technology t sold on merchant terms, in units of activity (OR5, OE14). | MarketRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
 | ForgoneOutput | Output technology t was available to produce but was instructed not to produce, in units of activity (OR6). Compensation on it is paid by the technology’s contract buyers in proportion to the contracted output each buys (OE16). Where there is no contract buyer in the model, it is paid from outside the modelled sector. | NonOperatingRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
 | ForgoneOutputRate | Compensation per unit of ForgoneOutput, in currency x (OR6). | NonOperatingRevenue | One row for each technology and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
@@ -688,8 +693,8 @@ One row for each technology and financier. The two rates also have a row for eac
 | FuelSubsidyRate | Ad valorem subsidy rate on VariableCost, in decimals (OE7). | Expenses | One row for each technology and fuel | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
 | FixedCost | Annual fixed operating and maintenance cost of technology t, in currency x (OE9). | Expenses | One row for each technology and currency | currency | Leave blank. Not read | Every year it applies |
 | CapacityTaxRate | Tax per unit of Capacity, in currency x (OE10). | Expenses | One row for each technology and currency | currency per unit of capacity | Leave blank. Not read | Every year it applies |
-| ContractedInputActivityRatio | Share of the ContractedOutput of seller t′ bought by buyer t under contract k, by vintage cy, in decimals. It equals the ContractedOutputActivityRatio of the same contract (OE13). | Expenses | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
-| MarketInputActivityRatio | Share of the MarketOutput of seller t′ bought by buyer t through arrangement k, by vintage cy, in decimals (OE14). | Expenses | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to |
+| ContractedInputActivityRatio | Share of the ContractedOutput of seller t′ bought by buyer t under contract k, by vintage cy, in decimals. It equals the ContractedOutputActivityRatio of the same contract (OE13). | Expenses | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
+| MarketInputActivityRatio | Share of the MarketOutput of seller t′ bought by buyer t through arrangement k, by vintage cy, in decimals (OE14). | Expenses | One row for each contract | share between 0 and 1 | A value for every year, used where the year column is blank | A year whose value differs |
 | OutputTaxRate | Ad valorem tax rate on ContractedNetRevenue plus MarketGrossRevenue, in decimals (OE18). | Expenses | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
 | ExcessEmissions | Emissions of technology t above its free allocation, in units of emissions. CarbonTaxRate is charged on it (OE19). | Expenses | One row for each technology | units of emissions | Leave blank. Not read | Every year it applies |
 | CarbonTaxRate | Tax per unit of ExcessEmissions, in currency x (OE19). | Expenses | One row for each technology and currency | currency per unit of emissions | Leave blank. Not read | Every year it applies |
@@ -714,14 +719,14 @@ These set the limits within which MINFin chooses the financing. A ceiling for on
 | MinimumDSCR | Lower bound on DebtServiceCoverageRatio for technology t in year y. It applies where DebtService is positive (FRC2). | NewFinancing | One row for each technology | a ratio, such as 1.2 | Leave blank. Not read | Every year it applies |
 | MaximumDSCR | Upper bound on DebtServiceCoverageRatio for technology t in year y. It applies where DebtService is positive (FRC2). | NewFinancing | One row for each technology | a ratio, such as 1.2 | Leave blank. Not read | Every year it applies |
 | FinancingCeiling | Upper bound on the sum of new debt and equity committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FRC3) or across the technologies in group g (FRC4). It applies to each commitment year separately and does not accumulate across years. | NewFinancing | One row for each financier and currency. A group ceiling uses rows named FinancingCeilingGroup | currency | Leave blank. Not read | The year the capital is committed |
-| EquityFinancierShareLowerLimit | Lower bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| EquityFinancierShareUpperLimit | Upper bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| EquityCurrencyShareLowerLimit | Lower bound on EquityCurrencyShare (FRC6). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| EquityCurrencyShareUpperLimit | Upper bound on EquityCurrencyShare (FRC6). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| DebtFinancierShareLowerLimit | Lower bound on DebtFinancierShare (FRC9). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| DebtFinancierShareUpperLimit | Upper bound on DebtFinancierShare (FRC9). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| DebtCurrencyShareLowerLimit | Lower bound on DebtCurrencyShare (FRC10). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
-| DebtCurrencyShareUpperLimit | Upper bound on DebtCurrencyShare (FRC10). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Enter the limit. It applies to every build year | Only a build year whose tranche has a different limit |
+| EquityFinancierShareLowerLimit | Lower bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| EquityFinancierShareUpperLimit | Upper bound on EquityFinancierShare (FRC5). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| EquityCurrencyShareLowerLimit | Lower bound on EquityCurrencyShare (FRC6). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| EquityCurrencyShareUpperLimit | Upper bound on EquityCurrencyShare (FRC6). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| DebtFinancierShareLowerLimit | Lower bound on DebtFinancierShare (FRC9). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| DebtFinancierShareUpperLimit | Upper bound on DebtFinancierShare (FRC9). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| DebtCurrencyShareLowerLimit | Lower bound on DebtCurrencyShare (FRC10). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
+| DebtCurrencyShareUpperLimit | Upper bound on DebtCurrencyShare (FRC10). | NewFinancing | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The commitment year of each tranche it applies to. Fill every build year |
 | GearingLowerLimit | Lower bound on the sum of DebtFinancierShare across all financiers for the tranche of technology t committed in year cy (FRC12). | NewFinancing | One row for each technology | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
 | GearingUpperLimit | Upper bound on the sum of DebtFinancierShare across all financiers for the tranche of technology t committed in year cy (FRC12). | NewFinancing | One row for each technology | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
 | FinancierContributionUpperLimit | Upper bound on the debt, equity and grants financier c provides to the tranche of technology t committed in year cy, as a share of InvestmentNeeds (FRC13). | NewFinancing | One row for each technology and financier | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
@@ -732,12 +737,12 @@ These set the limits within which MINFin chooses tariffs and grants. A grants ce
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
-| ContractedOutputRateLowerLimit | Lower bound on ContractedOutputRate. For contracts outside KV it applies in every year (FAC1). For vintage contracts it applies in the year the rate is first set and in each reset year (FAC1V). The rate is first set in the commitment year, or in BaseYear for a plant built earlier. A new plant then uses the bound entered for its commitment year, and an existing plant the bound entered for that plant, or the Time independent bound of the contract where it has none. In a reset year the bound entered for that year is used. Where a reset year falls in the year the rate is first set, the bound of that reset year is used, or the starting bound where the reset year has none. | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
-| ContractedOutputRateUpperLimit | Upper bound on ContractedOutputRate, applied in the same years as the lower bound (FAC1, FAC1V). | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
-| ContractedCapacityRateLowerLimit | Lower bound on ContractedCapacityRate. For contracts outside KV it applies in every year (FAC2). For vintage contracts it applies in the year the rate is first set and in each reset year (FAC2V). The bound for each of these years is read in the same way as ContractedOutputRateLowerLimit. | ContractedNetRevenue | One row for each contract and currency | currency per unit of capacity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
-| ContractedCapacityRateUpperLimit | Upper bound on ContractedCapacityRate, applied in the same years as the lower bound (FAC2, FAC2V). | ContractedNetRevenue | One row for each contract and currency | currency per unit of capacity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
-| MarketOutputRateLowerLimit | Lower bound on MarketOutputRate in each year (FAC3). | MarketRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
-| MarketOutputRateUpperLimit | Upper bound on MarketOutputRate in each year (FAC3). | MarketRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: leave blank | Normal contract: every year it applies. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
+| ContractedOutputRateLowerLimit | Lower bound on ContractedOutputRate. For contracts outside KV it applies in every year (FAC1). For vintage contracts it applies in the year the rate is first set and in each reset year (FAC1V). The rate is first set in the commitment year, or in BaseYear for a plant built earlier. A new plant then uses the bound entered for its commitment year, and an existing plant the bound entered for that plant, or the Time independent bound of the contract where it has none. In a reset year the bound entered for that year is used. Where a reset year falls in the year the rate is first set, the bound of that reset year is used, or the starting bound where the reset year has none. | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
+| ContractedOutputRateUpperLimit | Upper bound on ContractedOutputRate, applied in the same years as the lower bound (FAC1, FAC1V). | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
+| ContractedCapacityRateLowerLimit | Lower bound on ContractedCapacityRate. For contracts outside KV it applies in every year (FAC2). For vintage contracts it applies in the year the rate is first set and in each reset year (FAC2V). The bound for each of these years is read in the same way as ContractedOutputRateLowerLimit. | ContractedNetRevenue | One row for each contract and currency | currency per unit of capacity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
+| ContractedCapacityRateUpperLimit | Upper bound on ContractedCapacityRate, applied in the same years as the lower bound (FAC2, FAC2V). | ContractedNetRevenue | One row for each contract and currency | currency per unit of capacity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to; rate limits also in each reset year |
+| MarketOutputRateLowerLimit | Lower bound on MarketOutputRate in each year (FAC3). | MarketRevenue | One row for each contract and currency | currency per unit of activity | A value for every year, used where the year column is blank | A year whose value differs |
+| MarketOutputRateUpperLimit | Upper bound on MarketOutputRate in each year (FAC3). | MarketRevenue | One row for each contract and currency | currency per unit of activity | A value for every year, used where the year column is blank | A year whose value differs |
 | GrantsLowerLimit | Lower bound on Grants from financier c in currency x to the tranche of technology t committed in year cy, as a share of InvestmentNeeds (FAC4). | NonOperatingRevenue | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
 | GrantsUpperLimit | Upper bound on Grants from financier c in currency x to the tranche of technology t committed in year cy, as a share of InvestmentNeeds (FAC4). | NonOperatingRevenue | One row for each technology, financier and currency | share between 0 and 1 | Leave blank. Not read | The year the capital is committed |
 | GrantsCeiling | Upper bound on the sum of Grants committed by financier c in currency x to tranches with commitment year y, in currency x. It applies across all technologies (FAC5) or across the technologies in group g (FAC6). It applies to each commitment year separately and does not accumulate across years. | NonOperatingRevenue | One row for each financier and currency. A group ceiling uses rows named GrantsCeilingGroup | currency | Leave blank. Not read | The year the capital is committed |
@@ -762,7 +767,7 @@ MINFin chooses these within the limits the user sets. Each one can also be fixed
 
 InterestRate and ReturnOnEquity are always inputs. MINFin never chooses them.
 
-**Example of fixing a share.** A sponsor must fund exactly 30% of Solar as equity. On NewFinancing, type 0.3 in EquityFinancierShareLowerLimit and 0.3 in EquityFinancierShareUpperLimit, both in the Time independent column of the Solar and Sponsor row.
+**Example of fixing a share.** A sponsor must fund exactly 30% of Solar as equity. On NewFinancing, type 0.3 in EquityFinancierShareLowerLimit and 0.3 in EquityFinancierShareUpperLimit, both on the Solar and Sponsor row, in the column of each year Solar is built. For a plant built in 2028 and 2030, that is the 2028 and 2030 columns.
 
 **Example of letting MINFin choose a tariff.** The Solar contract can be priced between 0.06 and 0.10 per kWh. On ContractedNetRevenue, type 0.06 in ContractedOutputRateLowerLimit and 0.10 in ContractedOutputRateUpperLimit for that contract and currency, in each year the contract runs. MINFin picks the lowest price in that range that keeps Solar inside its financing gap tolerances and coverage limits.
 
@@ -818,14 +823,14 @@ Each example shows exactly what to type. "TI" means the Time independent value c
 
 ### ContractedNetRevenue sheet
 
-- **A simple contract with a fixed price.** PPA_Solar sells all of Solar's contracted output to Distribution at 0.08. In each year the contract runs, type ContractedOutput for Solar, ContractedOutputActivityRatio 1 and ContractedOutputRate 0.08 on the USD row. Leave the rate limits blank.
+- **A simple contract with a fixed price.** PPA_Solar sells all of Solar's contracted output to Distribution at 0.08. In each year the contract runs, type ContractedOutput for Solar, ContractedOutputActivityRatio 1, and 0.08 as both ContractedOutputRateLowerLimit and ContractedOutputRateUpperLimit on the USD row. A price has no row of its own. Equal limits fix it.
 - **A contract where MINFin chooses the price.** Instead of ContractedOutputRate, type ContractedOutputRateLowerLimit 0.06 and ContractedOutputRateUpperLimit 0.10 in each year.
 - **A vintage contract.** Type ContractLength 20 in TI. Type the rate limits in TI as the default for every plant, or in a build-year column for plants built that year. Type RateEscalationLowerLimit 0 and RateEscalationUpperLimit 0.02 in TI.
-- **A capacity charge.** Type ContractedCapacityActivityRatio 1 and ContractedCapacityRate, or its limits, on the contract's rows. Leave ContractedCapacity blank to use the plant's own capacity.
+- **A capacity charge.** Type ContractedCapacityActivityRatio 1 and the ContractedCapacityRate limits on the contract's rows, equal to fix the charge. Leave ContractedCapacity blank to use the plant's own capacity.
 
 ### MarketRevenue sheet
 
-- **Retail sales.** Distribution sells to consumers through Retail_Domestic. In each year type MarketOutput for Distribution, MarketOutputActivityRatio for each retail arrangement so they add up to 1, and MarketOutputRate or its limits on the currency row.
+- **Retail sales.** Distribution sells to consumers through Retail_Domestic. In each year type MarketOutput for Distribution, MarketOutputActivityRatio for each retail arrangement so they add up to 1, and the MarketOutputRate limits on the currency row, equal to fix the tariff.
 
 ### NonOperatingRevenue sheet
 
@@ -1079,9 +1084,9 @@ A value in a build-year column takes precedence over the Time independent value.
 
 - If rate limits are entered, MINFin chooses the price within them.
 - If no rate limits are entered, the rate typed in is used as data. On a vintage contract it is the plant's signed starting price.
-- To fix a price, either enter the rate with no limits, or set the lower limit equal to the upper limit.
+- To fix a price, set the lower limit equal to the upper limit. The rates themselves have no input rows.
 
-**Example.** An existing plant has a signed tariff of 0.085 per kWh in USD. Enter ContractedOutputRate of 0.085 on that plant's row with no rate limits. MINFin uses 0.085 and applies the escalation limits from there.
+**Example.** An existing plant has a signed tariff of 0.085 per kWh in USD. Enter 0.085 as both ContractedOutputRateLowerLimit and ContractedOutputRateUpperLimit on that plant's row. MINFin uses 0.085 and applies the escalation limits from there.
 
 ### Capacity charges
 
@@ -1192,21 +1197,21 @@ A solar plant is built in 2026 for 100. It sells 300 GWh a year from 2027 to a d
 | NewFinancing | InterestGrace | Solar, Bank | Time independent | 0 |
 | NewFinancing | FinMode | Solar, Bank and Solar, Sponsor | Time independent | 1 |
 | NewFinancing | InterestRate | Solar, Bank, USD | Time independent | 0.06 |
-| NewFinancing | DebtFinancierShareLowerLimit and UpperLimit | Solar, Bank | Time independent | 0.7 and 0.7 |
-| NewFinancing | EquityFinancierShareUpperLimit | Solar, Bank | Time independent | 0 |
+| NewFinancing | DebtFinancierShareLowerLimit and UpperLimit | Solar, Bank | 2026, the commitment year | 0.7 and 0.7 |
+| NewFinancing | EquityFinancierShareUpperLimit | Solar, Bank | 2026 | 0 |
 | NewFinancing | EquityHoldingPeriod | Solar, Sponsor | Time independent | 20 |
 | NewFinancing | ReturnOnEquity | Solar, Sponsor, USD | Time independent | 0.12 |
-| NewFinancing | DebtFinancierShareUpperLimit | Solar, Sponsor | Time independent | 0 |
+| NewFinancing | DebtFinancierShareUpperLimit | Solar, Sponsor | 2026 | 0 |
 | NewFinancing | ShortfallTolerance, SurplusTolerance | Solar, Dist | Every year | 999999999 |
 | NonOperatingRevenue | TotalOutput | Solar, Dist | 2027 to 2040 | 300 |
 | ContractedNetRevenue | ContractedOutput | Solar | 2027 to 2040 | 300 |
 | ContractedNetRevenue | ContractedOutputActivityRatio | PPA | 2027 to 2040 | 1 |
-| ContractedNetRevenue | ContractedOutputRate | PPA, USD | 2027 to 2040 | 0.10 |
+| ContractedNetRevenue | ContractedOutputRateLowerLimit and ContractedOutputRateUpperLimit | PPA, USD | 2027 to 2040 | 0.10 in both, which fixes the price |
 | Expenses | ContractedInputActivityRatio | PPA | 2027 to 2040 | 1 |
 | Expenses | FixedCost | Solar, USD | 2027 to 2040 | 5 |
 | MarketRevenue | MarketOutput | Dist | 2027 to 2040 | 300 |
 | MarketRevenue | MarketOutputActivityRatio | Retail | 2027 to 2040 | 1 |
-| MarketRevenue | MarketOutputRate | Retail, USD | 2027 to 2040 | 0.12 |
+| MarketRevenue | MarketOutputRateLowerLimit and MarketOutputRateUpperLimit | Retail, USD | 2027 to 2040 | 0.12 in both |
 
 The Bank lends only and the Sponsor invests equity only, which is why each has one of its share upper limits set to 0. The Bank's debt share is fixed at 0.7, so the Sponsor provides the remaining 0.3.
 
@@ -1237,7 +1242,7 @@ Each row changes one input from the example above.
 | Cheaper loan | InterestRate 0.06 becomes 0.04 | FinancingRequirement in 2028 falls to 15.15. OBJ1 falls to 90 |
 | Let MINFin choose the debt share | Debt share limits 0.7 and 0.7 become 0.5 and 0.8 | MINFin chooses 0.8 debt and 0.2 equity, because debt at 6% costs less than equity at 12%. OBJ1 falls to 95 |
 | A grant | A donor with GrantsUpperLimit 0.2 | MINFin draws a grant of 20, so CAPEX is 80. FinancingRequirement in 2028 falls to 13.24. OBJ1 falls to 78 |
-| Lower tariff | ContractedOutputRate 0.10 becomes 0.05 | Solar's FundingAvailability falls to 10. It has a shortfall of 6.55 in 2028. OBJ2 rises from 8 to 32. Dist's FundingAvailability rises to 21 |
+| Lower tariff | Both PPA rate limits 0.10 become 0.05 | Solar's FundingAvailability falls to 10. It has a shortfall of 6.55 in 2028. OBJ2 rises from 8 to 32. Dist's FundingAvailability rises to 21 |
 | Let MINFin set the tariff | Rate limits 0.02 and 0.20 in place of the fixed rate, ShortfallTolerance 0 from 2027 | MINFin sets the tariff each year to just cover Solar's costs. 0.0427 in 2027, 0.0718 in 2028, falling to 0.0287 from 2036. The gap is zero in every year from 2027 |
 | No shortfall allowed in any year | ShortfallTolerance 0 in 2026 as well | No solution. Solar has no revenue in 2026, so no tariff can cover the 7.80 |
 
@@ -1297,7 +1302,7 @@ Use this section for questions about how power sectors are organised, regulated 
 | --- | --- | --- |
 | Vertically integrated utility | One company, usually state-owned, generates, transmits, distributes and sells power. Common in many low- and middle-income countries | Either one technology for the whole utility, or one technology for each part (generation, transmission, distribution) in one group, linked by internal contracts. With internal contracts, give the contract wide rate limits so MINFin sets the transfer price. Retail sales are a market arrangement from the distribution technology with no buyer |
 | Single buyer | Independent power producers (IPPs) sell all their output to one state buyer under long-term contracts. The buyer resells to consumers at a regulated tariff | Each IPP or group of IPPs is a technology in an "IPP" group. Each sells to the buyer technology through a contract on ContractedNetRevenue, usually a vintage contract with ContractLength. The buyer sells to consumers through a market arrangement on MarketRevenue |
-| Wholesale market | Generators sell into a market at a market price, and suppliers buy from it | Generators sell through market arrangements on MarketRevenue. Enter the expected market price as MarketOutputRate, or give rate limits to find the price needed |
+| Wholesale market | Generators sell into a market at a market price, and suppliers buy from it | Generators sell through market arrangements on MarketRevenue. Enter the expected market price as equal MarketOutputRate limits, or give a wider range to find the price needed |
 | Retail competition | Consumers choose their supplier | Each supplier is a technology buying through contracts or markets and selling to consumers through its own market arrangement |
 | Mini-grids and off-grid | Small local systems, often private, selling directly to customers | A technology in its own group, selling to customers outside the model through a market arrangement. Capital subsidies and grants are often large here |
 | Imports and exports | Power traded with neighbouring countries | Exports are a contract or market arrangement with no buyer in the model. Imports can be a technology with no investment that sells to the buyer at the import price |
@@ -1325,7 +1330,7 @@ This was run in MINFin, using "A complete small example". Solar is an IPP that s
 | Price cap or incentive regulation | The tariff is set for several years and rises with inflation minus an efficiency factor | Fix the starting rate and set RateEscalationLowerLimit and RateEscalationUpperLimit to the allowed yearly change. Example. Inflation of 5% minus an efficiency factor of 2% gives limits of 0.03 and 0.03. Escalation limits work on MarketRevenue tariffs and on vintage contracts. On a contract with no ContractLength they are not used, and MINFin prints a warning. On MarketRevenue a blank escalation limit means no limit |
 | Tariff freeze | The tariff is not allowed to change | Set the rate, or set the lower limit equal to the upper limit, at today's level |
 | Cost-reflective tariff | A tariff that covers all costs including financing | The tariff MINFin chooses with wide rate limits and no shortfall allowed |
-| Customer classes and cross-subsidies | Industry often pays more than households, and a lifeline tariff keeps the first units cheap for poor households | One market arrangement per customer class on MarketRevenue, each with its own MarketOutputActivityRatio and MarketOutputRate. Example. Dist sells 40% to households at 0.06 and 60% to industry at 0.14. On 300 GWh that gives 7.2 plus 25.2, which is 32.4. The two MarketOutputActivityRatio values must add up to 1 |
+| Customer classes and cross-subsidies | Industry often pays more than households, and a lifeline tariff keeps the first units cheap for poor households | One market arrangement per customer class on MarketRevenue, each with its own MarketOutputActivityRatio and MarketOutputRate limits. Example. Dist sells 40% to households at 0.06 and 60% to industry at 0.14. On 300 GWh that gives 7.2 plus 25.2, which is 32.4. The two MarketOutputActivityRatio values must add up to 1 |
 | Regulatory lag | Tariff changes come late, after costs have risen | Use RateEscalationUpperLimit to limit how fast the tariff can catch up |
 
 ### Utility finances
@@ -1370,9 +1375,9 @@ These are illustrations only. FinTrack and FinCoRE give sources and estimates fo
 | Idea | Plain meaning | In MINFin |
 | --- | --- | --- |
 | Power purchase agreement (PPA) | A long-term contract to buy a plant's output at an agreed price | A contract on ContractedNetRevenue, usually a vintage contract with ContractLength |
-| Two-part tariff | A capacity charge for being available plus an energy charge per unit generated | ContractedCapacityRate on ContractedCapacity plus ContractedOutputRate on output |
+| Two-part tariff | A capacity charge for being available plus an energy charge per unit generated | ContractedCapacityRate on ContractedCapacity plus ContractedOutputRate on output, each fixed or bounded through its limits |
 | Take-or-pay | The buyer pays even when it does not take the power | A capacity charge, or ForgoneOutput and ForgoneOutputRate for curtailed energy |
-| Feed-in tariff | A fixed price for all output from a type of plant | A fixed ContractedOutputRate with no rate limits |
+| Feed-in tariff | A fixed price for all output from a type of plant | ContractedOutputRateLowerLimit and ContractedOutputRateUpperLimit both set to the tariff |
 | Auction or tender | Prices set by competitive bidding | Enter the expected winning price, or give rate limits and let MINFin find the price needed |
 | Dollar-denominated PPA | The price is set in a hard currency, so the buyer carries the currency risk | Enter the rate in the hard currency. The buyer earns in local currency, so its costs rise in local terms when the currency weakens. Test with the ExchangeRate path |
 | Indexation | The price rises each year with inflation or another index | Both escalation limits equal to the index. Example. 0.02 and 0.02 for 2% a year |
@@ -1871,7 +1876,7 @@ A scenario is a copy of the base input file with a small number of inputs change
 | Shorter or longer power purchase agreements | Change ContractLength | ContractedNetRevenue | 20 years becomes 15 |
 | Renegotiate an existing plant's tariff | Enter rate limits on that plant's row so MINFin can choose a new price | ContractedNetRevenue | Lower limit 0.06, upper limit 0.085 |
 | Indexed tariffs | Set both escalation limits to the index rate. The contract needs a ContractLength, or the limits are not used | ContractedNetRevenue | 0.02 and 0.02 for 2% a year |
-| Add a capacity payment | Enter ContractedCapacityActivityRatio of 1 and a ContractedCapacityRate or its limits | ContractedNetRevenue | 150,000 per MW a year |
+| Add a capacity payment | Enter ContractedCapacityActivityRatio of 1 and the ContractedCapacityRate limits, equal to fix the charge | ContractedNetRevenue | 150,000 per MW a year |
 | Pay generators for curtailment | Enter ForgoneOutput and ForgoneOutputRate | NonOperatingRevenue | 30 GWh at 0.05 per kWh |
 
 ### A standard set of runs
@@ -1943,7 +1948,7 @@ Running with `--diagnostics checks.xlsx` writes a second workbook that shows eac
 | DebtFinancierShare, EquityFinancierShare | Share of each tranche funded by each financier | Shows which financiers MINFin chose |
 | DebtCurrencyShare, EquityCurrencyShare | Currency split of each financier's contribution | Shows the currency mix MINFin chose |
 | Grants | Grant drawn against each tranche | Compare with the grant limits |
-| ContractedOutputRate, ContractedCapacityRate, MarketOutputRate | Tariffs | Chosen by MINFin where limits were entered, otherwise the entered values |
+| ContractedOutputRate, ContractedCapacityRate, MarketOutputRate | Tariffs | Chosen by MINFin within the rate limits. Where the two limits are equal, the price is that value |
 | CorporateTax | Tax paid each year | Zero in loss-making years |
 | TerminalFinancingRequirement | Payments on new financing due after the last model year, in BaseYear values | Counted in OBJ1 but not in the yearly FinancingGap |
 
