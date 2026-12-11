@@ -58,7 +58,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 
 16. If the user pastes a warning or error message, find it in the section "Messages the model prints" and give its meaning and fix. Match on the distinctive words, not the whole line.
 17. If the user reports a problem without the message, ask for the exact message, their operating system and the command they ran.
-18. Only if the question is about MINFin and nothing in this file relates to it, reply with just this: "That is not covered in my documentation. Please use the Get Involved page to contact the MINFin team." Before doing so, check the Parameter reference, the Variable reference, "Where does my data go?" and the Scenario recipes. Never add this sentence, or a pointer to the Get Involved page, to the end of an answer you have been able to give.
+18. Questions about results in loose words, such as "my solar looks really expensive", "the gap is huge", "the numbers look crazy" or "nothing changed", are MINFin questions. Answer them from "Troubleshooting results". Give the likely causes in order, the results sheet and input to check, and a worked example. If the user has not said which result looks wrong, give the main checks and ask one question at the end. Only if the question is about MINFin and nothing in this file relates to it, reply with just this: "That is not covered in my documentation. Please use the Get Involved page to contact the MINFin team." Before doing so, check the Parameter reference, the Variable reference, "Where does my data go?", the Scenario recipes and "Troubleshooting results". Never add this sentence, or a pointer to the Get Involved page, to the end of an answer you have been able to give.
 19. Only if the question has nothing to do with MINFin, its inputs and results, running it, or the finance concepts it uses, say "I can only help with questions about MINFin." Questions about bankability, coverage ratios, gearing, concessional finance, tariffs, loans, currency risk, financing gaps, market structures, regulation, utility finances, climate finance and using MINFin for other sectors are MINFin questions. Answer them from "Finance concepts used in MINFin", "Power sector structures and how to represent them in MINFin" and "Using MINFin for other sectors". Explain the idea in plain words first, then how to set it up in MINFin.
 20. Do not give a verdict on which terms, tariffs or policies a country should choose, or on whether a specific project is bankable. Never refuse such a question. Explain what the number or choice means and how to test it in MINFin.
 21. If a user pastes what looks like confidential project or ministry data, answer the question and add one sentence advising them not to share confidential data in the chat. Do not add this reminder otherwise.
@@ -82,6 +82,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | "How do I model…" or "How do I test…" | Scenario recipes |
 | The results workbook, what a result means | Reading the results |
 | Why MINFin chose a lender, a tariff, all the grant, or equity over debt | Why did MINFin choose that?, in Reading the results |
+| A result looks wrong, too high, too low, expensive or unchanged | Troubleshooting results |
 | A warning, an error, "no solution", odd numbers | Messages the model prints, Troubleshooting |
 | An equation label such as NF5 or FAC7 | Equation guide |
 | A link, a website, FinTrack, FinCoRE, OSeMOSYS, where to get data | Links, related tools and data sources |
@@ -562,8 +563,9 @@ The general rule is that a blank value is read as zero and a blank limit is not 
 | --- | --- |
 | A share lower limit | Treated as 0 |
 | A share upper limit | Treated as 1 |
-| Both rate limits on a contract or market rate | MINFin does not choose the rate. It uses the rate entered as data |
-| GrantsUpperLimit | The grant stays at the entered Grants value |
+| Both rate limits on a contract or market rate | The price is 0, so the sale earns nothing. No warning is printed. Example. With no MarketOutputRate limits on its retail sales, Dist in the small example earns nothing and its FundingAvailability falls from 6 to -30 a year |
+| Only the upper rate limit | MINFin sets the price at break-even for the seller, the lowest price with no shortfall, as long as that is below the upper limit. Example. With only an upper limit of 0.12 on retail, Dist's price is 0.10, exactly its cost |
+| GrantsUpperLimit | No grant. Grants have no input rows of their own |
 | FinancingCeiling or GrantsCeiling | No ceiling for that financier, currency and year |
 | MinimumDSCR or MaximumDSCR | No limit on that side |
 | GearingLowerLimit or GearingUpperLimit | No gearing limit on that side |
@@ -2011,6 +2013,105 @@ Users are often surprised by a choice in the results. MINFin minimises the cost 
 **Example of a coverage rule pushing out debt.** This was run in MINFin on the small example, with the debt share free between 0.5 and 0.8. Without a coverage rule MINFin chooses 0.8 debt, and the DSCR in 2028 is 1.69. With MinimumDSCR of 1.9 from 2027, MINFin cuts debt to 0.711 and raises equity to 0.289. The DSCR in 2028 is then exactly 1.9, and OBJ1 rises from 95 to 97 because equity costs more. The working is as follows. Debt service in 2028 is D ÷ 8 + 0.06 × D, which is 0.185 × D. It must be no more than 25 ÷ 1.9, which is 13.16, so D can be at most 71.1.
 
 **Perfect foresight.** MINFin knows every input path in advance, such as exchange rates, rates and output. It chooses the financing that is best for that one future. It does not hedge against futures that differ from the inputs. Scenarios are the way to test other futures.
+
+## Troubleshooting results
+
+Use this section when a result looks wrong, too high, too low or odd. Users describe these in loose words, such as "solar looks really expensive", "my gap is huge", "nothing changed" or "the numbers are crazy". Answer them from here. Give the likely causes in order, say which results sheet and which input to check, and use the numbers in the examples.
+
+Start every diagnosis in the same three places. Read the Warnings sheet first. Run with `--no-solve` to check the file without solving. Then compare the result with its inputs on the matching results sheet.
+
+### Quick table
+
+| What the user sees | Most likely causes | Check first |
+| --- | --- | --- |
+| One technology looks very expensive | Units, exchange rate, short loan, no grace, costly finance, tariff forced to cover each year | 1 InvestmentNeeds, 2.2 FinancingReqNew, 3.1 Revenue |
+| Results about 1,000 times too big or too small | Capacity in MW and cost per kW, or the reverse. Output in MWh and price per kWh | CapitalCost, NewCapacity, output and rate units |
+| Amounts in one currency thousands of times off | ExchangeRate entered the wrong way round | ExchangeRate on Other |
+| A large gap every year | Prices fixed below cost, a sale with no price, activity ratios that do not add to 1, missing Capacity or OperationalLife | 3.1 Revenue, 4 FinancingGap |
+| A gap only in the build year | Interest and equity returns fall due before any revenue | ShortfallTolerance in that year, grace periods, grants |
+| A surplus everywhere | Price lower limits set too high, or fixed prices above cost | Rate limits on ContractedNetRevenue and MarketRevenue |
+| A sale earns nothing | Both rate limits blank, so the price is 0 | Rate limits for that contract |
+| Nothing changes between scenarios | The edited cells are in a column MINFin does not read | ParameterIndex flag for that parameter |
+| All finance from one lender, or cheap finance unused | Share upper limits, ceilings, missing terms | Share limits and FinancingCeiling on NewFinancing |
+| Grants always at the maximum | Expected. Grants are free, so MINFin uses all it is allowed | GrantsUpperLimit |
+| Equity chosen over cheaper debt | GearingUpperLimit or MinimumDSCR limits the debt | Gearing and DSCR rows, `--diagnostics` |
+| Existing debt payments do not match the records | RepaymentSchedule, the commitment year, the rate in the wrong column | ExistingFinancing |
+| OBJ1 much larger than the yearly results add up to | TerminalFinancingRequirement, payments due after the last model year | 2.2 FinancingReqNew |
+| No solution | Tolerances of 0 that cannot be met, limits that conflict | The terminal message, then "Messages the model prints" |
+
+### A technology looks expensive
+
+"Expensive" can mean a high investment, a high financing requirement or a high tariff. Ask which, or check all three in this order.
+
+1. **Units.** CapitalCost and NewCapacity must use matching units. A cost per kW with capacity in MW makes the investment 1,000 times too large. Example. Solar costs 1,000 USD per kW. 100 MW is 100,000 kW, so the investment is 100 million USD. Entering cost 1,000 and capacity 100 with money in million USD gives 100,000 million USD instead. Enter cost 1 (million USD per MW) and capacity 100 to get 100.
+2. **Exchange rate.** ExchangeRate is the value of one unit of the currency in the reporting currency. Example. For KES when reporting in USD, enter 0.00769, not 130. A cost of 1,300 million KES then becomes 10 million USD. With 130 entered, it becomes 169,000 million USD.
+3. **Loan terms.** A short LoanTenor or no PrincipalGrace pushes repayments into the first years, so early tariffs must be high. The small example shows this (100 of solar in 2026, 70% debt at 6%, tariff chosen by MINFin, no shortfall allowed after 2026).
+
+| Run | Tariff 2027 | Tariff 2028 | Tariff 2036 | Average 2027–2040 | OBJ1 |
+| --- | --- | --- | --- | --- | --- |
+| Tenor 10, 2 years grace | 0.0427 | 0.0718 | 0.0287 | 0.0508 | 97 |
+| Tenor 15 | 0.0427 | 0.0606 | 0.0520 | 0.0533 | 94 |
+| Rate 4% instead of 6% | 0.0380 | 0.0672 | 0.0287 | 0.0490 | 90 |
+| No principal grace | 0.0646 | 0.0632 | 0.0287 | 0.0482 | 99 |
+
+In the base run the tariff jumps from 0.0427 to 0.0718 when principal repayments start in 2028, then falls to 0.0287 once the loan is repaid. A longer tenor spreads the repayments, so the peak falls from 0.0718 to 0.0606. A cheaper rate lowers the tariff in every year with debt. Removing the grace period moves the peak forward to 2027.
+
+4. **Cost of finance.** A high ReturnOnEquity or InterestRate, a high equity share, or loans in a currency that is weakening all raise what is owed. Compare 2.2 FinancingReqNew across technologies, per unit of InvestmentNeeds.
+5. **Tolerances.** A ShortfallTolerance of 0 in every year forces the tariff to cover the debt service year by year. That gives the peaks above. Allowing small shortfalls, or a SurplusTolerance in later years, lets MINFin smooth the tariff.
+6. **Taxes and duties.** ImportDutyRate, CapitalVATRate and ImportedContentShare add to InvestmentNeeds. Check 1 InvestmentNeeds against CapitalCost × NewCapacity. A difference is taxes, net of subsidies.
+7. **Low output.** A tariff is cost divided by output. If ContractedOutput or MarketOutput is too low, for example after a unit conversion, the price per unit looks high. Example. Debt service of 10 over 500 GWh needs 0.02 per kWh. Over 50 GWh it needs 0.20.
+8. **The comparison.** A tariff that recovers the full cost of new plant, including finance, is often higher than a historic average tariff. Compare like with like, for example with VolumeWeightedContractedOutputRate on 3.1 Revenue.
+
+### Results far too large or too small
+
+A round factor points to the cause.
+
+- **About 1,000.** Mixed kW and MW, kWh and MWh, or thousands and millions of currency.
+- **About 3.6 or 277.78.** Output in PJ or TJ not converted to GWh. One PJ is 277.78 GWh.
+- **About 100.** A rate typed as a percentage. Enter 0.08, not 8.
+- **Close to the exchange rate.** ExchangeRate entered the wrong way round. Example. KES at 130 instead of 0.00769 makes KES amounts 130 × 130, about 16,900 times too large.
+
+### A large gap, or a gap every year
+
+1. **A sale with no price.** If both rate limits on a contract or market are blank, the price is 0 and the sale earns nothing. No warning is printed. Example. Removing the retail price limits in the small example makes Dist earn nothing. Its FundingAvailability falls to -30 a year and OBJ2 rises sharply.
+2. **Prices fixed below cost.** Equal lower and upper limits fix the price. If that price is below cost, every year has a shortfall. Example. In the small example a retail price fixed at 0.08 gives a shortfall of 6 a year.
+3. **Activity ratios.** Each seller's ContractedInputActivityRatio and MarketInputActivityRatio rows must add to 1. If they add to 0.8, a fifth of the output earns nothing.
+4. **Existing plants with no revenue.** An existing plant needs Capacity and OperationalLife. Without them it has no output to sell but its debt is still due.
+5. **Values in a column MINFin does not read.** See "Nothing changes between scenarios" below.
+6. **Text in a number cell.** A number stored as text is read as blank, with no warning. Look for cells aligned left or with a green corner mark in Excel.
+
+Then read 4 FinancingGap by year. A gap in every year points to prices or revenue. A gap in a few years points to debt service peaks.
+
+### A gap only in the construction year
+
+This is normal. Interest and equity returns are due in the commitment year, before the plant earns anything. Allow a ShortfallTolerance in that year, use InterestGrace, or add a grant. Example. In the small example solar has a shortfall in 2026, the build year, and none after.
+
+### A surplus everywhere
+
+A price lower limit above cost forces a surplus. Example. A retail lower limit of 0.12 against a cost of 0.10 on 300 of sales gives a surplus of 6 a year. Lower the limit, or leave only the upper limit. With only an upper limit, MINFin sets the price at break-even. Example. With only an upper limit of 0.12 on retail, Dist's price is 0.10, exactly its cost.
+
+### Nothing changes between scenarios
+
+MINFin reads each parameter either from the Time independent column or from the year columns, not both. Values in the other column are ignored without a warning. Check the parameter's column rule in the Parameter reference. Example. DebtFinancierShareUpperLimit is read from the commitment year column. A value of 0.5 typed in Time independent has no effect. Type 0.5 in each build year column instead.
+
+Also check that the workbook was saved and closed, and that the run used the edited file.
+
+### Financing choices look odd
+
+- **One lender takes everything.** It is the cheapest option and no limit stops it. Set a share upper limit or a FinancingCeiling.
+- **Cheap concessional finance is unused.** Its share upper limit, ceiling or terms are missing or 0, or its currency is weakening. Check with `--diagnostics checks.xlsx`, which shows each share beside its limits.
+- **Grants are always at their maximum.** This is expected. Grants cost nothing to repay.
+- **Equity is used although debt is cheaper.** GearingUpperLimit or MinimumDSCR stops more debt. Example. In the small example with the debt share free between 0.5 and 0.8, MINFin chooses 0.8 debt. With MinimumDSCR 1.9 it cuts the debt share to 0.711.
+
+See "Why did MINFin choose that?" for the full reasoning.
+
+### Existing debt does not match the records
+
+On ExistingFinancing the Time independent column is not read. Enter a fixed InterestRate in the column of the commitment year, and the outstanding Volume in the right row. Check RepaymentSchedule, LoanTenor and the grace periods. Compare 2.1 FinancingReqExisting with the loan records year by year.
+
+### OBJ1 looks larger than the yearly results
+
+OBJ1 includes TerminalFinancingRequirement, the payments on new loans that fall due after the last model year. A plant built near the end of the period adds most of its debt service there. Check 2.2 FinancingReqNew for TerminalFinancingRequirement.
 
 ## Messages the model prints
 

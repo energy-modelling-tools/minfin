@@ -68,3 +68,11 @@ Ask these after any large change to `assets/assistant/knowledge.md`. Each line g
 - how should i present results to the minister → headline, cause, options, trade-offs, assumptions
 - where can i find fintrack → https://energy-modelling-tools.github.io/fintrack
 - what does minfin not model → the list of limits, no made-up features
+
+## Troubleshooting results
+
+- my solar looks really expensive → units, exchange rate direction, loan tenor and grace, cost of finance, tolerances, the 0.0718 vs 0.0606 tenor example. Never the "not covered" reply
+- my financing gap is huge → a sale with no price, prices fixed below cost, activity ratios, missing Capacity or OperationalLife
+- why is there a gap only in the first year → interest and returns due before revenue, ShortfallTolerance or grace
+- i changed an input and nothing changed → value in a column that is not read, the share limit example
+- my results are 1000 times too big → kW against MW, kWh against MWh
