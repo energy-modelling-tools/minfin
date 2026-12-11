@@ -83,6 +83,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | The results workbook, what a result means | Reading the results |
 | Why MINFin chose a lender, a tariff, all the grant, or equity over debt | Why did MINFin choose that?, in Reading the results |
 | A result looks wrong, too high, too low, expensive or unchanged | Troubleshooting results |
+| How to close or reduce a gap, options for a government, which options suit a technology or an owner | Closing a financing gap |
 | A warning, an error, "no solution", odd numbers | Messages the model prints, Troubleshooting |
 | An equation label such as NF5 or FAC7 | Equation guide |
 | A link, a website, FinTrack, FinCoRE, OSeMOSYS, where to get data | Links, related tools and data sources |
@@ -1901,6 +1902,155 @@ A useful way to show what financing choices are worth is to run three files and 
 - Keep the base file unchanged and work on copies with descriptive names.
 - Note which inputs each scenario changes.
 - If a scenario gives no solution, loosen ShortfallTolerance first to see the gap, then decide what to change.
+
+## Closing a financing gap
+
+Use this section when a user asks how to close, reduce or fund a gap, what options a government has, or which option suits a technology or an owner. Explain the options in plain words, say which MINFin inputs represent each one, and use the worked numbers. Do not say which option a country should choose. Set out what each one does, who bears the cost and how to test it.
+
+### Step 1. Work out what kind of gap it is
+
+Read 4 FinancingGap by year before choosing an option. Gaps come in three shapes, and each needs different options.
+
+| Shape | What the results show | What it usually means | Options that fit |
+| --- | --- | --- | --- |
+| Build-year gap | A shortfall in the commitment year only | Interest and equity returns are due before the plant earns | Interest grace, grants, accept it as a construction cost |
+| Timing gap | Shortfalls in the early years and surpluses once loans are repaid | Revenue covers the cost over the life, but debt service is front-loaded | Longer loans, a reshaped tariff, refinancing |
+| Structural gap | Shortfalls in most years and little surplus | Revenue never covers the full cost | Higher revenue, lower costs, cheaper finance, subsidy, budget support |
+
+**Worked example.** The small example has 100 of solar built in 2026 and financed with 70 of debt at 6% over 10 years with 2 years of principal grace. The other 30 is equity at 12%. It sells 300 a year at a fixed tariff of 0.06. The results show a total shortfall of 21.6 across 2026 to 2034 and a total surplus of 52.3 in later years. Of the shortfall, 7.8 falls in 2026, which is interest of 4.2 and an equity return of 3.6. This is mostly a timing gap. The plant earns enough over its life, but too late.
+
+### Step 2. The full list of options
+
+The options fall into six groups. Each row gives the MINFin inputs that represent it.
+
+**A. Cheaper or longer finance**
+
+| Option | MINFin inputs | Sheet | Who bears the cost | Watch for |
+| --- | --- | --- | --- | --- |
+| Let MINFin choose the cheapest mix | Widen the financier share limits | NewFinancing | Nobody. It is a better use of what is on offer | Results are only as good as the limits and ceilings |
+| Concessional loans from development banks | Add the lender with its InterestRate, LoanTenor and FinancingCeiling | NewFinancing | The lender's shareholders, often donor governments | Usually only for public borrowers or with a sovereign guarantee. Often in hard currency |
+| Longer loan tenor | Raise LoanTenor | NewFinancing | Lenders take longer risk. Total interest rises | Keep tenor below the OperationalLife |
+| Principal grace | Raise PrincipalGrace | NewFinancing | Nobody directly | It squeezes the same repayments into fewer years. It can make the gap worse |
+| Interest grace | Raise InterestGrace | NewFinancing | Interest is added to the loan | Moves the build-year gap into later years |
+| More debt, less equity | Raise GearingUpperLimit or the debt share limits | NewFinancing | Lenders take more risk | Only helps where debt is cheaper than equity. Lenders may require a MinimumDSCR |
+| Cheaper equity | Lower ReturnOnEquity, for example for public or development equity | NewFinancing | The investor accepts a lower return | Private investors will not accept a return below their cost of capital |
+| Guarantees and risk cover | Not modelled directly. Represent the effect as a lower InterestRate or ReturnOnEquity, a longer LoanTenor, or a higher share limit for the lender that the guarantee brings in | NewFinancing | The guarantor, often the government, takes a contingent liability | State in the results that the guarantee is assumed |
+| Local currency lending | Raise the local currency's DebtCurrencyShareUpperLimit | NewFinancing | Local lenders. Rates are usually higher | Removes currency risk where revenue is in local currency |
+| Refinance existing debt | Change LoanTenor or InterestRate on the existing position | ExistingFinancing | The existing lenders, or a new lender who buys the loan | Needs lender agreement. Often part of a utility rescue |
+
+**B. Less to finance**
+
+| Option | MINFin inputs | Sheet | Who bears the cost | Watch for |
+| --- | --- | --- | --- | --- |
+| Capital grants | Add a grant financier with GrantsUpperLimit and GrantsCeiling | NonOperatingRevenue | Donors or the budget | MINFin always uses the full grant allowed. Use the grant stepping recipe to find the smallest grant that works |
+| Capital subsidy or viability gap funding | CapitalSubsidyRate | InvestmentNeed | The budget | A one-off cost to the treasury in the build year |
+| Import duty or VAT exemption | ImportDutyRate to 0, ImportSubsidyRate, or CapitalVATRate to 0 | InvestmentNeed | The treasury loses tax revenue | Cheaper for the project, not for the country as a whole |
+| Lower capital cost | Lower CapitalCost, for example through competitive auctions or local manufacture | InvestmentNeed | Nobody, if the cost is real | Check the source of the lower cost |
+| Phase or delay investment | Move CapitalCost and NewCapacity to later years, and the output with them | InvestmentNeed and output sheets | Users get the service later | May raise costs elsewhere, for example more diesel |
+
+**C. More revenue**
+
+| Option | MINFin inputs | Sheet | Who bears the cost | Watch for |
+| --- | --- | --- | --- | --- |
+| Raise the tariff | Raise the equal rate limits | ContractedNetRevenue or MarketRevenue | The buyer, and in the end consumers | A higher PPA price moves the gap to the buyer. Check the buyer's own gap |
+| Reshape the tariff over time | Set a lower and an upper limit instead of a fixed price, and a ShortfallTolerance of 0, so MINFin sets the timing | ContractedNetRevenue or MarketRevenue | Consumers pay more early and less later | Large swings may not be acceptable. Use escalation limits to smooth them |
+| Index the tariff | Equal RateEscalationLowerLimit and RateEscalationUpperLimit. Needs a ContractLength, or use MarketRevenue | ContractedNetRevenue or MarketRevenue | Consumers | Matches revenue to rising costs |
+| Capacity payment | ContractedCapacityActivityRatio and ContractedCapacityRate limits | ContractedNetRevenue | The buyer | Gives a fixed income for capital-heavy plants and storage |
+| Output subsidy or feed-in premium | OutputSubsidyRate | NonOperatingRevenue | The budget or a levy | Same effect on the plant as a tariff rise, paid by someone else |
+| Capacity subsidy | CapacitySubsidyRate | NonOperatingRevenue | The budget | Paid whether or not the plant runs |
+| Carbon credits | EmissionsSavings and CarbonPrice | NonOperatingRevenue | Credit buyers | Prices are uncertain. Test a low price |
+| Fewer losses and better bill collection | Raise MarketOutput sold, or enter recovered arrears as Receivables | MarketRevenue, NonOperatingRevenue | Nobody, if achieved | MINFin does not model the cost of the programme. Add it to CapitalCost or FixedCost |
+| Budget transfers | Enter a known transfer as Receivables | NonOperatingRevenue | The budget | Make the transfer visible in the results, not hidden |
+
+**D. Lower operating costs and taxes**
+
+| Option | MINFin inputs | Sheet | Who bears the cost |
+| --- | --- | --- | --- |
+| Lower fixed or fuel costs | FixedCost, VariableCost | Expenses | Nobody, if the saving is real |
+| Fuel subsidy or excise relief | FuelSubsidyRate, ExciseSubsidyRate | Expenses | The budget |
+| Lower corporate or output tax | CorporateTaxRate, OutputTaxRate | Expenses | The treasury |
+
+**E. Change the structure.** Merge loss-making and profitable parts under one owner, or let a profitable part pay a higher transfer price to a loss-making one. In MINFin this means changing contracts and their prices between technologies. See "Power sector structures and how to represent them in MINFin".
+
+**F. Accept the gap and name who funds it.** Some gaps are a public cost by choice, for example rural electrification. Allow a ShortfallTolerance in those years. The FinancingGap is then the budget support needed each year.
+
+### Step 3. The same gap, closed different ways
+
+Each option was run in MINFin on the worked example, one change at a time. Shortfall and surplus are the totals over 2026 to 2040, not discounted. The 7.8 in 2026 is the build-year gap and is in every run unless the option changes it.
+
+| Option | Change | OBJ1 | Shortfall | Years with a shortfall | Surplus |
+| --- | --- | --- | --- | --- | --- |
+| Base | Tariff 0.06 fixed | 97 | 21.6 | 2026–2034 | 52.3 |
+| Raise the tariff | 0.06 to 0.07 | 97 | 8.4 | 2026–2029 | 81.1 |
+| Raise the tariff | 0.06 to 0.08 | 97 | 7.8 | 2026 only | 122.5 |
+| Output subsidy | 0.01 per unit | 97 | 8.4 | 2026–2029 | 81.1 |
+| Reshape the tariff | Limits 0.04 to 0.10, no shortfall after 2026 | 97 | 7.8 | 2026 only | 17.0 |
+| Longer loan | Tenor 10 to 15 years | 94 | 8.0 | 2026–2028 | 28.2 |
+| Longer loan | Tenor 10 to 20 years | 92 | 7.8 | 2026 only | 40.4 |
+| Concessional rate | 6% to 4% | 90 | 14.1 | 2026–2034 | 53.9 |
+| Concessional rate | 6% to 2% | 83 | 7.0 | 2026–2032 | 55.9 |
+| Grant | Up to 20% of cost | 78 | 6.5 | 2026–2028 | 67.4 |
+| Capital subsidy | 10% | 87 | 11.8 | 2026–2032 | 57.6 |
+| Cheaper equity | ReturnOnEquity 12% to 10% | 91 | 17.0 | 2026–2033 | 56.7 |
+| Lower fixed cost | 5 to 4 a year | 97 | 15.3 | 2026–2032 | 60.0 |
+| More debt | Debt share 0.7 to 0.8 | 95 | 24.0 | 2026–2034 | 58.8 |
+| Longer principal grace | 2 to 4 years | 95 | 36.1 | 2026–2035 | 62.6 |
+| A package | Tenor 15, rate 4% and a grant of up to 10% | 77 | 5.8 | 2026 only | 53.5 |
+
+What the table shows.
+
+- **Timing gaps respond to timing options.** A 20-year loan closes every gap after 2026 without any rise in the tariff. A reshaped tariff does the same, and its total revenue in BaseYear values (OBJ3 393) is slightly lower than the flat 0.06 tariff (398). The money is the same. Only the timing changes.
+- **A flat tariff rise closes the gap but over-collects later.** At 0.08 the gap is closed after 2026, but the surplus rises to 122.5.
+- **An output subsidy and a tariff rise of the same size have the same effect on the plant.** Both add 3 a year. They differ in who pays, the budget or consumers.
+- **Cheaper debt alone is not enough when the problem is timing.** A 4% rate lowers OBJ1 from 97 to 90 but the gap still runs to 2034.
+- **Some options make the gap worse.** Four years of principal grace squeeze repayments into six years, so the shortfall rises from 21.6 to 36.1. More debt raises the early debt service, so the shortfall rises from 21.6 to 24.0, even though OBJ1 falls.
+- **Packages work best.** A longer and cheaper loan with a modest grant removes every gap after 2026 and gives the lowest OBJ1, 77.
+
+### Step 4. Which options suit which technologies
+
+| Technology | Cost profile | Options that usually fit | Options that usually do not |
+| --- | --- | --- | --- |
+| Solar and wind | Almost all cost is up front. No fuel | Long tenors, concessional rates, grants, duty and VAT exemptions, capacity or availability payments, carbon credits | Fuel subsidies |
+| Hydro and geothermal | Very large up-front cost, long construction and long life | Interest grace through construction, very long tenors, public or concessional finance, capital grants for exploration (geothermal drilling) | Short commercial loans |
+| Gas, coal and oil plants | Fuel is most of the cost | Fuel price assumptions, excise and VAT on fuel, capacity payments for plants that run rarely, refinancing existing debt | Grants and concessional climate finance, which are rarely available for fossil plants |
+| Retiring fossil plants | Debt outstanding after closure | Refinancing, blended transition finance, compensation entered as Receivables, carbon revenue | Tariff rises on a plant that no longer runs |
+| Transmission | Capital-heavy, regulated, earns a wheeling charge or transfer price | Sovereign and concessional loans, long tenors, a regulated charge set at cost through rate limits | Merchant revenue |
+| Distribution | Revenue from retail tariffs. Losses and non-payment matter most | Loss reduction and collection, tariff reform with escalation limits, refinancing of existing utility debt, budget transfers for social tariffs | Options that only lower capital cost, if the gap comes from operations |
+| Storage | Earns from capacity and services, not energy sales | Capacity payments, ancillary service revenue as a contract, grants for early projects | Energy-only tariffs |
+| Mini-grids and off-grid | High cost per customer, small and local | Results-based grants per connection (as grants or CapacitySubsidyRate), output subsidies, local currency loans, accept a public share of the gap | Large commercial loans in hard currency |
+
+### Step 5. Which options suit which owners
+
+| Owner | Usual finance | Options open to it | Options usually closed to it |
+| --- | --- | --- | --- |
+| Independent power producer | Commercial debt and private equity, often hard currency | A higher or reshaped PPA price, capacity payments, guarantees that cut its cost of finance, viability gap funding, development bank loans to private borrowers | Direct sovereign concessional loans and budget transfers |
+| State-owned utility | Sovereign-guaranteed concessional loans, government equity, retained earnings | Concessional and long-tenor loans, debt refinancing, tariff reform, loss reduction, budget transfers | High private equity shares, unless reformed or listed |
+| Government or ministry | The budget, grants and concessional loans | Grants, concessional loans, accepting a shortfall as budget support | Commercial project finance |
+| Public-private partnership or concession | Private finance repaid by availability payments or user charges | Availability payments as a capacity payment, viability gap funding as a grant, guarantees | Pure merchant revenue |
+| Municipal, cooperative or community owner | Small local loans, grants, members' equity | Grants, local currency loans, results-based funding, low-return community equity | Large international loans |
+
+**Representing an owner in MINFin.** The owner decides which financiers and terms are open to a technology. Set the share upper limit to 0 for financiers the owner cannot use. Example. For an IPP, set the concessional sovereign lender's DebtFinancierShareUpperLimit to 0, and allow the development bank's private-sector window at its own rate and tenor.
+
+### Step 6. A sensible order for testing options
+
+1. **Diagnose.** Is it a build-year, timing or structural gap?
+2. **Use the finance already on offer better.** Widen the share limits so MINFin chooses the mix. This costs nobody anything.
+3. **Fix timing with finance terms.** Test longer tenors and concessional rates.
+4. **Reshape before raising.** Let MINFin set the tariff path within limits before testing a higher flat tariff.
+5. **Target subsidy at what remains.** Use grant stepping to find the smallest grant or subsidy that closes the gap.
+6. **Name the rest.** Any shortfall left is the budget support needed. Report it by year.
+
+Run each step as a separate file and compare it with the base, as in "Comparing two runs".
+
+### Finding the smallest change that closes a gap
+
+Allow no shortfall with a ShortfallTolerance of 0 after the build year, then let MINFin choose the option within limits.
+
+- **The tariff needed.** Set wide rate limits, such as 0.02 and 0.20. MINFin returns the lowest tariff path that closes the gap.
+- **The grant needed.** Step GrantsUpperLimit up until the run solves. In the grant stepping example, 0.3 fails, 0.39 fails and 0.4 solves.
+- **The loan terms needed.** Run several files with different LoanTenor or InterestRate values and note the first that closes the gap. In the worked example a tenor of 20 years closes every gap after 2026.
+
+If a run gives no solution, no option within the limits closes the gap. Widen one limit at a time.
 
 ## Reading the results
 

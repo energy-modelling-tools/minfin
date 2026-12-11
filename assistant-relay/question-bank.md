@@ -76,3 +76,11 @@ Ask these after any large change to `assets/assistant/knowledge.md`. Each line g
 - why is there a gap only in the first year → interest and returns due before revenue, ShortfallTolerance or grace
 - i changed an input and nothing changed → value in a column that is not read, the share limit example
 - my results are 1000 times too big → kW against MW, kWh against MWh
+
+## Closing a gap
+
+- how can we close the financing gap → asks or works out the gap shape (build-year, timing, structural), then the options in order. Uses the worked table (tenor 20 closes it, grace 4 makes it worse)
+- what options does the government have to reduce the gap for solar → long tenors, concessional rates, grants, duty and VAT exemptions, tariff reshaping, who bears each cost. No verdict
+- what suits an IPP versus a state utility → the owner table, and setting share limits to 0 for finance the owner cannot use
+- how do i model a guarantee → not modelled directly, a lower rate or longer tenor, state the assumption
+- what is the smallest grant that closes the gap → ShortfallTolerance 0 and grant stepping
