@@ -15,148 +15,185 @@ permalink: /documentation/
   <p class="mb-4">
     <a href="#equations" class="btn btn-outline-primary sky-blue-accent">Equations</a>
     <a href="#glossary" class="btn btn-outline-primary sky-blue-accent">Glossary</a>
-    <a href="{{ '/assets/docs/MINFin-Equations-and-Glossary.docx' | relative_url }}" download class="btn btn-outline-primary sky-blue-accent">Download as Word</a>
+    <a href="{{ '/assets/docs/MINFin-Equations-and-Glossary.pdf' | relative_url }}" download class="btn btn-outline-primary sky-blue-accent">Download as PDF</a>
     <a href="{{ '/assistant/' | relative_url }}" class="btn btn-outline-primary sky-blue-accent">Ask the MINFin Assistant</a>
   </p>
 
 {% raw %}
   <h2 class="alt-h2 mt-5 mb-3" id="equations">Equations</h2>
-  <p>Parameter names are set in bold type and variable names in regular type. Long equations scroll sideways.</p>
+  <p>Parameter names are set in bold type and variable names in regular type. \(\delta[\,\cdot\,]\) equals 1 if the condition in brackets holds and 0 otherwise. Long equations scroll sideways.</p>
 <h3 id="objective-function">OBJECTIVE FUNCTION</h3>
-<div class="mf-eq" id="eq-OBJ1"><div class="mf-eq-body"><span class="math display">\[minimise\sum_{y,t}^{}{DiscountedFinancingRequirement}_{y,t}\]</span></div><div class="mf-eq-label">(OBJ1)</div></div>
-<div class="mf-eq" id="eq-OBJ2"><div class="mf-eq-body"><span class="math display">\[minimise\sum_{y,t}^{}{\max\left( {DiscountedFinancingGap}_{y,t},\ 0 \right)}\]</span></div><div class="mf-eq-label">(OBJ2)</div></div>
-<div class="mf-eq" id="eq-OBJ3"><div class="mf-eq-body"><span class="math display">\[minimise\sum_{y,t}^{}{\sum_{t\prime,k}^{}\frac{{ContractedNetRevenue}_{y,t,t\prime,k} + {MarketGrossRevenue}_{y,t,t\prime,k}}{\left( 1 + {DiscountRate}_{t} \right)^{y - BaseYear}}}\]</span></div><div class="mf-eq-label">(OBJ3)</div></div>
-<h3 id="investment-needs">1. INVESTMENT NEEDS</h3>
-<div class="mf-eq" id="eq-IN1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ InvestmentNeeds_{y,t} = \,\sum_{x}^{}\left( TotalCapitalCost_{y,t,\ x} \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(IN1)</div></div>
-<div class="mf-eq" id="eq-IN2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {DiscountedInvestmentNeeds}_{y,t} = {InvestmentNeeds}_{y,t}/{(1 + \mathbf{DiscountRate}_{\mathbf{t}})}^{(y - \mathbf{BaseYear})}\]</span></div><div class="mf-eq-label">(IN2)</div></div>
-<div class="mf-eq" id="eq-IN3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,x}\ {TotalCapitalCost}_{y,t,x} = \ \mathbf{CapitalCost}_{y,t,x} + {ImportDuty}_{y,t,x} - {ImportSubsidy}_{y,t,x} + {CapitalVAT}_{y,t,x} - {CapitalSubsidy}_{y,t,x}\]</span></div><div class="mf-eq-label">(IN3)</div></div>
-<div class="mf-eq" id="eq-IN4"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,x}\ {ImportDuty}_{y,t,x} = \ \mathbf{ImportDutyRate}_{y,t} \cdot \mathbf{ImportedContentShare}_{y,t} \cdot \mathbf{CapitalCost}_{y,t,x}\]</span></div><div class="mf-eq-label">(IN4)</div></div>
-<div class="mf-eq" id="eq-IN5"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,x}\ {ImportSubsidy}_{y,t,x} = \ \mathbf{ImportSubsidyRate}_{y,t} \cdot \mathbf{ImportedContentShare}_{y,t} \cdot \mathbf{CapitalCost}_{y,t,x}\]</span></div><div class="mf-eq-label">(IN5)</div></div>
-<div class="mf-eq" id="eq-IN6"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,x}\ {CapitalVAT}_{y,t,x}\  = \ \mathbf{CapitalVATRate}_{y,t} \cdot \left\lbrack \mathbf{CapitalCost}_{y,t,x}\  + \left( \mathbf{DutyInVATBase}_{y,t} \cdot {ImportDuty}_{y,t,x} \right)\  - \ \left( \mathbf{SubsidyInVATBase}_{y,t} \cdot {ImportSubsidy}_{y,t,x} \right) \right\rbrack\]</span></div><div class="mf-eq-label">(IN6)</div></div>
-<div class="mf-eq" id="eq-IN7"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,x}\ CapitalSubsidy_{y,t,x} = \mathbf{CapitalSubsidyRate}_{y,t} \cdot \left( \mathbf{CapitalCost}_{y,t,x} + \left( \mathbf{DutyInSubsidyBase}_{y,t} \cdot ImportDuty_{y,t,x} \right) - \left( \mathbf{SubsidyInSubsidyBase}_{y,t} \cdot ImportSubsidy_{y,t,x} \right) \right)\]</span></div><div class="mf-eq-label">(IN7)</div></div>
-<h3 id="financing-requirement">2. FINANCING REQUIREMENT</h3>
-<div class="mf-eq" id="eq-FR1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,g}\ {FinancingRequirement}_{y,g} = \sum_{t \in T(g)}^{}{FinancingRequirement}_{y,t}\]</span></div><div class="mf-eq-label">(FR1)</div></div>
-<div class="mf-eq" id="eq-FR2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {FinancingRequirement}_{y,t} = {FinancingRequirementExistingInfrastructure}_{y,t} + {FinancingRequirementNewInfrastructure}_{y,t}\]</span></div><div class="mf-eq-label">(FR2)</div></div>
-<div class="mf-eq" id="eq-FR3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {DiscountedFinancingRequirement}_{y,t} = {FinancingRequirement}_{y,t}/\left( 1 + \mathbf{DiscountRate}_{t} \right)^{\left( y - \mathbf{BaseYear} \right)} + \delta_{y = maxY} \cdot {TerminalFinancingRequirement}_{t}\]</span></div><div class="mf-eq-label">(FR3)</div></div>
-<div class="mf-eq" id="eq-FR4"><div class="mf-eq-body"><span class="math inline">\(\forall_{y,t}\ {DebtServiceCoverageRatio}_{y,t} = \frac{FundingAvailability_{y,t}}{{DebtService}_{y,t}}\)</span></div><div class="mf-eq-label">(FR4)</div></div>
-<div class="mf-eq" id="eq-FR5"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ DebtService_{y,t} = \sum_{c}^{}{Debt_{y,t,c}} + \sum_{a \in \pi^{T}(t)}^{}{\sum_{c&#39;}^{}\left( \delta_{\mathbf{RepaymentSchedule}_{a,c&#39;} = EPP} \cdot EPP_{y,a,c&#39;} + \delta_{\mathbf{RepaymentSchedule}_{a,c&#39;} = Annuity} \cdot Annuity_{y,a,c&#39;} + \delta_{\mathbf{RepaymentSchedule}_{a,c&#39;} = LumpSum} \cdot LumpSum_{y,a,c&#39;} \right)}\]</span></div><div class="mf-eq-label">(FR5)</div></div>
-<div class="mf-eq" id="eq-FR6"><div class="mf-eq-body"><span class="math display">\[\forall_{t}\ {TerminalFinancingRequirement}_{t} = \sum_{y &gt; maxY}^{}\frac{\sum_{c}^{}\left( {Equity}_{y,t,c} + {Debt}_{y,t,c} \right)}{\left( 1 + \mathbf{DiscountRate}_{t} \right)^{\left( y - \mathbf{BaseYear} \right)}}\]</span></div><div class="mf-eq-label">(FR6)</div></div>
-<h4 id="existing-financing">2.1 EXISTING FINANCING</h4>
-<div class="mf-eq" id="eq-EF1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ FinancingRequirementExistingInfrastructure_{y,t} = \sum_{a \in \pi^{T}(t)}^{}{\sum_{c}^{}\left( Equity_{y,a,c} + \delta_{\mathbf{RepaymentSchedule}_{a,c} = EPP} \cdot EPP_{y,a,c} + \delta_{\mathbf{RepaymentSchedule}_{a,c} = Annuity} \cdot Annuity_{y,a,c} + \delta_{\mathbf{RepaymentSchedule}_{a,c} = LumpSum} \cdot LumpSum_{y,a,c} \right)}\]</span></div><div class="mf-eq-label">(EF1)</div></div>
-<div class="mf-eq" id="eq-EF2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,a,c}\ {Equity}_{y,a,c} = \sum_{x}^{}\left( \mathbf{Volume}_{a,c,x} \cdot \mathbf{ReturnOnEquity}_{\widetilde{y},a,c,x} \cdot \delta_{\mathbf{cy}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{EquityHoldingPeriod}_{a,c}} \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(EF2)</div></div>
-<div class="mf-eq" id="eq-EF3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,a,c}\ {EPP}_{y,a,c} = \sum_{x}^{}\left( \left( \frac{\mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right)}{\mathbf{LoanTenor}_{a,c} - \mathbf{PrincipalGrace}_{a,c}} \cdot \delta_{\mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c}} + \mathbf{InterestRate}_{\widetilde{y},a,c,x} \cdot \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \left( 1 - \frac{\max\left( y - \mathbf{cy}_{a,c} - \mathbf{PrincipalGrace}_{a,c},0 \right)}{\mathbf{LoanTenor}_{a,c} - \mathbf{PrincipalGrace}_{a,c}} \right) \cdot \delta_{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} \leq y \leq \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c}} \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(EF3)</div></div>
-<div class="mf-eq" id="eq-EF4"><div class="mf-eq-body"><span class="math display">\[\forall_{y,a,c}\ {Annuity}_{y,a,c} = \sum_{x}^{}\left( \left( \delta_{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c}} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \right) + \delta_{\mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c}} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \prod_{y&#39;&#39; = \mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c}}^{y - 1}\frac{1 - \left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;&#39;},a,c,x} \right)^{- \left( \mathbf{LoanTenor}_{a,c} - \left( y&#39;&#39; - \mathbf{cy}_{a,c} \right) - 1 \right)}}{1 - \left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;&#39;},a,c,x} \right)^{- \left( \mathbf{LoanTenor}_{a,c} - \left( y&#39;&#39; - \mathbf{cy}_{a,c} \right) \right)}} \cdot \frac{\mathbf{InterestRate}_{\widetilde{y},a,c,x}}{1 - \left( 1 + \mathbf{InterestRate}_{\widetilde{y},a,c,x} \right)^{- \left( \mathbf{LoanTenor}_{a,c} - \left( y - \mathbf{cy}_{a,c} \right) \right)}} \right) \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(EF4)</div></div>
-<div class="mf-eq" id="eq-EF5"><div class="mf-eq-body"><span class="math display">\[\forall_{y,a,c}\ {LumpSum}_{y,a,c} = \sum_{x}^{}\left( \left( \delta_{\mathbf{cy}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1} \cdot \mathbf{Volume}_{a,c,x} \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \cdot \left( 1 - \delta_{\mathbf{PI}_{a,c}} \right) + \delta_{y = \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \delta_{\mathbf{PI}_{a,c}} + \mathbf{Volume}_{a,c,x} \cdot \left( 1 + \mathbf{InterestRate}_{\widetilde{y},a,c,x} \right) \cdot \left( 1 - \delta_{\mathbf{PI}_{a,c}} \right) \right) \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(EF5)</div></div>
-<div class="mf-eq" id="eq-EF6"><div class="mf-eq-body"><span class="math display">\[\widetilde{y} = \mathbf{\delta}_{\mathbf{a,c}}^{\mathbf{FinMode}} \cdot \mathbf{cy}_{a,c} + \left( 1 - \mathbf{\delta}_{a,c}^{\mathbf{FinMode}} \right) \cdot y&#39;\]</span></div><div class="mf-eq-label">(EF6)</div></div>
-<h4 id="new-financing">2.2 NEW FINANCING</h4>
-<div class="mf-eq" id="eq-NF1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {FinancingRequirementNewInfrastructure}_{y,t} = \sum_{c}^{}\left( Equity_{y,t,c} + Debt_{y,t,c} \right)\]</span></div><div class="mf-eq-label">(NF1)</div></div>
-<div class="mf-eq" id="eq-NF2"><div class="mf-eq-body"><span class="math display">\[\forall_{cy,t}\ {CAPEX}_{cy,t} = \sum_{x}^{}{\left( {TotalCapitalCost}_{cy,t,x} - \sum_{c}^{}{Grants}_{cy,t,c,x} \right) \cdot \mathbf{ExchangeRate}_{cy,x}}\]</span></div><div class="mf-eq-label">(NF2)</div></div>
-<div class="mf-eq" id="eq-NF3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,c}\ {Equity}_{y,t,c} = \sum_{cy \in CY_{t}}^{}{\sum_{x}^{}\left( {CAPEX}_{cy,t} \cdot {EquityFinancierShare}_{cy,t,c} \cdot {EquityCurrencyShare}_{cy,t,c,x} \cdot \mathbf{ReturnOnEquity}_{\widetilde{y},t,c,x} \cdot \delta_{cy \leq y &lt; cy + \mathbf{EquityHoldingPeriod}_{cy,t,c}} \cdot \frac{\mathbf{ExchangeRate}_{y,x}}{\mathbf{ExchangeRate}_{cy,x}} \right)}\]</span></div><div class="mf-eq-label">(NF3)</div></div>
-<div class="mf-eq" id="eq-NF4"><div class="mf-eq-body"><span class="math inline">\(\forall_{y,t,c}\ Debt_{y,t,c} = \ {DebtPrincipal}_{y,t,c} + {DebtInterest}_{y,t,c}\)</span></div><div class="mf-eq-label">(NF4)</div></div>
-<div class="mf-eq" id="eq-NF5"><div class="mf-eq-body"><span class="math inline">\(\forall_{y,t,c}\ {DebtPrincipal}_{y,t,c} = \sum_{cy \in CY_{t}}^{}{\sum_{x}^{}\left( \frac{{CAPEX}_{cy,t} \cdot {DebtFinancierShare}_{cy,t,c} \cdot {DebtCurrencyShare}_{cy,t,c,x} \cdot \prod_{y&#39; = cy}^{cy + \mathbf{InterestGrace}_{cy,t,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},t,c,x} \right)}{\mathbf{LoanTenor}_{cy,t,c} - \mathbf{PrincipalGrace}_{cy,t,c}} \cdot \delta_{cy + \mathbf{PrincipalGrace}_{cy,t,c} \leq y &lt; cy + \mathbf{LoanTenor}_{cy,t,c}} \cdot \frac{\mathbf{ExchangeRate}_{y,x}}{\mathbf{ExchangeRate}_{cy,x}} \right)}\)</span></div><div class="mf-eq-label">(NF5)</div></div>
-<div class="mf-eq" id="eq-NF6"><div class="mf-eq-body"><span class="math inline">\(\forall_{y,t,c}\ {DebtInterest}_{y,t,c} = \sum_{cy \in CY_{t}}^{}{\sum_{x}^{}\left( \mathbf{InterestRate}_{\widetilde{y},t,c,x} \cdot {CAPEX}_{cy,t} \cdot {DebtFinancierShare}_{cy,t,c} \cdot {DebtCurrencyShare}_{cy,t,c,x} \cdot \prod_{y&#39; = cy}^{cy + \mathbf{InterestGrace}_{cy,t,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},t,c,x} \right) \cdot \left( 1 - \frac{\max\left( y - cy - \mathbf{PrincipalGrace}_{cy,t,c},0 \right)}{\mathbf{LoanTenor}_{cy,t,c} - \mathbf{PrincipalGrace}_{cy,t,c}} \right) \cdot \delta_{cy + \mathbf{InterestGrace}_{cy,t,c} \leq y \leq cy + \mathbf{LoanTenor}_{cy,t,c}} \cdot \frac{\mathbf{ExchangeRate}_{y,x}}{\mathbf{ExchangeRate}_{cy,x}} \right)}\)</span></div><div class="mf-eq-label">(NF6)</div></div>
-<h5 id="fixed-vs.-floating-rate-mechanism">2.2.1 Fixed vs. Floating Rate Mechanism</h5>
-<div class="mf-eq" id="eq-NF7"><div class="mf-eq-body"><span class="math display">\[\widetilde{y} = \mathbf{\delta}_{\mathbf{cy,t,c}}^{\mathbf{FinMode}} \cdot cy + \left( 1 - \mathbf{\delta}_{\mathbf{cy,t,c}}^{\mathbf{FinMode}} \right) \cdot y&#39;\]</span></div><div class="mf-eq-label">(NF7)</div></div>
-<h3 id="funding-availability">3. FUNDING AVAILABILITY</h3>
-<div class="mf-eq" id="eq-FA1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,g}\ {FundingAvailability}_{y,g} = \sum_{t \in T(g)}^{}{FundingAvailability}_{y,t}\]</span></div><div class="mf-eq-label">(FA1)</div></div>
-<div class="mf-eq" id="eq-FA2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ FundingAvailability_{y,t} = {Revenue}_{y,t} - {Expenses}_{y,t}\]</span></div><div class="mf-eq-label">(FA2)</div></div>
-<div class="mf-eq" id="eq-FA3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {DiscountedFundingAvailability}_{y,t} = \frac{{FundingAvailability}_{y,t}}{{(1 + \mathbf{DiscountRate}_{\mathbf{t}})}^{(y - \mathbf{BaseYear})}}\]</span></div><div class="mf-eq-label">(FA3)</div></div>
-<h4 id="revenue">3.1 REVENUE</h4>
-<div class="mf-eq" id="eq-RV1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {Revenue}_{y,t} = {OperatingRevenue}_{y,t} + {NonOperatingRevenue}_{y,t}\]</span></div><div class="mf-eq-label">(RV1)</div></div>
-<h5 id="operating-revenue">3.1.1 OPERATING REVENUE</h5>
-<div class="mf-eq" id="eq-OR1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {OperatingRevenue}_{y,t} = \sum_{t^{&#39;}}^{}{\sum_{k}^{}\left( {ContractedNetRevenue}_{y,t,t^{&#39;},k} + {MarketGrossRevenue}_{y,t,t^{&#39;},k} \right)} + {ForgoneOutputCompensation}_{y,t}\]</span></div><div class="mf-eq-label">(OR1)</div></div>
-<h6 id="contracted-net-revenue"><strong>3.1.1.1 Contracted Net Revenue</strong></h6>
-<div class="mf-eq" id="eq-OR2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,t^{&#39;},k}\ {ContractedNetRevenue}_{y,t,t^{&#39;},k} = {ContractedGrossRevenue}_{y,t,t^{&#39;},k} - {UnderdeliveryPenalty}_{y,t,t^{&#39;},k}\]</span></div><div class="mf-eq-label">(OR2)</div></div>
-<div class="mf-eq" id="eq-OR3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,t\prime,k}\mspace{6mu}{ContractedGrossRevenue}_{y,t,t\prime,k} = \sum_{x}^{}{\sum_{cy}^{}\left( \left( {VintageShare}_{cy,y,t} \cdot \mathbf{ContractedOutputActivityRatio}_{cy,y,t,t\prime,k} \cdot \mathbf{ContractedOutput}_{y,t} \cdot {ContractedOutputRate}_{cy,y,t,t\prime,k,x} + \delta_{{VintageCapacity}_{cy,y,t} &gt; 0} \cdot \mathbf{ContractedCapacityActivityRatio}_{cy,y,t,t\prime,k} \cdot \mathbf{ContractedCapacity}_{cy,y,t,t\prime,k} \cdot {ContractedCapacityRate}_{cy,y,t,t\prime,k,x} \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)}\]</span></div><div class="mf-eq-label">(OR3)</div></div>
-<div class="mf-eq" id="eq-VS1"><div class="mf-eq-body"><p><span class="math display">\[\forall_{a,y}\mspace{6mu}{VintageCapacity}_{a,y,t} = \mathbf{ExistingCapacity}_{a,cy} \cdot \delta_{cy \leq y &lt; cy + \mathbf{OperationalLife}_{a}}\]</span></p>
-<p><span class="math display">\[\forall_{cy,y,t}\mspace{6mu}{VintageCapacity}_{cy,y,t} = \mathbf{NewCapacity}_{cy,t} \cdot \delta_{cy \leq y &lt; cy + \mathbf{OperationalLife}_{t}}\]</span></p></div><div class="mf-eq-label">(VS1)</div></div>
-<div class="mf-eq" id="eq-VS2"><div class="mf-eq-body"><span class="math display">\[\forall_{cy,y,t\ :\ {Capacity}_{y,t} &gt; 0}\ {VintageShare}_{cy,y,t} = \frac{{VintageCapacity}_{cy,y,t}}{\mathbf{Capacity}_{y,t}}\]</span></div><div class="mf-eq-label">(VS2)</div></div>
-<div class="mf-eq" id="eq-OR4"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,t^{&#39;},k}\ {UnderdeliveryPenalty}_{y,t,t^{&#39;},k} = \sum_{x}^{}{\mathbf{ContractedOutputShortfall}_{y,t,t^{&#39;},k} \cdot \mathbf{UnderdeliveryPenaltyRate}_{y,t,t^{&#39;},k,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(OR4)</div></div>
-<h6 id="market-revenue"><strong>3.1.1.2 Market Revenue</strong></h6>
-<div class="mf-eq" id="eq-OR5"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t,t\prime,k}\mspace{6mu}{MarketGrossRevenue}_{y,t,t\prime,k} = \sum_{x}^{}{\sum_{cy}^{}\left( {VintageShare}_{cy,y,t} \cdot \mathbf{MarketOutputActivityRatio}_{cy,y,t,t\prime,k} \cdot \mathbf{MarketOutput}_{y,t} \cdot {MarketOutputRate}_{cy,y,t,t\prime,k,x} \cdot \mathbf{ExchangeRate}_{y,x} \right)}\]</span></div><div class="mf-eq-label">(OR5)</div></div>
-<h6 id="forgone-output-compensation"><strong>3.1.1.3 Forgone Output Compensation</strong></h6>
-<div class="mf-eq" id="eq-OR6"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {ForgoneOutputCompensation}_{y,t} = \sum_{x}^{}{\mathbf{ForgoneOutput}_{y,t} \cdot \mathbf{ForgoneOutputRate}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(OR6)</div></div>
-<h5 id="non-operating-revenue">3.1.2 NON-OPERATING REVENUE</h5>
-<div class="mf-eq" id="eq-NR1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {NonOperatingRevenue}_{y,t} = {Receivables}_{y,t} + {CapacitySubsidy}_{y,t} + {OutputSubsidy}_{y,t} + CarbonCredits_{y,t}\]</span></div><div class="mf-eq-label">(NR1)</div></div>
-<div class="mf-eq" id="eq-NR2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {Receivables}_{y,t\ } = \sum_{x}^{}{\mathbf{Receivables}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(NR2)</div></div>
-<div class="mf-eq" id="eq-NR3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {CapacitySubsidy}_{y,t} = \sum_{x}^{}{\mathbf{CapacitySubsidyRate}_{y,t,x} \cdot \mathbf{Capacity}_{y,t} \cdot \mathbf{ExchangeRate}_{y,x}}\ \]</span></div><div class="mf-eq-label">(NR3)</div></div>
-<div class="mf-eq" id="eq-NR4"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {OutputSubsidy}_{y,t} = \sum_{x}^{}{\mathbf{OutputSubsidyRate}_{y,t,x} \cdot \mathbf{TotalOutput}_{y,t} \cdot \mathbf{ExchangeRate}_{y,x}}\ \]</span></div><div class="mf-eq-label">(NR4)</div></div>
-<div class="mf-eq" id="eq-NR5"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ CarbonCredits_{y,t} = \sum_{x}^{}{\mathbf{EmissionsSavings}_{y,t} \cdot \mathbf{CarbonPrice}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\,\]</span></div><div class="mf-eq-label">(NR5)</div></div>
-<h4 id="expenses">3.2 EXPENSES</h4>
-<div class="mf-eq" id="eq-EX1"><div class="mf-eq-body"><span class="math display">\[{Expenses}_{y,t} = {OperatingExpenses}_{y,t} + {NonOperatingExpenses}_{y,t}\]</span></div><div class="mf-eq-label">(EX1)</div></div>
-<h5 id="operating-expenses">3.2.1 Operating Expenses</h5>
-<div class="mf-eq" id="eq-OE1"><div class="mf-eq-body"><span class="math display">\[{OperatingExpenses}_{y,t} = {TotalVariableCost}_{y,t} + {TotalFixedCost}_{y,t} + {ProcurementCost}_{y,t} + {OutputTax}_{y,t} + {CarbonPenalty}_{y,t}\]</span></div><div class="mf-eq-label">(OE1)</div></div>
-<h6 id="variable-costs"><strong>3.2.1.1 Variable Costs</strong></h6>
-<div class="mf-eq" id="eq-OE2"><div class="mf-eq-body"><span class="math display">\[{TotalVariableCost}_{y,t} = \sum_{x}^{}{{TotalVariableCost}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(OE2)</div></div>
-<div class="mf-eq" id="eq-OE3"><div class="mf-eq-body"><span class="math display">\[{TotalVariableCost}_{y,t,x} = \sum_{f \in F}^{}\left( {VariableCost}_{y,t,f,x\ } + {{{ExciseDuty}_{y,t,f,x} + {FuelVAT}_{y,t,f,x} - FuelSubsidy}_{y,t,f,x} - ExciseSubsidy}_{y,t,f,x} \right)\]</span></div><div class="mf-eq-label">(OE3)</div></div>
-<div class="mf-eq" id="eq-OE4"><div class="mf-eq-body"><span class="math display">\[{ExciseDuty}_{y,t,f,x} = \ \mathbf{ExciseDutyRate}_{y,t,f,x} \cdot \mathbf{InputUse}_{y,t,f}\]</span></div><div class="mf-eq-label">(OE4)</div></div>
-<div class="mf-eq" id="eq-OE5"><div class="mf-eq-body"><span class="math display">\[{ExciseSubsidy}_{y,t,f,x} = \ \mathbf{ExciseSubsidyRate}_{y,t,f,x} \cdot \mathbf{InputUse}_{y,t,f}\]</span></div><div class="mf-eq-label">(OE5)</div></div>
-<div class="mf-eq" id="eq-OE6"><div class="mf-eq-body"><span class="math display">\[{FuelVAT}_{y,t,f,x} = \ \mathbf{FuelVATRate}_{y,t,f} \cdot \mathbf{VariableCost}_{y,t,f,x}\]</span></div><div class="mf-eq-label">(OE6)</div></div>
-<div class="mf-eq" id="eq-OE7"><div class="mf-eq-body"><span class="math display">\[{FuelSubsidy}_{y,t,f,x} = \ \mathbf{FuelSubsidyRate}_{y,t,f} \cdot \mathbf{VariableCost}_{y,t,f,x}\]</span></div><div class="mf-eq-label">(OE7)</div></div>
-<h6 id="fixed-costs"><strong>3.2.1.2 Fixed Costs</strong></h6>
-<div class="mf-eq" id="eq-OE8"><div class="mf-eq-body"><span class="math display">\[{TotalFixedCost}_{y,t} = \sum_{x}^{}\left( {TotalFixedCost}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(OE8)</div></div>
-<div class="mf-eq" id="eq-OE9"><div class="mf-eq-body"><span class="math display">\[{TotalFixedCost}_{y,t,x} = \ \mathbf{FixedCost}_{y,t,x\ } + {CapacityTax}_{y,t,x}\]</span></div><div class="mf-eq-label">(OE9)</div></div>
-<div class="mf-eq" id="eq-OE10"><div class="mf-eq-body"><span class="math display">\[{CapacityTax}_{y,t,x} = \ \mathbf{CapacityTaxRate}_{y,t,x} \cdot \mathbf{Capacity}_{y,t}\]</span></div><div class="mf-eq-label">(OE10)</div></div>
-<p><strong><br />
-</strong></p>
-<h6 id="procurement-costs"><strong>3.2.1.3 Procurement Costs</strong></h6>
-<div class="mf-eq" id="eq-OE11"><div class="mf-eq-body"><span class="math display">\[{ProcurementCost}_{y,t} = {OutputProcurementCost}_{y,t} + {ContractedCapacityProcurementCost}_{y,t} + {ForgoneOutputProcurementCost}_{y,t} - {UnderdeliveryPenaltyReceived}_{y,t}\]</span></div><div class="mf-eq-label">(OE11)</div></div>
-<div class="mf-eq" id="eq-OE12"><div class="mf-eq-body"><span class="math display">\[{OutputProcurementCost}_{y,t} = {ContractedOutputProcurementCost}_{y,t} + {MarketOutputProcurementCost}_{y,t}\]</span></div><div class="mf-eq-label">(OE12)</div></div>
-<div class="mf-eq" id="eq-OE13"><div class="mf-eq-body"><span class="math display">\[{ContractedOutputProcurementCost}_{y,t} = \sum_{t\prime}^{}{\sum_{k}^{}{\sum_{x}^{}{\sum_{cy}^{}\left( {VintageShare}_{cy,y,t\prime} \cdot \mathbf{ContractedInputActivityRatio}_{cy,y,t\prime,t,k} \cdot \mathbf{ContractedOutput}_{y,t\prime} \cdot {ContractedOutputRate}_{cy,y,t\prime,t,k,x} \cdot \mathbf{ExchangeRate}_{y,x} \right)}}}\]</span></div><div class="mf-eq-label">(OE13)</div></div>
-<div class="mf-eq" id="eq-OE14"><div class="mf-eq-body"><span class="math display">\[{MarketOutputProcurementCost}_{y,t} = \sum_{t\prime}^{}{\sum_{k}^{}{\sum_{x}^{}{\sum_{cy}^{}\left( {VintageShare}_{cy,y,t\prime} \cdot \mathbf{MarketInputActivityRatio}_{cy,y,t\prime,t,k} \cdot \mathbf{MarketOutput}_{y,t\prime} \cdot {MarketOutputRate}_{cy,y,t\prime,t,k,x} \cdot \mathbf{ExchangeRate}_{y,x} \right)}}}\]</span></div><div class="mf-eq-label">(OE14)</div></div>
-<div class="mf-eq" id="eq-OE15"><div class="mf-eq-body"><span class="math display">\[{ContractedCapacityProcurementCost}_{y,t} = \sum_{t\prime}^{}{\sum_{k}^{}{\sum_{x}^{}{\sum_{cy}^{}\left( \delta_{{VintageCapacity}_{cy,y,t\prime} &gt; 0} \cdot \mathbf{ContractedCapacityActivityRatio}_{cy,y,t\prime,t,k} \cdot \mathbf{ContractedCapacity}_{cy,y,t\prime,t,k} \cdot {ContractedCapacityRate}_{cy,y,t\prime,t,k,x} \cdot \mathbf{ExchangeRate}_{y,x} \right)}}}\]</span></div><div class="mf-eq-label">(OE15)</div></div>
-<div class="mf-eq" id="eq-OE16"><div class="mf-eq-body"><span class="math display">\[{ForgoneOutputProcurementCost}_{y,t} = \sum_{t\prime}^{}{{ForgoneOutputCompensation}_{y,t\prime} \cdot \frac{\sum_{k}^{}{\sum_{cy}^{}{{VintageShare}_{cy,y,t\prime} \cdot \mathbf{ContractedOutputActivityRatio}_{cy,y,t\prime,t,k}}}}{\sum_{t&#39;&#39;}^{}{\sum_{k}^{}{\sum_{cy}^{}{{VintageShare}_{cy,y,t\prime} \cdot \mathbf{ContractedOutputActivityRatio}_{cy,y,t\prime,t&#39;&#39;,k}}}}}}\]</span></div><div class="mf-eq-label">(OE16)</div></div>
-<div class="mf-eq" id="eq-OE17"><div class="mf-eq-body"><span class="math display">\[{UnderdeliveryPenaltyReceived}_{y,t} = \sum_{t\prime}^{}{\sum_{k}^{}{UnderdeliveryPenalty}_{y,t\prime,t,k}}\]</span></div><div class="mf-eq-label">(OE17)</div></div>
-<h6 id="output-tax"><strong>3.2.1.4 Output Tax</strong></h6>
-<div class="mf-eq" id="eq-OE18"><div class="mf-eq-body"><span class="math display">\[{OutputTax}_{y,t} = \ \mathbf{OutputTaxRate}_{y,t} \cdot \sum_{t&#39;}^{}{\sum_{k}^{}\left( {ContractedNetRevenue}_{y,t,t^{&#39;},k} + \ {MarketGrossRevenue}_{y,t,t^{&#39;},k} \right)}\]</span></div><div class="mf-eq-label">(OE18)</div></div>
-<h6 id="carbon-penalty"><strong>3.2.1.5 Carbon Penalty</strong></h6>
-<div class="mf-eq" id="eq-OE19"><div class="mf-eq-body"><span class="math display">\[{CarbonPenalty}_{y,t} = \ \sum_{x}^{}{\mathbf{ExcessEmissions}_{y,t} \cdot \mathbf{CarbonTaxRate}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(OE19)</div></div>
-<h5 id="non-operating-expenses">3.2.2 Non-operating Expenses</h5>
-<div class="mf-eq" id="eq-NE1"><div class="mf-eq-body"><span class="math display">\[{NonOperatingExpenses}_{y,t} = {{Liabilities}_{y,t} + CorporateTax}_{y,t}\]</span></div><div class="mf-eq-label">(NE1)</div></div>
-<div class="mf-eq" id="eq-NE2"><div class="mf-eq-body"><span class="math display">\[{Liabilities}_{y,t\ } = \sum_{x}^{}{\mathbf{Liabilities}_{y,t,x} \cdot \mathbf{ExchangeRate}_{y,x}}\]</span></div><div class="mf-eq-label">(NE2)</div></div>
-<div class="mf-eq" id="eq-NE3"><div class="mf-eq-body"><span class="math inline">\({CorporateTax}_{y,t} = max\left( {TaxableProfit}_{y,t},0 \right) \cdot \mathbf{CorporateTaxRate}_{y,t}\)</span></div><div class="mf-eq-label">(NE3)</div></div>
-<div class="mf-eq" id="eq-NE4"><div class="mf-eq-body"><span class="math display">\[{TaxableProfit}_{y,t} = {Revenue}_{y,t} - {OperatingExpenses}_{y,t} - {InterestExpensesExisting}_{y,t} - {Depreciation}_{y,t} - \sum_{c}^{}{DebtInterest}_{y,t,c}\ \]</span></div><div class="mf-eq-label">(NE4)</div></div>
-<div class="mf-eq" id="eq-NE5"><div class="mf-eq-body"><span class="math display">\[InterestExpensesExisting_{y,t} = \sum_{a \in \pi^{T}(t)}^{}{\sum_{c}^{}\left( \delta_{\mathbf{RepaymentSchedule}_{a,c} = EPP} \cdot EPPInterest_{y,a,c} + \delta_{\mathbf{RepaymentSchedule}_{a,c} = Annuity} \cdot AnnuityInterest_{y,a,c} + \delta_{\mathbf{RepaymentSchedule}_{a,c} = LumpSum} \cdot LumpSumInterest_{y,a,c} \right)}\]</span></div><div class="mf-eq-label">(NE5)</div></div>
-<div class="mf-eq" id="eq-NE6"><div class="mf-eq-body"><span class="math display">\[{EPPInterest}_{y,a,c} = \sum_{x}^{}\left( \mathbf{InterestRate}_{\widetilde{y},a,c,x} \cdot \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \left( 1 - \frac{\max\left( y - \mathbf{cy}_{a,c} - \mathbf{PrincipalGrace}_{a,c},0 \right)}{\mathbf{LoanTenor}_{a,c} - \mathbf{PrincipalGrace}_{a,c}} \right) \cdot \delta_{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} \leq y \leq \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c}} \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(NE6)</div></div>
-<div class="mf-eq" id="eq-NE7"><div class="mf-eq-body"><span class="math display">\[{LumpSumInterest}_{y,a,c} = \sum_{x}^{}\left( \left( \delta_{\mathbf{cy}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1} \cdot \mathbf{Volume}_{a,c,x} \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \cdot \left( 1 - \delta_{\mathbf{PI}_{a,c}} \right) + \delta_{y = \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \left( \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) - 1 \right) \cdot \delta_{\mathbf{PI}_{a,c}} + \mathbf{Volume}_{a,c,x} \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \cdot \left( 1 - \delta_{\mathbf{PI}_{a,c}} \right) \right) \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(NE7)</div></div>
-<div class="mf-eq" id="eq-NE8"><div class="mf-eq-body"><span class="math display">\[{AnnuityInterest}_{y,a,c} = \sum_{x}^{}\left( \left( \delta_{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c}} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \right) + \delta_{\mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c} \leq y &lt; \mathbf{cy}_{a,c} + \mathbf{LoanTenor}_{a,c}} \cdot \left( \mathbf{Volume}_{a,c,x} \cdot \prod_{y&#39; = \mathbf{cy}_{a,c}}^{\mathbf{cy}_{a,c} + \mathbf{InterestGrace}_{a,c} - 1}\left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;},a,c,x} \right) \cdot \prod_{y&#39;&#39; = \mathbf{cy}_{a,c} + \mathbf{PrincipalGrace}_{a,c}}^{y - 1}\frac{1 - \left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;&#39;},a,c,x} \right)^{- \left( \mathbf{LoanTenor}_{a,c} - \left( y&#39;&#39; - \mathbf{cy}_{a,c} \right) - 1 \right)}}{1 - \left( 1 + \mathbf{InterestRate}_{\widetilde{y&#39;&#39;},a,c,x} \right)^{- \left( \mathbf{LoanTenor}_{a,c} - \left( y&#39;&#39; - \mathbf{cy}_{a,c} \right) \right)}} \cdot \mathbf{InterestRate}_{\widetilde{y},a,c,x} \right) \right) \cdot \mathbf{ExchangeRate}_{y,x} \right)\]</span></div><div class="mf-eq-label">(NE8)</div></div>
-<div class="mf-eq" id="eq-NE9"><div class="mf-eq-body"><span class="math display">\[{Depreciation}_{y,t} = \sum_{cy}^{}{DepreciationBase}_{cy,t} \cdot \left( \frac{\delta_{\mathbf{DepreciationMethod}_{t} = 1}}{\mathbf{OperationalLife}_{t}} + \delta_{\mathbf{DepreciationMethod}_{t} = 2}\frac{\mathbf{DiscountRate}_{t} \cdot \left( 1 + \mathbf{DiscountRate}_{t} \right)^{y - cy}}{\left( 1 + \mathbf{DiscountRate}_{t} \right)^{\mathbf{OperationalLife}_{t}} - 1} \right) \cdot \delta_{cy \leq y &lt; cy + \mathbf{OperationalLife}_{t}} \cdot \mathbf{OperationalStatus}_{y,t}\]</span></div><div class="mf-eq-label">(NE9)</div></div>
-<div class="mf-eq" id="eq-NE10"><div class="mf-eq-body"><span class="math display">\[{DepreciationBase}_{cy,t} = \sum_{x}^{}{{TotalCapitalCost}_{cy,t,x} \cdot \mathbf{ExchangeRate}_{cy,x}} + \sum_{a \in \pi^{T}(t)}^{}{\sum_{c}^{}{\delta_{\mathbf{cy}_{a,c} = cy}\sum_{x}^{}{\mathbf{Volume}_{a,c,x} \cdot \mathbf{ExchangeRate}_{cy,x}}}}\]</span></div><div class="mf-eq-label">(NE10)</div></div>
-<p><strong><br />
-</strong></p>
-<h3 id="financing-gap">4. FINANCING GAP</h3>
-<div class="mf-eq" id="eq-FG1"><div class="mf-eq-body"><span class="math display">\[\forall_{y,g}\ {FinancingGap}_{y,g} = \sum_{t \in T(g)}^{}{FinancingGap}_{y,t}\]</span></div><div class="mf-eq-label">(FG1)</div></div>
-<div class="mf-eq" id="eq-FG2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {FinancingGap}_{y,t} = \, FinancingRequirement_{y,t} - FundingAvailability_{y,t}\]</span></div><div class="mf-eq-label">(FG2)</div></div>
-<div class="mf-eq" id="eq-FG3"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t}\ {DiscountedFinancingGap}_{y,t} = {FinancingGap}_{y,t}/{(1 + \mathbf{DiscountRate}_{\mathbf{t}})}^{(y - \mathbf{BaseYear})}\]</span></div><div class="mf-eq-label">(FG3)</div></div>
-<h3 id="constraints">5. Constraints </h3>
-<h4 id="financing-requirement-constraints">5.1 Financing Requirement Constraints</h4>
-<div class="mf-eq" id="eq-FRC1"><div class="mf-eq-body"><span class="math display">\[- \mathbf{SurplusTolerance}_{y,t} \leq {FinancingGap}_{y,t} \leq \mathbf{ShortfallTolerance}_{y,t}\]</span></div><div class="mf-eq-label">(FRC1)</div></div>
-<div class="mf-eq" id="eq-FRC2"><div class="mf-eq-body"><span class="math display">\[\forall_{y,t\,:\,{DebtService}_{y,t} &gt; 0}\ \mathbf{MinimumDSCR}_{y,t} \cdot {DebtService}_{y,t} \leq {FundingAvailability}_{y,t} \leq \mathbf{MaximumDSCR}_{y,t} \cdot {DebtService}_{y,t}\]</span></div><div class="mf-eq-label">(FRC2)</div></div>
-<div class="mf-eq" id="eq-FRC3"><div class="mf-eq-body"><span class="math display">\[\mathbf{FinancingCeiling}_{\mathbf{y,c,x}} \geq \sum_{t}^{}{\sum_{cy \in {CY}_{t}}^{}{\delta_{cy = y}\left( {CAPEX}_{cy,t} \cdot {EquityFinancierShare}_{cy,t,c} \cdot {EquityCurrencyShare}_{cy,t,c,x} + {CAPEX}_{cy,t} \cdot {DebtFinancierShare}_{cy,t,c} \cdot {DebtCurrencyShare}_{cy,t,c,x} \right)/\mathbf{ExchangeRate}_{cy,x}}}\]</span></div><div class="mf-eq-label">(FRC3)</div></div>
-<div class="mf-eq" id="eq-FRC4"><div class="mf-eq-body"><span class="math display">\[\mathbf{FinancingCeiling}_{\mathbf{y,g,c,x}} \geq \sum_{t \in T(g)}^{}{\sum_{cy \in {CY}_{t}}^{}{\delta_{cy = y}\left( {CAPEX}_{cy,t} \cdot {EquityFinancierShare}_{cy,t,c} \cdot {EquityCurrencyShare}_{cy,t,c,x} + {CAPEX}_{cy,t} \cdot {DebtFinancierShare}_{cy,t,c} \cdot {DebtCurrencyShare}_{cy,t,c,x} \right)/\mathbf{ExchangeRate}_{cy,x}}}\ \]</span></div><div class="mf-eq-label">(FRC4)</div></div>
-<div class="mf-eq" id="eq-FRC5"><div class="mf-eq-body"><span class="math display">\[\mathbf{EquityFinancierShareLowerLimit}_{cy,t,c} \leq {EquityFinancierShare}_{cy,t,c} \leq \mathbf{EquityFinancierShareUpperLimit}_{cy,t,c}\]</span></div><div class="mf-eq-label">(FRC5)</div></div>
-<div class="mf-eq" id="eq-FRC6"><div class="mf-eq-body"><span class="math display">\[\mathbf{EquityCurrencyShareLowerLimit}_{cy,t,c,x} \leq {EquityCurrencyShare}_{cy,t,c,x} \leq \mathbf{EquityCurrencyShareUpperLimit}_{cy,t,c,x}\]</span></div><div class="mf-eq-label">(FRC6)</div></div>
-<div class="mf-eq" id="eq-FRC7"><div class="mf-eq-body"><span class="math display">\[\sum_{x}^{}{DebtCurrencyShare}_{cy,t,c,x} = 1\]</span></div><div class="mf-eq-label">(FRC7)</div></div>
-<div class="mf-eq" id="eq-FRC8"><div class="mf-eq-body"><span class="math display">\[\sum_{x}^{}{EquityCurrencyShare}_{cy,t,c,x} = 1\]</span></div><div class="mf-eq-label">(FRC8)</div></div>
-<div class="mf-eq" id="eq-FRC9"><div class="mf-eq-body"><span class="math display">\[\mathbf{DebtFinancierShareLowerLimit}_{cy,t,c} \leq {DebtFinancierShare}_{cy,t,c} \leq \mathbf{DebtFinancierShareUpperLimit}_{cy,t,c}\]</span></div><div class="mf-eq-label">(FRC9)</div></div>
-<div class="mf-eq" id="eq-FRC10"><div class="mf-eq-body"><span class="math display">\[\mathbf{DebtCurrencyShareLowerLimit}_{cy,t,c,x} \leq {DebtCurrencyShare}_{cy,t,c,x} \leq \mathbf{DebtCurrencyShareUpperLimit}_{cy,t,c,x}\]</span></div><div class="mf-eq-label">(FRC10)</div></div>
-<div class="mf-eq" id="eq-FRC11"><div class="mf-eq-body"><span class="math display">\[\sum_{c}^{}\left( {EquityFinancierShare}_{cy,t,c} + {DebtFinancierShare}_{cy,t,c} \right) = 1\]</span></div><div class="mf-eq-label">(FRC11)</div></div>
-<div class="mf-eq" id="eq-FRC12"><div class="mf-eq-body"><span class="math display">\[\mathbf{GearingLowerLimit}_{cy,t} \leq \sum_{c}^{}{DebtFinancierShare}_{cy,t,c} \leq \mathbf{GearingUpperLimit}_{cy,t}\]</span></div><div class="mf-eq-label">(FRC12)</div></div>
-<div class="mf-eq" id="eq-FRC13"><div class="mf-eq-body"><span class="math display">\[{CAPEX}_{cy,t} \cdot \left( {EquityFinancierShare}_{cy,t,c} + {DebtFinancierShare}_{cy,t,c} \right) + \sum_{x}^{}{{Grants}_{cy,t,c,x} \cdot \mathbf{ExchangeRate}_{cy,x}} \leq \mathbf{FinancierContributionUpperLimit}_{cy,t,c} \cdot {InvestmentNeeds}_{cy,t}\]</span></div><div class="mf-eq-label">(FRC13)</div></div>
-<h4 id="funding-availability-constraints">5.2 Funding Availability Constraints</h4>
-<div class="mf-eq" id="eq-FAC1"><div class="mf-eq-body"><span class="math display">\[\forall_{cy,y,t,t\prime,k \notin K^{V},x\mspace{6mu}:\mspace{6mu}{VintageCapacity}_{cy,y,t} &gt; 0}\mspace{6mu}\mathbf{ContractedOutputRateLowerLimit}_{cy,y,t,t\prime,k,x} \leq {ContractedOutputRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedOutputRateUpperLimit}_{cy,y,t,t\prime,k,x}\]</span></div><div class="mf-eq-label">(FAC1)</div></div>
-<div class="mf-eq" id="eq-FAC2"><div class="mf-eq-body"><span class="math display">\[\forall_{cy,y,t,t\prime,k \notin K^{V},x\mspace{6mu}:\mspace{6mu}{VintageCapacity}_{cy,y,t} &gt; 0}\mspace{6mu}\mathbf{ContractedCapacityRateLowerLimit}_{cy,y,t,t\prime,k,x} \leq {ContractedCapacityRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedCapacityRateUpperLimit}_{cy,y,t,t\prime,k,x}\]</span></div><div class="mf-eq-label">(FAC2)</div></div>
-<div class="mf-eq" id="eq-FAC1V"><div class="mf-eq-body"><p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, y = max(cy,\mathbf{BaseYear}),\, y \notin {ResetYears}_{cy,t,t\prime,k},\,{VintageCapacity}_{cy,y,t} &gt; 0}\ \mathbf{ContractedOutputRateLowerLimit}_{cy,t,t\prime,k,x} \leq {ContractedOutputRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedOutputRateUpperLimit}_{cy,t,t\prime,k,x}\]</span></p>
-<p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, y \in {ResetYears}_{cy,t,t\prime,k},\,{VintageCapacity}_{cy,y,t} &gt; 0}\ \mathbf{ContractedOutputRateLowerLimit}_{y,t,t\prime,k,x} \leq {ContractedOutputRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedOutputRateUpperLimit}_{y,t,t\prime,k,x}\]</span></p></div><div class="mf-eq-label">(FAC1V)</div></div>
-<div class="mf-eq" id="eq-FAC2V"><div class="mf-eq-body"><p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, y = max(cy,\mathbf{BaseYear}),\, y \notin {ResetYears}_{cy,t,t\prime,k},\,{VintageCapacity}_{cy,y,t} &gt; 0}\ \mathbf{ContractedCapacityRateLowerLimit}_{cy,t,t\prime,k,x} \leq {ContractedCapacityRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedCapacityRateUpperLimit}_{cy,t,t\prime,k,x}\]</span></p>
-<p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, y \in {ResetYears}_{cy,t,t\prime,k},\,{VintageCapacity}_{cy,y,t} &gt; 0}\ \mathbf{ContractedCapacityRateLowerLimit}_{y,t,t\prime,k,x} \leq {ContractedCapacityRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{ContractedCapacityRateUpperLimit}_{y,t,t\prime,k,x}\]</span></p></div><div class="mf-eq-label">(FAC2V)</div></div>
-<div class="mf-eq" id="eq-FAC3"><div class="mf-eq-body"><span class="math display">\[\forall_{cy,y,t,t\prime,k,x\mspace{6mu}:\mspace{6mu}{VintageCapacity}_{cy,y,t} &gt; 0}\mspace{6mu}\mathbf{MarketOutputRateLowerLimit}_{cy,y,t,t\prime,k,x} \leq {MarketOutputRate}_{cy,y,t,t\prime,k,x} \leq \mathbf{MarketOutputRateUpperLimit}_{cy,y,t,t\prime,k,x}\]</span></div><div class="mf-eq-label">(FAC3)</div></div>
-<div class="mf-eq" id="eq-FAC4"><div class="mf-eq-body"><span class="math display">\[\mathbf{GrantsLowerLimit}_{cy,t,c,x} \cdot \frac{InvestmentNeeds_{cy,t}}{\mathbf{ExchangeRate}_{cy,x}} \leq Grants_{cy,t,c,x} \leq \mathbf{GrantsUpperLimit}_{cy,t,c,x} \cdot \frac{InvestmentNeeds_{cy,t}}{\mathbf{ExchangeRate}_{cy,x}}\]</span></div><div class="mf-eq-label">(FAC4)</div></div>
-<div class="mf-eq" id="eq-FAC5"><div class="mf-eq-body"><span class="math display">\[\mathbf{GrantsCeiling}_{\mathbf{y,c,x}} \geq \sum_{t}^{}{\sum_{cy \in {CY}_{t}}^{}{\delta_{cy = y}\ {Grants}_{cy,t,c,x}}}\]</span></div><div class="mf-eq-label">(FAC5)</div></div>
-<div class="mf-eq" id="eq-FAC6"><div class="mf-eq-body"><span class="math display">\[\mathbf{GrantsCeiling}_{\mathbf{y,g,c,x}} \geq \sum_{t \in T(g)}^{}{\sum_{cy \in {CY}_{t}}^{}{\delta_{cy = y}\ {Grants}_{cy,t,c,x}}}\]</span></div><div class="mf-eq-label">(FAC6)</div></div>
-<div class="mf-eq" id="eq-FAC7"><div class="mf-eq-body"><p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, max(cy,\mathbf{BaseYear}) &lt; y,\ {VintageCapacity}_{cy,y,t} &gt; 0,\ y \notin {ResetYears}_{cy,t,t\prime,k}}\ \left( 1 + \mathbf{RateEscalationLowerLimit}_{cy,t,t\prime,k,x} \right) \cdot {ContractedOutputRate}_{cy,y - 1,t,t\prime,k,x} \leq {ContractedOutputRate}_{cy,y,t,t\prime,k,x} \leq \left( 1 + \mathbf{RateEscalationUpperLimit}_{cy,t,t\prime,k,x} \right) \cdot {ContractedOutputRate}_{cy,y - 1,t,t\prime,k,x}\]</span></p>
-<p><span class="math display">\[\forall_{cy,y,t,t\prime,k \in K^{V},x\,:\, max(cy,\mathbf{BaseYear}) &lt; y,\ {VintageCapacity}_{cy,y,t} &gt; 0,\ y \notin {ResetYears}_{cy,t,t\prime,k}}\ \left( 1 + \mathbf{RateEscalationLowerLimit}_{cy,t,t\prime,k,x} \right) \cdot {ContractedCapacityRate}_{cy,y - 1,t,t\prime,k,x} \leq {ContractedCapacityRate}_{cy,y,t,t\prime,k,x} \leq \left( 1 + \mathbf{RateEscalationUpperLimit}_{cy,t,t\prime,k,x} \right) \cdot {ContractedCapacityRate}_{cy,y - 1,t,t\prime,k,x}\]</span></p></div><div class="mf-eq-label">(FAC7)</div></div>
-<div class="mf-eq" id="eq-FAC8"><div class="mf-eq-body"><span class="math display">\[\forall_{y &gt; y_{t,t&#39;,k}^{0},\, cy,t,t&#39;,k,x}\ \left( 1 + \mathbf{RateEscalationLowerLimit}_{cy,t,t&#39;,k,x} \right) \cdot {MarketOutputRate}_{cy,y - 1,t,t&#39;,k,x} \leq {MarketOutputRate}_{cy,y,t,t&#39;,k,x} \leq \left( 1 + \mathbf{RateEscalationUpperLimit}_{cy,t,t&#39;,k,x} \right) \cdot {MarketOutputRate}_{cy,y - 1,t,t&#39;,k,x}\]</span></div><div class="mf-eq-label">(FAC8)</div></div>
+<div class="mf-eq" id="eq-OBJ1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\text{minimise}\  &amp; \textstyle\sum_{{\text{y}},{\text{t}}}\, \text{DiscountedFinancingRequirement}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OBJ1)</div></div>
+<div class="mf-eq" id="eq-OBJ2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\text{minimise}\  &amp; \textstyle\sum_{{\text{y}},{\text{t}}}\, \max( \text{DiscountedFinancingGap}_{\text{y}\text{,}\text{t}}, 0 )\end{aligned}\]</span></div><div class="mf-eq-label">(OBJ2)</div></div>
+<div class="mf-eq" id="eq-OBJ3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\text{minimise}\  &amp; \textstyle\sum_{{\text{y}},{\text{t}}}\, \textstyle\sum_{{\text{t}}',{\text{k}}}\, ( \text{ContractedNetRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} + \text{MarketGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} )\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}}\end{aligned}\]</span></div><div class="mf-eq-label">(OBJ3)</div></div>
+<h3 id="investment-needs">INVESTMENT NEEDS</h3>
+<div class="mf-eq" id="eq-IN1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{InvestmentNeeds}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \text{TotalCapitalCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(IN1)</div></div>
+<div class="mf-eq" id="eq-IN2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DiscountedInvestmentNeeds}_{\text{y}\text{,}\text{t}}\  &amp; = \text{InvestmentNeeds}_{\text{y}\text{,}\text{t}}\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}}\end{aligned}\]</span></div><div class="mf-eq-label">(IN2)</div></div>
+<div class="mf-eq" id="eq-IN3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{TotalCapitalCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{CapitalCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} + \text{ImportDuty}_{\text{y}\text{,}\text{t}\text{,}\text{x}} - \text{ImportSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \\  &amp; {}+ \text{CapitalVAT}_{\text{y}\text{,}\text{t}\text{,}\text{x}} - \text{CapitalSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(IN3)</div></div>
+<div class="mf-eq" id="eq-IN4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{ImportDuty}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{ImportDutyRate}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{ImportedContentShare}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{CapitalCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(IN4)</div></div>
+<div class="mf-eq" id="eq-IN5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{ImportSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{ImportSubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{ImportedContentShare}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{CapitalCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(IN5)</div></div>
+<div class="mf-eq" id="eq-IN6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{CapitalVAT}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{CapitalVATRate}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  ( \textbf{CapitalCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} + \textbf{DutyInVATBase}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{ImportDuty}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \\  &amp; \quad {}- \textbf{SubsidyInVATBase}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{ImportSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}} )\end{aligned}\]</span></div><div class="mf-eq-label">(IN6)</div></div>
+<div class="mf-eq" id="eq-IN7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{CapitalSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{CapitalSubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  ( \textbf{CapitalCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} + \textbf{DutyInSubsidyBase}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{ImportDuty}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \\  &amp; \quad {}- \textbf{SubsidyInSubsidyBase}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{ImportSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{x}} )\end{aligned}\]</span></div><div class="mf-eq-label">(IN7)</div></div>
+<h3 id="financing-requirement">FINANCING REQUIREMENT</h3>
+<h4 id="financing-requirement-total-financing-requirement">Total financing requirement</h4>
+<div class="mf-eq" id="eq-FR1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{g}}\  \text{FinancingRequirement}_{\text{y}\text{,}\text{g}}\  &amp; = \textstyle\sum_{{\text{t}} \in  {\text{T}}({\text{g}})}\, \text{FinancingRequirement}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR1)</div></div>
+<div class="mf-eq" id="eq-FR2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FinancingRequirement}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FinancingRequirementExistingInfrastructure}_{\text{y}\text{,}\text{t}} \\  &amp; {}+ \text{FinancingRequirementNewInfrastructure}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR2)</div></div>
+<div class="mf-eq" id="eq-FR3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DiscountedFinancingRequirement}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FinancingRequirement}_{\text{y}\text{,}\text{t}}\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}} \\  &amp; {}+ \delta[\,{\text{y}} = \text{maxY}\,] \cdot  \text{TerminalFinancingRequirement}_{\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR3)</div></div>
+<div class="mf-eq" id="eq-FR4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DebtServiceCoverageRatio}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FundingAvailability}_{\text{y}\text{,}\text{t}}\,/\,\text{DebtService}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR4)</div></div>
+<div class="mf-eq" id="eq-FR5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DebtService}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{c}}}\, \text{Debt}_{\text{y}\text{,}\text{t}\text{,}\text{c}} + \textstyle\sum_{{\text{a}} \in  \pi ^{\text{T}}({\text{t}})}\, \textstyle\sum_{{\text{c}}}\, \text{DebtServiceExisting}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR5)</div></div>
+<div class="mf-eq" id="eq-FR6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{t}}\  \text{TerminalFinancingRequirement}_{\text{t}}\  &amp; = \textstyle\sum_{{\text{y}} &gt; \text{maxY}}\, \textstyle\sum_{{\text{c}}}\, ( \text{Equity}_{\text{y}\text{,}\text{t}\text{,}\text{c}} + \text{Debt}_{\text{y}\text{,}\text{t}\text{,}\text{c}} )\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}}\end{aligned}\]</span></div><div class="mf-eq-label">(FR6)</div></div>
+<h3 id="existing-financing">EXISTING FINANCING</h3>
+<h4 id="existing-financing-total">Total</h4>
+<div class="mf-eq" id="eq-EF1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FinancingRequirementExistingInfrastructure}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{a}} \in  \pi ^{\text{T}}({\text{t}})}\, \textstyle\sum_{{\text{c}}}\, ( \text{Equity}_{\text{y}\text{,}\text{a}\text{,}\text{c}} + \text{DebtServiceExisting}_{\text{y}\text{,}\text{a}\text{,}\text{c}} )\end{aligned}\]</span></div><div class="mf-eq-label">(EF1)</div></div>
+<div class="mf-eq" id="eq-EF2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{DebtServiceExisting}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{EPP}\,] \cdot  \text{EPP}_{\text{y}\text{,}\text{a}\text{,}\text{c}} \\  &amp; {}+ \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{Annuity}\,] \cdot  \text{Annuity}_{\text{y}\text{,}\text{a}\text{,}\text{c}} \\  &amp; {}+ \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{LumpSum}\,] \cdot  \text{LumpSum}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF2)</div></div>
+<h4 id="existing-financing-periods">Periods</h4>
+<div class="mf-eq" id="eq-EF3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{EquityHoldingYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{EquityHoldingPeriod}_{\textbf{a}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(EF3)</div></div>
+<div class="mf-eq" id="eq-EF4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{LoanYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(EF4)</div></div>
+<div class="mf-eq" id="eq-EF5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{InterestYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{InterestGrace}_{\textbf{a}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(EF5)</div></div>
+<div class="mf-eq" id="eq-EF6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{RepaymentYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{PrincipalGrace}_{\textbf{a}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(EF6)</div></div>
+<div class="mf-eq" id="eq-EF7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{MaturityYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \delta[\,{\text{y}} = \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}} - 1\,]\end{aligned}\]</span></div><div class="mf-eq-label">(EF7)</div></div>
+<h4 id="existing-financing-equity">Equity</h4>
+<div class="mf-eq" id="eq-EF8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{Equity}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \textbf{ReturnOnEquity}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{EquityHoldingYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF8)</div></div>
+<h4 id="existing-financing-equal-principal-payments">Equal principal payments</h4>
+<div class="mf-eq" id="eq-EF9"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{CapitalisedVolume}_{\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \textstyle\prod_{{\text{y}}'=\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}}}^{\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{InterestGrace}_{\textbf{a}\textbf{,}\textbf{c}} - 1} (1 + \textbf{InterestRate}_{\tilde{\textbf{y}}'\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}})\end{aligned}\]</span></div><div class="mf-eq-label">(EF9)</div></div>
+<div class="mf-eq" id="eq-EF10"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{EPP}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \textstyle\sum_{{\text{x}}}\, ( \text{EPPPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} + \text{EPPInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} ) \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF10)</div></div>
+<div class="mf-eq" id="eq-EF11"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{EPPPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CapitalisedVolume}_{\text{a}\text{,}\text{c}\text{,}\text{x}}\,/\,(\textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}} - \textbf{PrincipalGrace}_{\textbf{a}\textbf{,}\textbf{c}}) \cdot  \text{RepaymentYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF11)</div></div>
+<div class="mf-eq" id="eq-EF12"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{EPPBalance}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CapitalisedVolume}_{\text{a}\text{,}\text{c}\text{,}\text{x}} - \textstyle\sum_{{\text{y}}' &lt; {\text{y}}}\, \text{EPPPrincipal}_{\text{y}'\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF12)</div></div>
+<div class="mf-eq" id="eq-EF13"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{EPPInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{EPPBalance}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} \cdot  \text{InterestYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF13)</div></div>
+<h4 id="existing-financing-annuity">Annuity</h4>
+<div class="mf-eq" id="eq-EF14"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{Annuity}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \textstyle\sum_{{\text{x}}}\, ( \text{AnnuityPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} + \text{AnnuityInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} ) \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF14)</div></div>
+<div class="mf-eq" id="eq-EF15"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{RemainingTenor}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}} - ({\text{y}} - \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}})\end{aligned}\]</span></div><div class="mf-eq-label">(EF15)</div></div>
+<div class="mf-eq" id="eq-EF16"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{AnnuityFactor}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\,/\,(1 - (1 + \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}})^{- \text{RemainingTenor}_{\text{y}\text{,}\text{a}\text{,}\text{c}}})\end{aligned}\]</span></div><div class="mf-eq-label">(EF16)</div></div>
+<div class="mf-eq" id="eq-EF17"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{AnnuityPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{AnnuityBalance}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} \cdot  (\text{AnnuityFactor}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} - \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}) \cdot  \text{RepaymentYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF17)</div></div>
+<div class="mf-eq" id="eq-EF18"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{AnnuityBalance}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CapitalisedVolume}_{\text{a}\text{,}\text{c}\text{,}\text{x}} - \textstyle\sum_{{\text{y}}' &lt; {\text{y}}}\, \text{AnnuityPrincipal}_{\text{y}'\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF18)</div></div>
+<div class="mf-eq" id="eq-EF19"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{AnnuityInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{AnnuityBalance}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} \cdot  \text{InterestYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF19)</div></div>
+<h4 id="existing-financing-lump-sum">Lump sum</h4>
+<div class="mf-eq" id="eq-EF20"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  \text{LumpSum}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\  &amp; = \textstyle\sum_{{\text{x}}}\, ( \text{LumpSumPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} + \text{LumpSumInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} ) \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF20)</div></div>
+<div class="mf-eq" id="eq-EF21"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{LumpSumPrincipal}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{MaturityYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF21)</div></div>
+<div class="mf-eq" id="eq-EF22"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{CapitalisedInterest}_{\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  ( \textstyle\prod_{{\text{y}}'=\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}}}^{\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + \textbf{LoanTenor}_{\textbf{a}\textbf{,}\textbf{c}} - 1} (1 + \textbf{InterestRate}_{\tilde{\textbf{y}}'\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}) - 1 )\end{aligned}\]</span></div><div class="mf-eq-label">(EF22)</div></div>
+<div class="mf-eq" id="eq-EF23"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  \text{LumpSumInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  (1 - \delta_{\textbf{PI}_{\textbf{a,c}}}) \cdot  \text{LoanYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}} \\  &amp; {}+ \text{CapitalisedInterest}_{\text{a}\text{,}\text{c}\text{,}\text{x}} \cdot  \delta_{\textbf{PI}_{\textbf{a,c}}} \cdot  \text{MaturityYear}_{\text{y}\text{,}\text{a}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(EF23)</div></div>
+<h4 id="existing-financing-fixed-and-floating-rates">Fixed and floating rates</h4>
+<div class="mf-eq" id="eq-EF24"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\tilde{\text{y}}\  &amp; = \delta^{\textbf{FinMode}}_{\textbf{a,c}} \cdot  \textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} + (1 - \delta^{\textbf{FinMode}}_{\textbf{a,c}}) \cdot  {\text{y}}'\end{aligned}\]</span></div><div class="mf-eq-label">(EF24)</div></div>
+<h3 id="new-financing">NEW FINANCING</h3>
+<h4 id="new-financing-total">Total</h4>
+<div class="mf-eq" id="eq-NF1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FinancingRequirementNewInfrastructure}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{c}}}\, ( \text{Equity}_{\text{y}\text{,}\text{t}\text{,}\text{c}} + \text{Debt}_{\text{y}\text{,}\text{t}\text{,}\text{c}} )\end{aligned}\]</span></div><div class="mf-eq-label">(NF1)</div></div>
+<div class="mf-eq" id="eq-NF2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}}\  \text{CAPEX}_{\text{cy}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, ( \text{TotalCapitalCost}_{\text{cy}\text{,}\text{t}\text{,}\text{x}} - \textstyle\sum_{{\text{c}}}\, \text{Grants}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} ) \cdot  \textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF2)</div></div>
+<h4 id="new-financing-periods">Periods</h4>
+<div class="mf-eq" id="eq-NF3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{EquityHoldingYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \delta[\,\text{cy} \leq  {\text{y}} &lt; \text{cy} + \textbf{EquityHoldingPeriod}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(NF3)</div></div>
+<div class="mf-eq" id="eq-NF4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{InterestYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \delta[\,\text{cy} + \textbf{InterestGrace}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \text{cy} + \textbf{LoanTenor}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(NF4)</div></div>
+<div class="mf-eq" id="eq-NF5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{RepaymentYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \delta[\,\text{cy} + \textbf{PrincipalGrace}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} \leq  {\text{y}} &lt; \text{cy} + \textbf{LoanTenor}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(NF5)</div></div>
+<h4 id="new-financing-equity">Equity</h4>
+<div class="mf-eq" id="eq-NF6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{EquityVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CAPEX}_{\text{cy}\text{,}\text{t}} \cdot  \text{EquityFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} \cdot  \text{EquityCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\,/\,\textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF6)</div></div>
+<div class="mf-eq" id="eq-NF7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{Equity}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \textstyle\sum_{{\text{x}}}\, \text{EquityVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \textbf{ReturnOnEquity}_{\tilde{\textbf{y}}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \\  &amp; \quad {}\cdot  \text{EquityHoldingYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF7)</div></div>
+<h4 id="new-financing-debt">Debt</h4>
+<div class="mf-eq" id="eq-NF8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{DebtVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CAPEX}_{\text{cy}\text{,}\text{t}} \cdot  \text{DebtFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} \cdot  \text{DebtCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\,/\,\textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF8)</div></div>
+<div class="mf-eq" id="eq-NF9"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{CapitalisedVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{DebtVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \textstyle\prod_{{\text{y}}'=\text{cy}}^{\text{cy} + \textbf{InterestGrace}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} - 1} (1 + \textbf{InterestRate}_{\tilde{\textbf{y}}'\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}})\end{aligned}\]</span></div><div class="mf-eq-label">(NF9)</div></div>
+<div class="mf-eq" id="eq-NF10"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{Debt}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \text{DebtPrincipal}_{\text{y}\text{,}\text{t}\text{,}\text{c}} + \text{DebtInterest}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF10)</div></div>
+<div class="mf-eq" id="eq-NF11"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{DebtPrincipal}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \textstyle\sum_{{\text{x}}}\, \text{DebtPrincipal}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF11)</div></div>
+<div class="mf-eq" id="eq-NF12"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{DebtPrincipal}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CapitalisedVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\,/\,(\textbf{LoanTenor}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} - \textbf{PrincipalGrace}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}) \cdot  \text{RepaymentYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF12)</div></div>
+<div class="mf-eq" id="eq-NF13"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{DebtBalance}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \text{CapitalisedVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} - \textstyle\sum_{{\text{y}}' &lt; {\text{y}}}\, \text{DebtPrincipal}_{\text{cy}\text{,}\text{y}'\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF13)</div></div>
+<div class="mf-eq" id="eq-NF14"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  \text{DebtInterest}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\  &amp; = \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \textstyle\sum_{{\text{x}}}\, \text{DebtInterest}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF14)</div></div>
+<div class="mf-eq" id="eq-NF15"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{DebtInterest}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = \textbf{InterestRate}_{\tilde{\textbf{y}}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{DebtBalance}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \text{InterestYear}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(NF15)</div></div>
+<h4 id="new-financing-fixed-and-floating-rates">Fixed and floating rates</h4>
+<div class="mf-eq" id="eq-NF16"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\tilde{\text{y}}\  &amp; = \delta^{\textbf{FinMode}}_{\textbf{cy,t,c}} \cdot  \text{cy} + (1 - \delta^{\textbf{FinMode}}_{\textbf{cy,t,c}}) \cdot  {\text{y}}'\end{aligned}\]</span></div><div class="mf-eq-label">(NF16)</div></div>
+<h3 id="funding-availability">FUNDING AVAILABILITY</h3>
+<h4 id="funding-availability-total-funding-availability">Total funding availability</h4>
+<div class="mf-eq" id="eq-FA1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{g}}\  \text{FundingAvailability}_{\text{y}\text{,}\text{g}}\  &amp; = \textstyle\sum_{{\text{t}} \in  {\text{T}}({\text{g}})}\, \text{FundingAvailability}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FA1)</div></div>
+<div class="mf-eq" id="eq-FA2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FundingAvailability}_{\text{y}\text{,}\text{t}}\  &amp; = \text{Revenue}_{\text{y}\text{,}\text{t}} - \text{Expenses}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FA2)</div></div>
+<div class="mf-eq" id="eq-FA3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DiscountedFundingAvailability}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FundingAvailability}_{\text{y}\text{,}\text{t}}\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}}\end{aligned}\]</span></div><div class="mf-eq-label">(FA3)</div></div>
+<h4 id="funding-availability-revenue">Revenue</h4>
+<div class="mf-eq" id="eq-RV1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{Revenue}_{\text{y}\text{,}\text{t}}\  &amp; = \text{OperatingRevenue}_{\text{y}\text{,}\text{t}} + \text{NonOperatingRevenue}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(RV1)</div></div>
+<h4 id="funding-availability-operating-revenue">Operating revenue</h4>
+<div class="mf-eq" id="eq-OR1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{OperatingRevenue}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, ( \text{ContractedNetRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} + \text{MarketGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} ) \\  &amp; {}+ \text{ForgoneOutputCompensation}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR1)</div></div>
+<h4 id="funding-availability-contracted-net-revenue">Contracted net revenue</h4>
+<div class="mf-eq" id="eq-OR2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{ContractedNetRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \text{ContractedGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} - \text{UnderdeliveryPenalty}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR2)</div></div>
+<div class="mf-eq" id="eq-OR3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{ContractedGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \text{ContractedOutputRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} + \text{ContractedCapacityRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR3)</div></div>
+<div class="mf-eq" id="eq-OR4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{ContractedOutputRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} \cdot  \textbf{ContractedOutputActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \textbf{ContractedOutput}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR4)</div></div>
+<div class="mf-eq" id="eq-OR5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{ContractedCapacityRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \delta[\,\text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\,] \\  &amp; \quad {}\cdot  \textbf{ContractedCapacityActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}} \cdot  \textbf{ContractedCapacity}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR5)</div></div>
+<div class="mf-eq" id="eq-VS1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{a}\text{,}\text{y}}\  \text{VintageCapacity}_{\text{a}\text{,}\text{y}\text{,}\text{t}}\  &amp; = \textbf{ExistingCapacity}_{\textbf{a}\textbf{,}\textbf{cy}} \cdot  \delta[\,\text{cy} \leq  {\text{y}} &lt; \text{cy} + \textbf{OperationalLife}_{\textbf{a}}\,]\end{aligned}\]</span></div><div class="mf-eq-label">(VS1)</div></div>
+<div class="mf-eq" id="eq-VS1-b"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\  \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\  &amp; = \textbf{NewCapacity}_{\textbf{cy}\textbf{,}\textbf{t}} \cdot  \delta[\,\text{cy} \leq  {\text{y}} &lt; \text{cy} + \textbf{OperationalLife}_{\textbf{t}}\,]\end{aligned}\]</span></div><div class="mf-eq-label"></div></div>
+<div class="mf-eq" id="eq-VS2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy,y,t}\,:\,\textbf{Capacity}_{\textbf{y,t}}&gt;0}\ \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\  &amp; = \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\,/\,\textbf{Capacity}_{\textbf{y}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(VS2)</div></div>
+<div class="mf-eq" id="eq-OR6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{UnderdeliveryPenalty}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{ContractedOutputShortfall}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}} \cdot  \textbf{UnderdeliveryPenaltyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \quad {}\cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR6)</div></div>
+<h4 id="funding-availability-market-revenue">Market revenue</h4>
+<div class="mf-eq" id="eq-OR7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  \text{MarketGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} \cdot  \textbf{MarketOutputActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \textbf{MarketOutput}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{MarketOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR7)</div></div>
+<h4 id="funding-availability-forgone-output-compensation">Forgone output compensation</h4>
+<div class="mf-eq" id="eq-OR8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{ForgoneOutputCompensation}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{ForgoneOutput}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{ForgoneOutputRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OR8)</div></div>
+<h4 id="funding-availability-non-operating-revenue">Non-operating revenue</h4>
+<div class="mf-eq" id="eq-NR1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{NonOperatingRevenue}_{\text{y}\text{,}\text{t}}\  &amp; = \text{Receivables}_{\text{y}\text{,}\text{t}} + \text{CapacitySubsidy}_{\text{y}\text{,}\text{t}} + \text{OutputSubsidy}_{\text{y}\text{,}\text{t}} + \text{CarbonCredits}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(NR1)</div></div>
+<div class="mf-eq" id="eq-NR2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{Receivables}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{Receivables}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NR2)</div></div>
+<div class="mf-eq" id="eq-NR3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{CapacitySubsidy}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{CapacitySubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{Capacity}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NR3)</div></div>
+<div class="mf-eq" id="eq-NR4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{OutputSubsidy}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{OutputSubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{TotalOutput}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NR4)</div></div>
+<div class="mf-eq" id="eq-NR5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{CarbonCredits}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{EmissionsSavings}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{CarbonPrice}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NR5)</div></div>
+<h4 id="funding-availability-expenses">Expenses</h4>
+<div class="mf-eq" id="eq-EX1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{Expenses}_{\text{y}\text{,}\text{t}}\  &amp; = \text{OperatingExpenses}_{\text{y}\text{,}\text{t}} + \text{NonOperatingExpenses}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(EX1)</div></div>
+<h4 id="funding-availability-operating-expenses">Operating expenses</h4>
+<div class="mf-eq" id="eq-OE1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{OperatingExpenses}_{\text{y}\text{,}\text{t}}\  &amp; = \text{TotalVariableCost}_{\text{y}\text{,}\text{t}} + \text{TotalFixedCost}_{\text{y}\text{,}\text{t}} + \text{ProcurementCost}_{\text{y}\text{,}\text{t}} \\  &amp; {}+ \text{OutputTax}_{\text{y}\text{,}\text{t}} + \text{CarbonPenalty}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE1)</div></div>
+<h4 id="funding-availability-variable-costs">Variable costs</h4>
+<div class="mf-eq" id="eq-OE2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{TotalVariableCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \text{TotalVariableCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE2)</div></div>
+<div class="mf-eq" id="eq-OE3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{TotalVariableCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textstyle\sum_{{\text{f}} \in  {\text{F}}}\, ( \textbf{VariableCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}\textbf{,}\textbf{x}} + \text{ExciseDuty}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}} + \text{FuelVAT}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}} \\  &amp; \quad {}- \text{FuelSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}} - \text{ExciseSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}} )\end{aligned}\]</span></div><div class="mf-eq-label">(OE3)</div></div>
+<div class="mf-eq" id="eq-OE4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  \text{ExciseDuty}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  &amp; = \textbf{ExciseDutyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}\textbf{,}\textbf{x}} \cdot  \textbf{InputUse}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE4)</div></div>
+<div class="mf-eq" id="eq-OE5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  \text{ExciseSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  &amp; = \textbf{ExciseSubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}\textbf{,}\textbf{x}} \cdot  \textbf{InputUse}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE5)</div></div>
+<div class="mf-eq" id="eq-OE6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  \text{FuelVAT}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  &amp; = \textbf{FuelVATRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}} \cdot  \textbf{VariableCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE6)</div></div>
+<div class="mf-eq" id="eq-OE7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  \text{FuelSubsidy}_{\text{y}\text{,}\text{t}\text{,}\text{f}\text{,}\text{x}}\  &amp; = \textbf{FuelSubsidyRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}} \cdot  \textbf{VariableCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{f}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE7)</div></div>
+<h4 id="funding-availability-fixed-costs">Fixed costs</h4>
+<div class="mf-eq" id="eq-OE8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{TotalFixedCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \text{TotalFixedCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE8)</div></div>
+<div class="mf-eq" id="eq-OE9"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{TotalFixedCost}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{FixedCost}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} + \text{CapacityTax}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE9)</div></div>
+<div class="mf-eq" id="eq-OE10"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  \text{CapacityTax}_{\text{y}\text{,}\text{t}\text{,}\text{x}}\  &amp; = \textbf{CapacityTaxRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{Capacity}_{\textbf{y}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE10)</div></div>
+<h4 id="funding-availability-procurement-costs">Procurement costs</h4>
+<div class="mf-eq" id="eq-OE11"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{ProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \text{OutputProcurementCost}_{\text{y}\text{,}\text{t}} + \text{ContractedCapacityProcurementCost}_{\text{y}\text{,}\text{t}} \\  &amp; {}+ \text{ForgoneOutputProcurementCost}_{\text{y}\text{,}\text{t}} - \text{UnderdeliveryPenaltyReceived}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE11)</div></div>
+<div class="mf-eq" id="eq-OE12"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{OutputProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \text{ContractedOutputProcurementCost}_{\text{y}\text{,}\text{t}} + \text{MarketOutputProcurementCost}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE12)</div></div>
+<div class="mf-eq" id="eq-OE13"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{ContractedOutputProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'} \cdot  \textbf{ContractedInputActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}'\textbf{,}\textbf{t}\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \textbf{ContractedOutput}_{\textbf{y}\textbf{,}\textbf{t}'} \cdot  \text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'\text{,}\text{t}\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE13)</div></div>
+<div class="mf-eq" id="eq-OE14"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{MarketOutputProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'} \cdot  \textbf{MarketInputActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}'\textbf{,}\textbf{t}\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \textbf{MarketOutput}_{\textbf{y}\textbf{,}\textbf{t}'} \cdot  \text{MarketOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'\text{,}\text{t}\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE14)</div></div>
+<div class="mf-eq" id="eq-OE15"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{ContractedCapacityProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, \textstyle\sum_{{\text{x}}}\, \textstyle\sum_{\text{cy}}\, \delta[\,\text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'} &gt; 0\,] \\  &amp; \quad {}\cdot  \textbf{ContractedCapacityActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}'\textbf{,}\textbf{t}\textbf{,}\textbf{k}} \cdot  \textbf{ContractedCapacity}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}'\textbf{,}\textbf{t}\textbf{,}\textbf{k}} \\  &amp; \quad {}\cdot  \text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}'\text{,}\text{t}\text{,}\text{k}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE15)</div></div>
+<div class="mf-eq" id="eq-OE16"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}\text{,}\text{t}'}\  \text{ContractedOutputActivity}_{\text{y}\text{,}\text{t}\text{,}\text{t}'}\  &amp; = \textstyle\sum_{{\text{k}}}\, \textstyle\sum_{\text{cy}}\, \text{VintageShare}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} \cdot  \textbf{ContractedOutputActivityRatio}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE16)</div></div>
+<div class="mf-eq" id="eq-OE17"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{ForgoneOutputProcurementCost}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \text{ForgoneOutputCompensation}_{\text{y}\text{,}\text{t}'} \cdot  \text{ContractedOutputActivity}_{\text{y}\text{,}\text{t}'\text{,}\text{t}} \\  &amp; \quad / ( \textstyle\sum_{{\text{t}}''}\, \text{ContractedOutputActivity}_{\text{y}\text{,}\text{t}'\text{,}\text{t}''} )\end{aligned}\]</span></div><div class="mf-eq-label">(OE17)</div></div>
+<div class="mf-eq" id="eq-OE18"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{UnderdeliveryPenaltyReceived}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, \text{UnderdeliveryPenalty}_{\text{y}\text{,}\text{t}'\text{,}\text{t}\text{,}\text{k}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE18)</div></div>
+<h4 id="funding-availability-output-tax">Output tax</h4>
+<div class="mf-eq" id="eq-OE19"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{OutputTax}_{\text{y}\text{,}\text{t}}\  &amp; = \textbf{OutputTaxRate}_{\textbf{y}\textbf{,}\textbf{t}} \\  &amp; \quad {}\cdot  \textstyle\sum_{{\text{t}}'}\, \textstyle\sum_{{\text{k}}}\, ( \text{ContractedNetRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} + \text{MarketGrossRevenue}_{\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}} )\end{aligned}\]</span></div><div class="mf-eq-label">(OE19)</div></div>
+<h4 id="funding-availability-carbon-penalty">Carbon penalty</h4>
+<div class="mf-eq" id="eq-OE20"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{CarbonPenalty}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{ExcessEmissions}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \textbf{CarbonTaxRate}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(OE20)</div></div>
+<h4 id="funding-availability-non-operating-expenses">Non-operating expenses</h4>
+<div class="mf-eq" id="eq-NE1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{NonOperatingExpenses}_{\text{y}\text{,}\text{t}}\  &amp; = \text{Liabilities}_{\text{y}\text{,}\text{t}} + \text{CorporateTax}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE1)</div></div>
+<div class="mf-eq" id="eq-NE2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{Liabilities}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \textbf{Liabilities}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE2)</div></div>
+<div class="mf-eq" id="eq-NE3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{CorporateTax}_{\text{y}\text{,}\text{t}}\  &amp; = \max( \text{TaxableProfit}_{\text{y}\text{,}\text{t}}, 0 ) \cdot  \textbf{CorporateTaxRate}_{\textbf{y}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE3)</div></div>
+<div class="mf-eq" id="eq-NE4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{TaxableProfit}_{\text{y}\text{,}\text{t}}\  &amp; = \text{Revenue}_{\text{y}\text{,}\text{t}} - \text{OperatingExpenses}_{\text{y}\text{,}\text{t}} - \text{InterestExpensesExisting}_{\text{y}\text{,}\text{t}} \\  &amp; {}- \text{Depreciation}_{\text{y}\text{,}\text{t}} - \textstyle\sum_{{\text{c}}}\, \text{DebtInterest}_{\text{y}\text{,}\text{t}\text{,}\text{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE4)</div></div>
+<div class="mf-eq" id="eq-NE5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{InterestExpensesExisting}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{a}} \in  \pi ^{\text{T}}({\text{t}})}\, \textstyle\sum_{{\text{c}}}\, \textstyle\sum_{{\text{x}}}\, ( \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{EPP}\,] \cdot  \text{EPPInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} \\  &amp; \quad {}+ \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{Annuity}\,] \cdot  \text{AnnuityInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} \\  &amp; \quad {}+ \delta[\,\textbf{RepaymentSchedule}_{\textbf{a}\textbf{,}\textbf{c}} = \text{LumpSum}\,] \cdot  \text{LumpSumInterest}_{\text{y}\text{,}\text{a}\text{,}\text{c}\text{,}\text{x}} ) \\  &amp; \quad {}\cdot  \textbf{ExchangeRate}_{\textbf{y}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE5)</div></div>
+<div class="mf-eq" id="eq-NE6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\  \text{DepreciationRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}}\  &amp; = \delta[\,\textbf{DepreciationMethod}_{\textbf{t}} = 1\,]\,/\,\textbf{OperationalLife}_{\textbf{t}} \\  &amp; {}+ \delta[\,\textbf{DepreciationMethod}_{\textbf{t}} = 2\,] \cdot  \textbf{DiscountRate}_{\textbf{t}} \cdot  (1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \text{cy}} \\  &amp; \quad / ( (1 + \textbf{DiscountRate}_{\textbf{t}})^{\textbf{OperationalLife}_{\textbf{t}}} - 1 )\end{aligned}\]</span></div><div class="mf-eq-label">(NE6)</div></div>
+<div class="mf-eq" id="eq-NE7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{Depreciation}_{\text{y}\text{,}\text{t}}\  &amp; = \textstyle\sum_{\text{cy}}\, \text{DepreciationBase}_{\text{cy}\text{,}\text{t}} \cdot  \text{DepreciationRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} \\  &amp; \quad {}\cdot  \delta[\,\text{cy} \leq  {\text{y}} &lt; \text{cy} + \textbf{OperationalLife}_{\textbf{t}}\,] \cdot  \textbf{OperationalStatus}_{\textbf{y}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE7)</div></div>
+<div class="mf-eq" id="eq-NE8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}}\  \text{DepreciationBase}_{\text{cy}\text{,}\text{t}}\  &amp; = \textstyle\sum_{{\text{x}}}\, \text{TotalCapitalCost}_{\text{cy}\text{,}\text{t}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}} \\  &amp; {}+ \textstyle\sum_{{\text{a}} \in  \pi ^{\text{T}}({\text{t}})}\, \textstyle\sum_{{\text{c}}}\, \delta[\,\textbf{cy}_{\textbf{a}\textbf{,}\textbf{c}} = \text{cy}\,] \cdot  \textstyle\sum_{{\text{x}}}\, \textbf{Volume}_{\textbf{a}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(NE8)</div></div>
+<h3 id="financing-gap">FINANCING GAP</h3>
+<div class="mf-eq" id="eq-FG1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{g}}\  \text{FinancingGap}_{\text{y}\text{,}\text{g}}\  &amp; = \textstyle\sum_{{\text{t}} \in  {\text{T}}({\text{g}})}\, \text{FinancingGap}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FG1)</div></div>
+<div class="mf-eq" id="eq-FG2"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FinancingGap}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FinancingRequirement}_{\text{y}\text{,}\text{t}} - \text{FundingAvailability}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FG2)</div></div>
+<div class="mf-eq" id="eq-FG3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{DiscountedFinancingGap}_{\text{y}\text{,}\text{t}}\  &amp; = \text{FinancingGap}_{\text{y}\text{,}\text{t}}\,/\,(1 + \textbf{DiscountRate}_{\textbf{t}})^{{\text{y}} - \textbf{BaseYear}}\end{aligned}\]</span></div><div class="mf-eq-label">(FG3)</div></div>
+<h3 id="constraints">CONSTRAINTS</h3>
+<h4 id="constraints-financing-requirement-constraints">Financing requirement constraints</h4>
+<div class="mf-eq" id="eq-FRC1"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{t}}\  \text{FinancingGap}_{\text{y}\text{,}\text{t}}\  &amp; \geq  - \textbf{SurplusTolerance}_{\textbf{y}\textbf{,}\textbf{t}} \\  &amp; \leq  \textbf{ShortfallTolerance}_{\textbf{y}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC1)</div></div>
+<div class="mf-eq" id="eq-FRC2"><div class="mf-eq-body"><span class="math display">\[\forall\  {\text{y}}, {\text{t}} : \text{DebtService}_{\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{FundingAvailability}_{\text{y}\text{,}\text{t}}\  &amp; \geq  \textbf{MinimumDSCR}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{DebtService}_{\text{y}\text{,}\text{t}} \\  &amp; \leq  \textbf{MaximumDSCR}_{\textbf{y}\textbf{,}\textbf{t}} \cdot  \text{DebtService}_{\text{y}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC2)</div></div>
+<div class="mf-eq" id="eq-FRC3"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{c}\text{,}\text{x}}\  \textbf{FinancingCeiling}_{\textbf{y}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\  &amp; \geq  \textstyle\sum_{{\text{t}}}\, \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \delta[\,\text{cy} = {\text{y}}\,] \cdot  ( \text{EquityVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} + \text{DebtVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} )\end{aligned}\]</span></div><div class="mf-eq-label">(FRC3)</div></div>
+<div class="mf-eq" id="eq-FRC4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{g}\text{,}\text{c}\text{,}\text{x}}\  \textbf{FinancingCeiling}_{\textbf{y}\textbf{,}\textbf{g}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\  &amp; \geq  \textstyle\sum_{{\text{t}} \in  {\text{T}}({\text{g}})}\, \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \delta[\,\text{cy} = {\text{y}}\,] \cdot  ( \text{EquityVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} + \text{DebtVolume}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} )\end{aligned}\]</span></div><div class="mf-eq-label">(FRC4)</div></div>
+<div class="mf-eq" id="eq-FRC5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  \text{EquityFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  &amp; \geq  \textbf{EquityFinancierShareLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} \\  &amp; \leq  \textbf{EquityFinancierShareUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC5)</div></div>
+<div class="mf-eq" id="eq-FRC6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{EquityCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; \geq  \textbf{EquityCurrencyShareLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{EquityCurrencyShareUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC6)</div></div>
+<div class="mf-eq" id="eq-FRC7"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  \textstyle\sum_{{\text{x}}}\, \text{DebtCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = 1\end{aligned}\]</span></div><div class="mf-eq-label">(FRC7)</div></div>
+<div class="mf-eq" id="eq-FRC8"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  \textstyle\sum_{{\text{x}}}\, \text{EquityCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; = 1\end{aligned}\]</span></div><div class="mf-eq-label">(FRC8)</div></div>
+<div class="mf-eq" id="eq-FRC9"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  \text{DebtFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  &amp; \geq  \textbf{DebtFinancierShareLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} \\  &amp; \leq  \textbf{DebtFinancierShareUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC9)</div></div>
+<div class="mf-eq" id="eq-FRC10"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{DebtCurrencyShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; \geq  \textbf{DebtCurrencyShareLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{DebtCurrencyShareUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC10)</div></div>
+<div class="mf-eq" id="eq-FRC11"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}}\  \textstyle\sum_{{\text{c}}}\, ( \text{EquityFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} + \text{DebtFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} )\  &amp; = 1\end{aligned}\]</span></div><div class="mf-eq-label">(FRC11)</div></div>
+<div class="mf-eq" id="eq-FRC12"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}}\  \textstyle\sum_{{\text{c}}}\, \text{DebtFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  &amp; \geq  \textbf{GearingLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}} \\  &amp; \leq  \textbf{GearingUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC12)</div></div>
+<div class="mf-eq" id="eq-FRC13"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}}\  \text{CAPEX}_{\text{cy}\text{,}\text{t}} \cdot  ( \text{EquityFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} + \text{DebtFinancierShare}_{\text{cy}\text{,}\text{t}\text{,}\text{c}} ) + \textstyle\sum_{{\text{x}}}\, \text{Grants}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}} \cdot  \textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\  &amp; \leq  \textbf{FinancierContributionUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}} \cdot  \text{InvestmentNeeds}_{\text{cy}\text{,}\text{t}}\end{aligned}\]</span></div><div class="mf-eq-label">(FRC13)</div></div>
+<h4 id="constraints-funding-availability-constraints">Funding availability constraints</h4>
+<div class="mf-eq" id="eq-FAC1"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \notin \text{K}^{\text{V}}, {\text{x}} : \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedOutputRateLowerLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedOutputRateUpperLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC1)</div></div>
+<div class="mf-eq" id="eq-FAC2"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \notin \text{K}^{\text{V}}, {\text{x}} : \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedCapacityRateLowerLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedCapacityRateUpperLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC2)</div></div>
+<div class="mf-eq" id="eq-FAC1V"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : {\text{y}} = \max(\text{cy}, \textbf{BaseYear}), {\text{y}} \notin  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedOutputRateLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedOutputRateUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC1V)</div></div>
+<div class="mf-eq" id="eq-FAC1V-b"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : {\text{y}} \in  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedOutputRateLowerLimit}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedOutputRateUpperLimit}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label"></div></div>
+<div class="mf-eq" id="eq-FAC2V"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : {\text{y}} = \max(\text{cy}, \textbf{BaseYear}), {\text{y}} \notin  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedCapacityRateLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedCapacityRateUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC2V)</div></div>
+<div class="mf-eq" id="eq-FAC2V-b"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : {\text{y}} \in  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{ContractedCapacityRateLowerLimit}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{ContractedCapacityRateUpperLimit}_{\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label"></div></div>
+<div class="mf-eq" id="eq-FAC3"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}}, {\text{x}} : \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0\]</span><span class="math display">\[\begin{aligned}\text{MarketOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  \textbf{MarketOutputRateLowerLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{MarketOutputRateUpperLimit}_{\textbf{cy}\textbf{,}\textbf{y}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC3)</div></div>
+<div class="mf-eq" id="eq-FAC4"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  \text{Grants}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\  &amp; \geq  \textbf{GrantsLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{InvestmentNeeds}_{\text{cy}\text{,}\text{t}}\,/\,\textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}} \\  &amp; \leq  \textbf{GrantsUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{c}\textbf{,}\textbf{x}} \cdot  \text{InvestmentNeeds}_{\text{cy}\text{,}\text{t}}\,/\,\textbf{ExchangeRate}_{\textbf{cy}\textbf{,}\textbf{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC4)</div></div>
+<div class="mf-eq" id="eq-FAC5"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{c}\text{,}\text{x}}\  \textbf{GrantsCeiling}_{\textbf{y}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\  &amp; \geq  \textstyle\sum_{{\text{t}}}\, \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \delta[\,\text{cy} = {\text{y}}\,] \cdot  \text{Grants}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC5)</div></div>
+<div class="mf-eq" id="eq-FAC6"><div class="mf-eq-body"><span class="math display">\[\begin{aligned}\forall_{\text{y}\text{,}\text{g}\text{,}\text{c}\text{,}\text{x}}\  \textbf{GrantsCeiling}_{\textbf{y}\textbf{,}\textbf{g}\textbf{,}\textbf{c}\textbf{,}\textbf{x}}\  &amp; \geq  \textstyle\sum_{{\text{t}} \in  {\text{T}}({\text{g}})}\, \textstyle\sum_{\text{cy} \in  \text{CY}_{\text{t}}}\, \delta[\,\text{cy} = {\text{y}}\,] \cdot  \text{Grants}_{\text{cy}\text{,}\text{t}\text{,}\text{c}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC6)</div></div>
+<div class="mf-eq" id="eq-FAC7"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : \max(\text{cy}, \textbf{BaseYear}) &lt; {\text{y}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0, {\text{y}} \notin  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\]</span><span class="math display">\[\begin{aligned}\text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  (1 + \textbf{RateEscalationLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \\  &amp; \leq  (1 + \textbf{RateEscalationUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{ContractedOutputRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC7)</div></div>
+<div class="mf-eq" id="eq-FAC7-b"><div class="mf-eq-body"><span class="math display">\[\forall\  \text{cy}, {\text{y}}, {\text{t}}, {\text{t}}', {\text{k}} \in \text{K}^{\text{V}}, {\text{x}} : \max(\text{cy}, \textbf{BaseYear}) &lt; {\text{y}}, \text{VintageCapacity}_{\text{cy}\text{,}\text{y}\text{,}\text{t}} &gt; 0, {\text{y}} \notin  \text{ResetYears}_{\text{cy}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}}\]</span><span class="math display">\[\begin{aligned}\text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  (1 + \textbf{RateEscalationLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \\  &amp; \leq  (1 + \textbf{RateEscalationUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{ContractedCapacityRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label"></div></div>
+<div class="mf-eq" id="eq-FAC8"><div class="mf-eq-body"><span class="math display">\[\forall\  {\text{y}} &gt; \text{y}^{0}_{\text{t,t}',\text{k}}, \text{cy}, {\text{t}}, {\text{t}}', {\text{k}}, {\text{x}}\]</span><span class="math display">\[\begin{aligned}\text{MarketOutputRate}_{\text{cy}\text{,}\text{y}\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\  &amp; \geq  (1 + \textbf{RateEscalationLowerLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{MarketOutputRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}} \\  &amp; \leq  (1 + \textbf{RateEscalationUpperLimit}_{\textbf{cy}\textbf{,}\textbf{t}\textbf{,}\textbf{t}'\textbf{,}\textbf{k}\textbf{,}\textbf{x}}) \cdot  \text{MarketOutputRate}_{\text{cy}\text{,}\text{y}-1\text{,}\text{t}\text{,}\text{t}'\text{,}\text{k}\text{,}\text{x}}\end{aligned}\]</span></div><div class="mf-eq-label">(FAC8)</div></div>
 
 
   <h2 class="alt-h2 mt-6 mb-3" id="glossary">Glossary</h2>
@@ -243,7 +280,7 @@ permalink: /documentation/
 <tbody>
 <tr class="odd">
 <td><em>ỹ</em></td>
-<td>Lookup year for InterestRate and ReturnOnEquity. Equal to the commitment year when FinMode is 1 (fixed rate) and to the current year when FinMode is 0 (floating rate) (EF6, NF7).</td>
+<td>Lookup year for InterestRate and ReturnOnEquity. Equal to the commitment year when FinMode is 1 (fixed rate) and to the current year when FinMode is 0 (floating rate) (EF24, NF16).</td>
 </tr>
 <tr class="even">
 <td><em>CY<sub>t</sub></em></td>
@@ -262,7 +299,7 @@ permalink: /documentation/
 <td>Years in which the term of vintage contract k ends for vintage cy and its rates are set again under FAC1V and FAC2V. Equal to cy + n × ContractLength for n = 1, 2, … while the vintage operates.</td>
 </tr>
 <tr class="even">
-<td><em>δ</em><sub>condition</sub></td>
+<td><em>δ</em>[condition]</td>
 <td>Equal to 1 if the condition holds and 0 otherwise.</td>
 </tr>
 </tbody>
@@ -281,7 +318,7 @@ permalink: /documentation/
 <tbody>
 <tr class="odd">
 <td>DiscountRate</td>
-<td>Annual discount rate for the cashflows of technology t, in decimals. It discounts quantities to BaseYear (IN2, FR3, FR6, FA3, FG3, OBJ3) and sets the sinking-fund depreciation charge (NE9).</td>
+<td>Annual discount rate for the cashflows of technology t, in decimals. It discounts quantities to BaseYear (IN2, FR3, FR6, FA3, FG3, OBJ3) and sets the sinking-fund depreciation charge (NE6).</td>
 <td>t</td>
 </tr>
 <tr class="even">
@@ -370,17 +407,17 @@ permalink: /documentation/
 <tbody>
 <tr class="odd">
 <td>Volume</td>
-<td>Value of debt or equity committed by financier c to existing asset a at drawdown, in currency x. It is the full commitment, not the balance outstanding at BaseYear (EF2–EF5).</td>
+<td>Value of debt or equity committed by financier c to existing asset a at drawdown, in currency x. It is the full commitment, not the balance outstanding at BaseYear (EF8–EF23).</td>
 <td>a,c,x</td>
 </tr>
 <tr class="even">
 <td>cy</td>
-<td>Commitment year of the existing financing position of financier c in asset a. Repayment and return periods are counted from this year (EF2–EF5).</td>
+<td>Commitment year of the existing financing position of financier c in asset a. Repayment and return periods are counted from this year (EF8–EF23).</td>
 <td>a,c</td>
 </tr>
 <tr class="odd">
 <td>RepaymentSchedule</td>
-<td>Repayment profile of the existing financing position of financier c in asset a. It takes the value EPP, Annuity or LumpSum for a debt position and Equity for an equity position. Debt service is charged only for EPP, Annuity or LumpSum (EF1, FR5, NE5). Each position is either debt or equity.</td>
+<td>Repayment profile of the existing financing position of financier c in asset a. It takes the value EPP, Annuity or LumpSum for a debt position and Equity for an equity position. Debt service is charged only for EPP, Annuity or LumpSum (EF2, NE5). Each position is either debt or equity.</td>
 <td>a,c</td>
 </tr>
 <tr class="even">
@@ -390,12 +427,12 @@ permalink: /documentation/
 </tr>
 <tr class="odd">
 <td>ReturnOnEquity</td>
-<td>Annual return on the equity of financier c in currency x, in decimals, read at the lookup year <em>ỹ</em>. It covers both the return on and the return of capital, so equity is not repaid separately (EF2, NF3).</td>
+<td>Annual return on the equity of financier c in currency x, in decimals, read at the lookup year <em>ỹ</em>. It covers both the return on and the return of capital, so equity is not repaid separately (EF8, NF7).</td>
 <td>ỹ,a,c,x or ỹ,t,c,x</td>
 </tr>
 <tr class="even">
 <td>LoanTenor</td>
-<td>Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF3, NF5).</td>
+<td>Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF11, NF12).</td>
 <td>a,c or cy,t,c</td>
 </tr>
 <tr class="odd">
@@ -410,17 +447,17 @@ permalink: /documentation/
 </tr>
 <tr class="odd">
 <td>EquityHoldingPeriod</td>
-<td>Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF2, NF3).</td>
+<td>Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF8, NF7).</td>
 <td>a,c or cy,t,c</td>
 </tr>
 <tr class="even">
 <td>FinMode</td>
-<td>Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF6, NF7).</td>
+<td>Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF24, NF16).</td>
 <td>a,c or cy,t,c</td>
 </tr>
 <tr class="odd">
 <td>PI</td>
-<td>Binary parameter for lump-sum debt. Equal to 1 if interest is capitalised and repaid with principal at maturity, and 0 if interest is paid annually and principal alone is repaid at maturity (EF5, NE7).</td>
+<td>Binary parameter for lump-sum debt. Equal to 1 if interest is capitalised and repaid with principal at maturity, and 0 if interest is paid annually and principal alone is repaid at maturity (EF20, EF23).</td>
 <td>a,c</td>
 </tr>
 </tbody>
@@ -437,52 +474,52 @@ permalink: /documentation/
 <tbody>
 <tr class="odd">
 <td>ContractedOutputActivityRatio</td>
-<td>Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR3, OE16).</td>
+<td>Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR4, OE16).</td>
 <td>cy,y,t,t′,k</td>
 </tr>
 <tr class="even">
 <td>ContractedOutput</td>
-<td>Output of technology t delivered under contract, in units of activity (OR3, OE13).</td>
+<td>Output of technology t delivered under contract, in units of activity (OR4, OE13).</td>
 <td>y,t</td>
 </tr>
 <tr class="odd">
 <td>ContractedCapacityActivityRatio</td>
-<td>Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR3, OE15).</td>
+<td>Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR5, OE15).</td>
 <td>cy,y,t,t′,k</td>
 </tr>
 <tr class="even">
 <td>ContractedCapacity</td>
-<td>Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR3, OE15). If no value is entered, VintageCapacity is used.</td>
+<td>Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR5, OE15). If no value is entered, VintageCapacity is used.</td>
 <td>cy,y,t,t′,k</td>
 </tr>
 <tr class="odd">
 <td>ContractedOutputShortfall</td>
-<td>Contracted output not delivered under contract k, in units of activity. UnderdeliveryPenaltyRate is charged on it (OR4).</td>
+<td>Contracted output not delivered under contract k, in units of activity. UnderdeliveryPenaltyRate is charged on it (OR6).</td>
 <td>y,t,t′,k</td>
 </tr>
 <tr class="even">
 <td>UnderdeliveryPenaltyRate</td>
-<td>Penalty per unit of ContractedOutputShortfall, in currency x (OR4).</td>
+<td>Penalty per unit of ContractedOutputShortfall, in currency x (OR6).</td>
 <td>y,t,t′,k,x</td>
 </tr>
 <tr class="odd">
 <td>MarketOutputActivityRatio</td>
-<td>Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR5).</td>
+<td>Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR7).</td>
 <td>cy,y,t,t′,k</td>
 </tr>
 <tr class="even">
 <td>MarketOutput</td>
-<td>Output of technology t sold on merchant terms, in units of activity (OR5, OE14).</td>
+<td>Output of technology t sold on merchant terms, in units of activity (OR7, OE14).</td>
 <td>y,t</td>
 </tr>
 <tr class="odd">
 <td>ForgoneOutput</td>
-<td>Output technology t was available to produce but was instructed not to produce, in units of activity (OR6). Compensation on it is paid by the technology’s contract buyers in proportion to the contracted output each buys (OE16). Where there is no contract buyer in the model, it is paid from outside the modelled sector.</td>
+<td>Output technology t was available to produce but was instructed not to produce, in units of activity (OR8). Compensation on it is paid by the technology’s contract buyers in proportion to the contracted output each buys (OE17). Where there is no contract buyer in the model, it is paid from outside the modelled sector.</td>
 <td>y,t</td>
 </tr>
 <tr class="even">
 <td>ForgoneOutputRate</td>
-<td>Compensation per unit of ForgoneOutput, in currency x (OR6).</td>
+<td>Compensation per unit of ForgoneOutput, in currency x (OR8).</td>
 <td>y,t,x</td>
 </tr>
 <tr class="odd">
@@ -584,17 +621,17 @@ permalink: /documentation/
 </tr>
 <tr class="odd">
 <td>OutputTaxRate</td>
-<td>Ad valorem tax rate on ContractedNetRevenue plus MarketGrossRevenue, in decimals (OE18).</td>
+<td>Ad valorem tax rate on ContractedNetRevenue plus MarketGrossRevenue, in decimals (OE19).</td>
 <td>y,t</td>
 </tr>
 <tr class="even">
 <td>ExcessEmissions</td>
-<td>Emissions of technology t above its free allocation, in units of emissions. CarbonTaxRate is charged on it (OE19).</td>
+<td>Emissions of technology t above its free allocation, in units of emissions. CarbonTaxRate is charged on it (OE20).</td>
 <td>y,t</td>
 </tr>
 <tr class="odd">
 <td>CarbonTaxRate</td>
-<td>Tax per unit of ExcessEmissions, in currency x (OE19).</td>
+<td>Tax per unit of ExcessEmissions, in currency x (OE20).</td>
 <td>y,t,x</td>
 </tr>
 <tr class="even">
@@ -609,12 +646,12 @@ permalink: /documentation/
 </tr>
 <tr class="even">
 <td>DepreciationMethod</td>
-<td>Depreciation method of technology t. Equal to 1 for straight-line and 2 for sinking fund (NE9).</td>
+<td>Depreciation method of technology t. Equal to 1 for straight-line and 2 for sinking fund (NE6).</td>
 <td>t</td>
 </tr>
 <tr class="odd">
 <td>OperationalLife</td>
-<td>Number of years in which a vintage operates and its DepreciationBase is written down (VS1, NE9). It is entered by technology, or by asset for an existing asset.</td>
+<td>Number of years in which a vintage operates and its DepreciationBase is written down (VS1, NE6, NE7). It is entered by technology, or by asset for an existing asset.</td>
 <td>t or a</td>
 </tr>
 <tr class="even">
@@ -629,7 +666,7 @@ permalink: /documentation/
 </tr>
 <tr class="even">
 <td>OperationalStatus</td>
-<td>Binary parameter equal to 1 if technology t operates in year y, and 0 otherwise. Depreciation is charged only when it equals 1 (NE9).</td>
+<td>Binary parameter equal to 1 if technology t operates in year y, and 0 otherwise. Depreciation is charged only when it equals 1 (NE7).</td>
 <td>y,t</td>
 </tr>
 </tbody>
@@ -799,7 +836,7 @@ permalink: /documentation/
 </tbody>
 </table></div>
 <h3 id="appendix-2.3-variables">Variables</h3>
-<p>The following quantities are computed by MINFin. Decision variables, chosen by the optimiser within the bounds set in the Parameters section, are listed first. They are chosen by solving OBJ1, OBJ2 and OBJ3 in order, each holding the optimal value of those before it. A rate that no objective determines takes the lowest value within its bounds. All other variables are derived from the parameters and decision variables. Monetary variables are in the reporting currency unless stated otherwise.</p>
+<p>The following quantities are computed by MINFin. Decision variables, chosen by the optimiser within the bounds set in Appendix 2.2, are listed first. They are chosen by solving OBJ1, OBJ2 and OBJ3 in order, each holding the optimal value of those before it. A rate that no objective determines takes the lowest value within its bounds. All other variables are derived from the parameters and decision variables. Monetary variables are in the reporting currency unless stated otherwise.</p>
 <strong>Table A.10. Decision variables.</strong>
 <div class="mf-table-wrap"><table class="mf-table">
 <thead>
@@ -837,17 +874,17 @@ permalink: /documentation/
 </tr>
 <tr class="even">
 <td>ContractedOutputRate</td>
-<td>Price per unit of contracted output under contract k for vintage cy, in currency x (OR3, OE13). It is bounded by FAC1 or FAC1V and, for vintage contracts, by FAC7.</td>
+<td>Price per unit of contracted output under contract k for vintage cy, in currency x (OR4, OE13). It is bounded by FAC1 or FAC1V and, for vintage contracts, by FAC7.</td>
 <td>cy,y,t,t′,k,x</td>
 </tr>
 <tr class="odd">
 <td>ContractedCapacityRate</td>
-<td>Price per unit of ContractedCapacity under contract k for vintage cy, in currency x (OR3, OE15). It is bounded by FAC2 or FAC2V and, for vintage contracts, by FAC7.</td>
+<td>Price per unit of ContractedCapacity under contract k for vintage cy, in currency x (OR5, OE15). It is bounded by FAC2 or FAC2V and, for vintage contracts, by FAC7.</td>
 <td>cy,y,t,t′,k,x</td>
 </tr>
 <tr class="even">
 <td>MarketOutputRate</td>
-<td>Price per unit of MarketOutput sold through arrangement k for vintage cy, in currency x (OR5, OE14). It is bounded by FAC3 and FAC8.</td>
+<td>Price per unit of MarketOutput sold through arrangement k for vintage cy, in currency x (OR7, OE14). It is bounded by FAC3 and FAC8.</td>
 <td>cy,y,t,t′,k,x</td>
 </tr>
 </tbody>
@@ -958,7 +995,7 @@ permalink: /documentation/
 </tr>
 <tr class="even">
 <td>DebtService</td>
-<td>Principal and interest falling due on the existing and new debt of technology t in year y. It excludes equity returns (FR5).</td>
+<td>Principal and interest falling due on the existing and new debt of technology t in year y. Equal to Debt summed over financiers plus DebtServiceExisting summed over the positions of its assets. It excludes equity returns (FR5).</td>
 <td>y,t</td>
 </tr>
 <tr class="odd">
@@ -979,43 +1016,118 @@ permalink: /documentation/
 </thead>
 <tbody>
 <tr class="odd">
-<td>Equity</td>
-<td>Return paid to financier c on its equity position in existing asset a. Equal to Volume × ReturnOnEquity, converted at ExchangeRate for year y, in each year of the EquityHoldingPeriod (EF2).</td>
+<td>DebtServiceExisting</td>
+<td>Debt service on the existing position of financier c in asset a in year y. Equal to EPP, Annuity or LumpSum according to RepaymentSchedule, and 0 for an equity position (EF2).</td>
 <td>y,a,c</td>
 </tr>
 <tr class="even">
-<td>EPP</td>
-<td>Debt service on an existing position repaid by equal principal payment. Principal is repaid in equal instalments from the end of PrincipalGrace to the end of LoanTenor, and interest is charged on the declining balance (EF3).</td>
+<td>EquityHoldingYear</td>
+<td>Equal to 1 in each year of the EquityHoldingPeriod of a position or tranche, from the commitment year, and 0 otherwise (EF3, NF3).</td>
+<td>y,a,c or cy,y,t,c</td>
+</tr>
+<tr class="odd">
+<td>LoanYear</td>
+<td>Equal to 1 in each year of the LoanTenor of a position, from the commitment year, and 0 otherwise (EF4).</td>
 <td>y,a,c</td>
+</tr>
+<tr class="even">
+<td>InterestYear</td>
+<td>Equal to 1 in each year in which interest is paid, from the end of InterestGrace to the end of LoanTenor, and 0 otherwise (EF5, NF4).</td>
+<td>y,a,c or cy,y,t,c</td>
+</tr>
+<tr class="odd">
+<td>RepaymentYear</td>
+<td>Equal to 1 in each year in which principal is repaid, from the end of PrincipalGrace to the end of LoanTenor, and 0 otherwise (EF6, NF5).</td>
+<td>y,a,c or cy,y,t,c</td>
+</tr>
+<tr class="even">
+<td>MaturityYear</td>
+<td>Equal to 1 in the last year of the LoanTenor of a position, and 0 otherwise (EF7).</td>
+<td>y,a,c</td>
+</tr>
+<tr class="odd">
+<td>Equity</td>
+<td>Return paid to financier c on its equity position in existing asset a. Equal to Volume × ReturnOnEquity, converted at ExchangeRate for year y, in each year of the EquityHoldingPeriod (EF8).</td>
+<td>y,a,c</td>
+</tr>
+<tr class="even">
+<td>CapitalisedVolume</td>
+<td>Balance of a debt position or tranche at the end of InterestGrace, in currency x. Equal to its Volume, or DebtVolume for new financing, compounded at InterestRate over the years of InterestGrace (EF9, NF9).</td>
+<td>a,c,x or cy,t,c,x</td>
+</tr>
+<tr class="odd">
+<td>EPP</td>
+<td>Debt service on an existing position repaid by equal principal payment. Principal is repaid in equal instalments from the end of PrincipalGrace to the end of LoanTenor, and interest is charged on the declining balance. It equals EPPPrincipal plus EPPInterest, summed over currencies and converted at ExchangeRate for year y (EF10).</td>
+<td>y,a,c</td>
+</tr>
+<tr class="even">
+<td>EPPPrincipal</td>
+<td>Principal component of EPP, in currency x. Equal to CapitalisedVolume divided by the number of repayment years, LoanTenor minus PrincipalGrace, in each RepaymentYear (EF11).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="odd">
+<td>EPPBalance</td>
+<td>Balance outstanding on an EPP position at the start of year y, in currency x. Equal to CapitalisedVolume minus the EPPPrincipal repaid in earlier years (EF12).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="even">
+<td>EPPInterest</td>
+<td>Interest component of EPP, in currency x. Equal to InterestRate × EPPBalance in each InterestYear (EF13).</td>
+<td>y,a,c,x</td>
 </tr>
 <tr class="odd">
 <td>Annuity</td>
-<td>Debt service on an existing position repaid as an annuity. Interest only is paid from the end of InterestGrace to the end of PrincipalGrace. After that a level payment, recalculated each year on the outstanding balance, is paid until the end of LoanTenor (EF4). Where InterestRate equals 0, the payment equals the outstanding balance divided by the number of years remaining to the end of LoanTenor.</td>
+<td>Debt service on an existing position repaid as an annuity. Interest only is paid from the end of InterestGrace to the end of PrincipalGrace. After that a level payment, recalculated each year on the outstanding balance, is paid until the end of LoanTenor. It equals AnnuityPrincipal plus AnnuityInterest, summed over currencies and converted at ExchangeRate for year y (EF14). Where InterestRate equals 0, the payment equals the outstanding balance divided by the number of years remaining to the end of LoanTenor.</td>
 <td>y,a,c</td>
 </tr>
 <tr class="even">
-<td>LumpSum</td>
-<td>Debt service on an existing position repaid as a lump sum. If PI equals 0, interest is paid annually and principal at maturity. If PI equals 1, principal and capitalised interest are paid at maturity (EF5).</td>
+<td>RemainingTenor</td>
+<td>Number of years from year y to the end of LoanTenor (EF15).</td>
 <td>y,a,c</td>
 </tr>
 <tr class="odd">
-<td>EPPInterest</td>
-<td>Interest component of EPP (NE6).</td>
-<td>y,a,c</td>
+<td>AnnuityFactor</td>
+<td>Level payment per unit of balance that repays the balance over RemainingTenor at InterestRate (EF16).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="even">
+<td>AnnuityPrincipal</td>
+<td>Principal component of Annuity, in currency x. Equal to AnnuityBalance × (AnnuityFactor minus InterestRate) in each RepaymentYear (EF17).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="odd">
+<td>AnnuityBalance</td>
+<td>Balance outstanding on an annuity position at the start of year y, in currency x. Equal to CapitalisedVolume minus the AnnuityPrincipal repaid in earlier years (EF18).</td>
+<td>y,a,c,x</td>
 </tr>
 <tr class="even">
 <td>AnnuityInterest</td>
-<td>Interest component of Annuity (NE8). Equal to 0 where InterestRate equals 0.</td>
-<td>y,a,c</td>
+<td>Interest component of Annuity, in currency x. Equal to InterestRate × AnnuityBalance in each InterestYear (EF19). Equal to 0 where InterestRate equals 0.</td>
+<td>y,a,c,x</td>
 </tr>
 <tr class="odd">
-<td>LumpSumInterest</td>
-<td>Interest component of LumpSum (NE7).</td>
+<td>LumpSum</td>
+<td>Debt service on an existing position repaid as a lump sum. If PI equals 0, interest is paid annually and principal at maturity. If PI equals 1, principal and capitalised interest are paid at maturity. It equals LumpSumPrincipal plus LumpSumInterest, summed over currencies and converted at ExchangeRate for year y (EF20).</td>
 <td>y,a,c</td>
 </tr>
 <tr class="even">
+<td>LumpSumPrincipal</td>
+<td>Principal component of LumpSum, in currency x. Equal to Volume in the MaturityYear (EF21).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="odd">
+<td>CapitalisedInterest</td>
+<td>Interest accumulated to maturity on a lump-sum position with PI equal to 1, in currency x. Equal to Volume compounded at InterestRate over LoanTenor, minus Volume (EF22).</td>
+<td>a,c,x</td>
+</tr>
+<tr class="even">
+<td>LumpSumInterest</td>
+<td>Interest component of LumpSum, in currency x. If PI equals 0, InterestRate × Volume in each LoanYear. If PI equals 1, CapitalisedInterest in the MaturityYear (EF23).</td>
+<td>y,a,c,x</td>
+</tr>
+<tr class="odd">
 <td>InterestExpensesExisting</td>
-<td>Interest on the existing debt positions of technology t in year y, taken from EPPInterest, AnnuityInterest or LumpSumInterest according to RepaymentSchedule (NE5).</td>
+<td>Interest on the existing debt positions of technology t in year y, taken from EPPInterest, AnnuityInterest or LumpSumInterest according to RepaymentSchedule, summed over currencies and converted at ExchangeRate for year y (NE5).</td>
 <td>y,t</td>
 </tr>
 </tbody>
@@ -1036,24 +1148,39 @@ permalink: /documentation/
 <td>cy,t</td>
 </tr>
 <tr class="even">
+<td>EquityVolume</td>
+<td>Equity of financier c in the tranche of technology t committed in year cy, in currency x. Equal to CAPEX × EquityFinancierShare × EquityCurrencyShare, divided by ExchangeRate for year cy (NF6).</td>
+<td>cy,t,c,x</td>
+</tr>
+<tr class="odd">
 <td>Equity</td>
-<td>Return paid to financier c on its equity in the new tranches of technology t. Each tranche pays its equity contribution × ReturnOnEquity in each year of its EquityHoldingPeriod. The equity contribution is CAPEX × EquityFinancierShare × EquityCurrencyShare (NF3).</td>
+<td>Return paid to financier c on its equity in the new tranches of technology t. Each tranche pays EquityVolume × ReturnOnEquity in each EquityHoldingYear, converted at ExchangeRate for year y (NF7).</td>
 <td>y,t,c</td>
+</tr>
+<tr class="even">
+<td>DebtVolume</td>
+<td>Debt of financier c in the tranche of technology t committed in year cy, in currency x. Equal to CAPEX × DebtFinancierShare × DebtCurrencyShare, divided by ExchangeRate for year cy (NF8). FinancingCeiling applies to the sum of EquityVolume and DebtVolume (FRC3, FRC4).</td>
+<td>cy,t,c,x</td>
 </tr>
 <tr class="odd">
 <td>Debt</td>
-<td>Debt service payable to financier c on the new tranches of technology t in year y. Equal to DebtPrincipal plus DebtInterest (NF4).</td>
+<td>Debt service payable to financier c on the new tranches of technology t in year y. Equal to DebtPrincipal plus DebtInterest (NF10).</td>
 <td>y,t,c</td>
 </tr>
 <tr class="even">
 <td>DebtPrincipal</td>
-<td>Principal repaid to financier c on the new tranches of technology t, in equal instalments from the end of PrincipalGrace to the end of LoanTenor. It includes interest capitalised during InterestGrace (NF5).</td>
-<td>y,t,c</td>
+<td>Principal repaid to financier c on the new tranches of technology t, in equal instalments from the end of PrincipalGrace to the end of LoanTenor. It includes interest capitalised during InterestGrace By vintage and currency it equals CapitalisedVolume divided by the number of repayment years in each RepaymentYear (NF12), and it is summed over vintages and currencies and converted at ExchangeRate for year y (NF11).</td>
+<td>y,t,c or cy,y,t,c,x</td>
 </tr>
 <tr class="odd">
+<td>DebtBalance</td>
+<td>Balance outstanding on the debt of a tranche at the start of year y, in currency x. Equal to CapitalisedVolume minus the DebtPrincipal repaid in earlier years (NF13).</td>
+<td>cy,y,t,c,x</td>
+</tr>
+<tr class="even">
 <td>DebtInterest</td>
-<td>Interest paid to financier c on the new tranches of technology t, charged on the declining balance (NF6).</td>
-<td>y,t,c</td>
+<td>Interest paid to financier c on the new tranches of technology t, charged on the declining balance By vintage and currency it equals InterestRate × DebtBalance in each InterestYear (NF15), and it is summed over vintages and currencies and converted at ExchangeRate for year y (NF14).</td>
+<td>y,t,c or cy,y,t,c,x</td>
 </tr>
 </tbody>
 </table></div>
@@ -1106,7 +1233,17 @@ permalink: /documentation/
 </tr>
 <tr class="even">
 <td>ContractedGrossRevenue</td>
-<td>Revenue of seller t from buyer t′ under contract k in year y from contracted output and contracted capacity, summed over vintages and currencies (OR3).</td>
+<td>Revenue of seller t from buyer t′ under contract k in year y from contracted output and contracted capacity. Equal to ContractedOutputRevenue plus ContractedCapacityRevenue (OR3).</td>
+<td>y,t,t′,k</td>
+</tr>
+<tr class="odd">
+<td>ContractedOutputRevenue</td>
+<td>Revenue of seller t from buyer t′ under contract k in year y from contracted output, at ContractedOutputRate, summed over vintages and currencies (OR4).</td>
+<td>y,t,t′,k</td>
+</tr>
+<tr class="even">
+<td>ContractedCapacityRevenue</td>
+<td>Revenue of seller t from buyer t′ under contract k in year y from contracted capacity, at ContractedCapacityRate, summed over vintages and currencies (OR5).</td>
 <td>y,t,t′,k</td>
 </tr>
 <tr class="odd">
@@ -1121,17 +1258,17 @@ permalink: /documentation/
 </tr>
 <tr class="odd">
 <td>UnderdeliveryPenalty</td>
-<td>Penalty paid by seller t on ContractedOutputShortfall under contract k in year y (OR4). It is received by buyer t′ (OE17).</td>
+<td>Penalty paid by seller t on ContractedOutputShortfall under contract k in year y (OR6). It is received by buyer t′ (OE18).</td>
 <td>y,t,t′,k</td>
 </tr>
 <tr class="even">
 <td>MarketGrossRevenue</td>
-<td>Revenue of seller t from merchant sales to buyer t′ through arrangement k in year y, summed over vintages and currencies (OR5). OBJ3 minimises the discounted sum of ContractedNetRevenue and MarketGrossRevenue.</td>
+<td>Revenue of seller t from merchant sales to buyer t′ through arrangement k in year y, summed over vintages and currencies (OR7). OBJ3 minimises the discounted sum of ContractedNetRevenue and MarketGrossRevenue.</td>
 <td>y,t,t′,k</td>
 </tr>
 <tr class="odd">
 <td>ForgoneOutputCompensation</td>
-<td>Compensation received by technology t in year y on ForgoneOutput (OR6).</td>
+<td>Compensation received by technology t in year y on ForgoneOutput (OR8).</td>
 <td>y,t</td>
 </tr>
 <tr class="even">
@@ -1242,53 +1379,63 @@ permalink: /documentation/
 <td>y,t</td>
 </tr>
 <tr class="odd">
+<td>ContractedOutputActivity</td>
+<td>Share of the ContractedOutput of seller t sold to buyer t′ in year y, summed over contracts and vintages. It divides ForgoneOutputCompensation between buyers (OE16).</td>
+<td>y,t,t′</td>
+</tr>
+<tr class="even">
 <td>ForgoneOutputProcurementCost</td>
-<td>Compensation paid by buyer t in year y on the ForgoneOutput of the technologies it buys from under contract. Each seller’s ForgoneOutputCompensation is divided between its buyers in proportion to the contracted output each buys (OE16).</td>
+<td>Compensation paid by buyer t in year y on the ForgoneOutput of the technologies it buys from under contract. Each seller’s ForgoneOutputCompensation is divided between its buyers in proportion to the contracted output each buys (OE17).</td>
 <td>y,t</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>UnderdeliveryPenaltyReceived</td>
-<td>Penalties received by buyer t in year y on ContractedOutputShortfall, summed over sellers and contracts (OE17).</td>
-<td>y,t</td>
-</tr>
-<tr class="odd">
-<td>OutputTax</td>
-<td>Tax on the ContractedNetRevenue plus MarketGrossRevenue of technology t in year y (OE18).</td>
+<td>Penalties received by buyer t in year y on ContractedOutputShortfall, summed over sellers and contracts (OE18).</td>
 <td>y,t</td>
 </tr>
 <tr class="even">
-<td>CarbonPenalty</td>
-<td>Tax on the ExcessEmissions of technology t in year y (OE19).</td>
+<td>OutputTax</td>
+<td>Tax on the ContractedNetRevenue plus MarketGrossRevenue of technology t in year y (OE19).</td>
 <td>y,t</td>
 </tr>
 <tr class="odd">
+<td>CarbonPenalty</td>
+<td>Tax on the ExcessEmissions of technology t in year y (OE20).</td>
+<td>y,t</td>
+</tr>
+<tr class="even">
 <td>NonOperatingExpenses</td>
 <td>Expenses of technology t in year y outside its operations. Equal to Liabilities plus CorporateTax (NE1).</td>
 <td>y,t</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Liabilities</td>
 <td>Non-operating liabilities of technology t in year y. Equal to the Liabilities parameter summed over currencies and converted at ExchangeRate for year y (NE2).</td>
 <td>y,t</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CorporateTax</td>
 <td>Corporate income tax of technology t in year y. Equal to CorporateTaxRate × TaxableProfit where TaxableProfit is positive, and zero otherwise. Losses are not carried forward (NE3).</td>
 <td>y,t</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>TaxableProfit</td>
 <td>Taxable profit of technology t in year y. Equal to Revenue minus OperatingExpenses, InterestExpensesExisting, Depreciation and DebtInterest (NE4).</td>
 <td>y,t</td>
 </tr>
+<tr class="even">
+<td>DepreciationRate</td>
+<td>Share of DepreciationBase written down in year y for vintage cy of technology t. Straight-line or sinking fund according to DepreciationMethod (NE6).</td>
+<td>cy,y,t</td>
+</tr>
 <tr class="odd">
 <td>Depreciation</td>
-<td>Depreciation charge of technology t in year y. The DepreciationBase of each vintage is written down over OperationalLife, straight-line or sinking fund according to DepreciationMethod, and charged only where OperationalStatus equals 1 (NE9).</td>
+<td>Depreciation charge of technology t in year y. The DepreciationBase of each vintage is written down over OperationalLife, at DepreciationRate, and charged only where OperationalStatus equals 1 (NE7).</td>
 <td>y,t</td>
 </tr>
 <tr class="even">
 <td>DepreciationBase</td>
-<td>Capital base of vintage cy of technology t. Equal to TotalCapitalCost converted at ExchangeRate for year cy, gross of grants, plus the Volume of existing positions with commitment year cy (NE10).</td>
+<td>Capital base of vintage cy of technology t. Equal to TotalCapitalCost converted at ExchangeRate for year cy, gross of grants, plus the Volume of existing positions with commitment year cy (NE8).</td>
 <td>cy,t</td>
 </tr>
 </tbody>

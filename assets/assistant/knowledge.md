@@ -85,7 +85,7 @@ For loans that already exist it is on the `ExistingFinancing` sheet, with one ro
 | A result looks wrong, too high, too low, expensive or unchanged | Troubleshooting results |
 | How to close or reduce a gap, options for a government, which options suit a technology or an owner | Closing a financing gap |
 | A warning, an error, "no solution", odd numbers | Messages the model prints, Troubleshooting |
-| An equation label such as NF5 or FAC7 | Equation guide |
+| An equation label such as NF11 or FAC7 | Equation guide |
 | A link, a website, FinTrack, FinCoRE, OSeMOSYS, where to get data | Links, related tools and data sources |
 | How power sectors are organised, regulated or financed, and how to set that up | Power sector structures and how to represent them in MINFin |
 | "Help me set up my model", "where do I start", presenting results | Guiding a new user |
@@ -604,7 +604,7 @@ Every input parameter, grouped as in the MINFin glossary. "Rows" says what each 
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
-| DiscountRate | Annual discount rate for the cashflows of technology t, in decimals. It discounts quantities to BaseYear (IN2, FR3, FR6, FA3, FG3, OBJ3) and sets the sinking-fund depreciation charge (NE9). | Other | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
+| DiscountRate | Annual discount rate for the cashflows of technology t, in decimals. It discounts quantities to BaseYear (IN2, FR3, FR6, FA3, FG3, OBJ3) and sets the sinking-fund depreciation charge (NE6). | Other | One row for each technology | decimal, so 8% is 0.08 | Enter the value | Leave blank. A value overrides Time independent for that year |
 | BaseYear | First year of the model horizon. Discounted quantities are expressed in values at BaseYear. | Other | One row | a year, such as 2026 | Enter the value | Leave blank. A value overrides Time independent for that year |
 
 **Discounting example.** A financing requirement of 16.55 in 2028, with BaseYear 2026 and DiscountRate 0.10, is divided by 1.10 squared. The discounted value is 13.68.
@@ -633,17 +633,17 @@ One row for each asset and financier. Volume and the two rates also have a row f
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
-| Volume | Value of debt or equity committed by financier c to existing asset a at drawdown, in currency x. It is the full commitment, not the balance outstanding at BaseYear (EF2–EF5). | ExistingFinancing | One row for each asset, financier and currency | currency | Enter the value | Leave blank |
-| cy | Commitment year of the existing financing position of financier c in asset a. Repayment and return periods are counted from this year (EF2–EF5). | ExistingFinancing | One row for each asset and financier | a year, such as 2026 | Enter the value | Leave blank |
-| RepaymentSchedule | Repayment profile of the existing financing position of financier c in asset a. It takes the value EPP, Annuity or LumpSum for a debt position and Equity for an equity position. Debt service is charged only for EPP, Annuity or LumpSum (EF1, FR5, NE5). Each position is either debt or equity. | ExistingFinancing | One row for each asset and financier | text: EPP, Annuity, LumpSum or Equity | Enter the value | Leave blank |
+| Volume | Value of debt or equity committed by financier c to existing asset a at drawdown, in currency x. It is the full commitment, not the balance outstanding at BaseYear (EF8–EF23). | ExistingFinancing | One row for each asset, financier and currency | currency | Enter the value | Leave blank |
+| cy | Commitment year of the existing financing position of financier c in asset a. Repayment and return periods are counted from this year (EF8–EF23). | ExistingFinancing | One row for each asset and financier | a year, such as 2026 | Enter the value | Leave blank |
+| RepaymentSchedule | Repayment profile of the existing financing position of financier c in asset a. It takes the value EPP, Annuity or LumpSum for a debt position and Equity for an equity position. Debt service is charged only for EPP, Annuity or LumpSum (EF2, NE5). Each position is either debt or equity. | ExistingFinancing | One row for each asset and financier | text: EPP, Annuity, LumpSum or Equity | Enter the value | Leave blank |
 | InterestRate | Annual interest rate on the debt of financier c in currency x, in decimals, read at the lookup year ỹ. | ExistingFinancing | One row for each asset, financier and currency | decimal, so 8% is 0.08 | Leave blank. Not read on this sheet | Fixed rate (FinMode 1): the column of the commitment year cy. Floating rate (FinMode 0): every year of the term |
-| ReturnOnEquity | Annual return on the equity of financier c in currency x, in decimals, read at the lookup year ỹ. It covers both the return on and the return of capital, so equity is not repaid separately (EF2, NF3). | ExistingFinancing | One row for each asset, financier and currency | decimal, so 8% is 0.08 | Leave blank. Not read on this sheet | Fixed rate (FinMode 1): the column of the commitment year cy. Floating rate (FinMode 0): every year of the term |
-| LoanTenor | Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF3, NF5). | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
+| ReturnOnEquity | Annual return on the equity of financier c in currency x, in decimals, read at the lookup year ỹ. It covers both the return on and the return of capital, so equity is not repaid separately (EF8, NF7). | ExistingFinancing | One row for each asset, financier and currency | decimal, so 8% is 0.08 | Leave blank. Not read on this sheet | Fixed rate (FinMode 1): the column of the commitment year cy. Floating rate (FinMode 0): every year of the term |
+| LoanTenor | Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF11, NF12). | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
 | PrincipalGrace | Number of years from the commitment year in which no principal is repaid. | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
 | InterestGrace | Number of years from the commitment year in which interest is added to the outstanding balance instead of being paid. Each grace year compounds at InterestRate read at ỹ for that year. | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
-| EquityHoldingPeriod | Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF2, NF3). | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
-| FinMode | Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF6, NF7). | ExistingFinancing | One row for each asset and financier | 0 or 1 | Enter the value | Leave blank |
-| PI | Binary parameter for lump-sum debt. Equal to 1 if interest is capitalised and repaid with principal at maturity, and 0 if interest is paid annually and principal alone is repaid at maturity (EF5, NE7). | ExistingFinancing | One row for each asset and financier | 0 or 1 | Enter the value | Leave blank |
+| EquityHoldingPeriod | Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF8, NF7). | ExistingFinancing | One row for each asset and financier | whole number of years | Enter the value | Leave blank |
+| FinMode | Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF24, NF16). | ExistingFinancing | One row for each asset and financier | 0 or 1 | Enter the value | Leave blank |
+| PI | Binary parameter for lump-sum debt. Equal to 1 if interest is capitalised and repaid with principal at maturity, and 0 if interest is paid annually and principal alone is repaid at maturity (EF20, EF23). | ExistingFinancing | One row for each asset and financier | 0 or 1 | Enter the value | Leave blank |
 | ExistingCapacity | Capacity of existing asset a, entered in the year it was built, in units of capacity (VS1). | ExistingFinancing | One row for each asset | units of capacity | Leave blank. Not used | The year the plant was built |
 
 ### Financing parameters for new build (NewFinancing sheet)
@@ -653,12 +653,12 @@ One row for each technology and financier. The two rates also have a row for eac
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
 | InterestRate | Annual interest rate on the debt of financier c in currency x, in decimals, read at the lookup year ỹ. | NewFinancing | One row for each technology, financier and currency | decimal, so 8% is 0.08 | The default rate for every build year | Fixed rate (FinMode 1): a build year whose tranche has its own rate. Floating rate (FinMode 0): each year the rate differs |
-| ReturnOnEquity | Annual return on the equity of financier c in currency x, in decimals, read at the lookup year ỹ. It covers both the return on and the return of capital, so equity is not repaid separately (EF2, NF3). | NewFinancing | One row for each technology, financier and currency | decimal, so 8% is 0.08 | The default rate for every build year | Fixed rate (FinMode 1): a build year whose tranche has its own rate. Floating rate (FinMode 0): each year the rate differs |
-| LoanTenor | Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF3, NF5). | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
+| ReturnOnEquity | Annual return on the equity of financier c in currency x, in decimals, read at the lookup year ỹ. It covers both the return on and the return of capital, so equity is not repaid separately (EF8, NF7). | NewFinancing | One row for each technology, financier and currency | decimal, so 8% is 0.08 | The default rate for every build year | Fixed rate (FinMode 1): a build year whose tranche has its own rate. Floating rate (FinMode 0): each year the rate differs |
+| LoanTenor | Loan term in years, counted from the commitment year. Principal is repaid in equal steps from the end of PrincipalGrace to the end of LoanTenor (EF11, NF12). | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
 | PrincipalGrace | Number of years from the commitment year in which no principal is repaid. | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
 | InterestGrace | Number of years from the commitment year in which interest is added to the outstanding balance instead of being paid. Each grace year compounds at InterestRate read at ỹ for that year. | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
-| EquityHoldingPeriod | Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF2, NF3). | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
-| FinMode | Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF6, NF7). | NewFinancing | One row for each technology and financier | 0 or 1 | The default for every build year | Only a build year whose tranche has a different value |
+| EquityHoldingPeriod | Number of years from the commitment year in which ReturnOnEquity is paid on an equity position (EF8, NF7). | NewFinancing | One row for each technology and financier | whole number of years | The default for every build year | Only a build year whose tranche has a different value |
+| FinMode | Binary parameter equal to 1 if a position has a fixed rate and 0 if it has a floating rate. A fixed rate is read at the commitment year and a floating rate in each year (EF24, NF16). | NewFinancing | One row for each technology and financier | 0 or 1 | The default for every build year | Only a build year whose tranche has a different value |
 
 **Interest grace example.** A loan of 70 at 6% with InterestGrace of 2 years pays no interest for two years. The balance grows to 70 × 1.06 × 1.06, which is 78.65. Repayments are then calculated on 78.65.
 
@@ -668,16 +668,16 @@ One row for each technology and financier. The two rates also have a row for eac
 
 | Parameter | Meaning | Sheet | Rows | Format | Time independent column | Year columns |
 | --- | --- | --- | --- | --- | --- | --- |
-| ContractedOutputActivityRatio | Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR3, OE16). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
-| ContractedOutput | Output of technology t delivered under contract, in units of activity (OR3, OE13). | ContractedNetRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
-| ContractedCapacityActivityRatio | Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR3, OE15). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
-| ContractedCapacity | Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR3, OE15). If no value is entered, VintageCapacity is used. | ContractedNetRevenue | One row for each contract | units of capacity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
-| ContractedOutputShortfall | Contracted output not delivered under contract k, in units of activity. UnderdeliveryPenaltyRate is charged on it (OR4). | ContractedNetRevenue | One row for each contract | units of activity | Leave blank. Not read | Every year it applies |
-| UnderdeliveryPenaltyRate | Penalty per unit of ContractedOutputShortfall, in currency x (OR4). | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
-| MarketOutputActivityRatio | Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR5). | MarketRevenue | One row for each contract | share between 0 and 1 | A value for every year, used where the year column is blank | A year whose value differs |
-| MarketOutput | Output of technology t sold on merchant terms, in units of activity (OR5, OE14). | MarketRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
-| ForgoneOutput | Output technology t was available to produce but was instructed not to produce, in units of activity (OR6). Compensation on it is paid by the technology’s contract buyers in proportion to the contracted output each buys (OE16). Where there is no contract buyer in the model, it is paid from outside the modelled sector. | NonOperatingRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
-| ForgoneOutputRate | Compensation per unit of ForgoneOutput, in currency x (OR6). | NonOperatingRevenue | One row for each technology and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
+| ContractedOutputActivityRatio | Share of the ContractedOutput of seller t sold to buyer t′ under contract k, by vintage cy, in decimals (OR4, OE16). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
+| ContractedOutput | Output of technology t delivered under contract, in units of activity (OR4, OE13). | ContractedNetRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
+| ContractedCapacityActivityRatio | Share of ContractedCapacity attributed to contract k, by vintage cy, in decimals (OR5, OE15). | ContractedNetRevenue | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
+| ContractedCapacity | Capacity contracted under contract k, in units of capacity. ContractedCapacityRate is paid on it in each year in which VintageCapacity is positive, whether or not output is delivered (OR5, OE15). If no value is entered, VintageCapacity is used. | ContractedNetRevenue | One row for each contract | units of capacity | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
+| ContractedOutputShortfall | Contracted output not delivered under contract k, in units of activity. UnderdeliveryPenaltyRate is charged on it (OR6). | ContractedNetRevenue | One row for each contract | units of activity | Leave blank. Not read | Every year it applies |
+| UnderdeliveryPenaltyRate | Penalty per unit of ContractedOutputShortfall, in currency x (OR6). | ContractedNetRevenue | One row for each contract and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
+| MarketOutputActivityRatio | Share of the MarketOutput of seller t sold to buyer t′ through arrangement k, by vintage cy, in decimals (OR7). | MarketRevenue | One row for each contract | share between 0 and 1 | A value for every year, used where the year column is blank | A year whose value differs |
+| MarketOutput | Output of technology t sold on merchant terms, in units of activity (OR7, OE14). | MarketRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
+| ForgoneOutput | Output technology t was available to produce but was instructed not to produce, in units of activity (OR8). Compensation on it is paid by the technology’s contract buyers in proportion to the contracted output each buys (OE17). Where there is no contract buyer in the model, it is paid from outside the modelled sector. | NonOperatingRevenue | One row for each technology | units of activity | Leave blank. Not read | Every year it applies |
+| ForgoneOutputRate | Compensation per unit of ForgoneOutput, in currency x (OR8). | NonOperatingRevenue | One row for each technology and currency | currency per unit of activity | Leave blank. Not read | Every year it applies |
 | Receivables | Non-operating receipts of technology t from counterparties outside the modelled sector, such as recoveries and arrears settlements, in currency x (NR2). | NonOperatingRevenue | One row for each technology and currency | currency | Leave blank. Not read | Every year it applies |
 | CapacitySubsidyRate | Subsidy per unit of Capacity, in currency x (NR3). | NonOperatingRevenue | One row for each technology and currency | currency per unit of capacity | Leave blank. Not read | Every year it applies |
 | Capacity | Installed capacity of technology t, in units of capacity. It equals the sum of VintageCapacity over all vintages (VS2, NR3, OE10). | NonOperatingRevenue | One row for each technology | units of capacity | Leave blank. Not read | Every year it applies |
@@ -700,16 +700,16 @@ One row for each technology and financier. The two rates also have a row for eac
 | CapacityTaxRate | Tax per unit of Capacity, in currency x (OE10). | Expenses | One row for each technology and currency | currency per unit of capacity | Leave blank. Not read | Every year it applies |
 | ContractedInputActivityRatio | Share of the ContractedOutput of seller t′ bought by buyer t under contract k, by vintage cy, in decimals. It equals the ContractedOutputActivityRatio of the same contract (OE13). | Expenses | One row for each contract | share between 0 and 1 | Vintage contract: the default for every plant. Normal contract: a value for every year, used where the year column is blank | Normal contract: a year whose value differs. Vintage contract: the build-year column of the plants it applies to |
 | MarketInputActivityRatio | Share of the MarketOutput of seller t′ bought by buyer t through arrangement k, by vintage cy, in decimals (OE14). | Expenses | One row for each contract | share between 0 and 1 | A value for every year, used where the year column is blank | A year whose value differs |
-| OutputTaxRate | Ad valorem tax rate on ContractedNetRevenue plus MarketGrossRevenue, in decimals (OE18). | Expenses | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
-| ExcessEmissions | Emissions of technology t above its free allocation, in units of emissions. CarbonTaxRate is charged on it (OE19). | Expenses | One row for each technology | units of emissions | Leave blank. Not read | Every year it applies |
-| CarbonTaxRate | Tax per unit of ExcessEmissions, in currency x (OE19). | Expenses | One row for each technology and currency | currency per unit of emissions | Leave blank. Not read | Every year it applies |
+| OutputTaxRate | Ad valorem tax rate on ContractedNetRevenue plus MarketGrossRevenue, in decimals (OE19). | Expenses | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
+| ExcessEmissions | Emissions of technology t above its free allocation, in units of emissions. CarbonTaxRate is charged on it (OE20). | Expenses | One row for each technology | units of emissions | Leave blank. Not read | Every year it applies |
+| CarbonTaxRate | Tax per unit of ExcessEmissions, in currency x (OE20). | Expenses | One row for each technology and currency | currency per unit of emissions | Leave blank. Not read | Every year it applies |
 | Liabilities | Non-operating liabilities of technology t to counterparties outside the modelled sector, such as provisions and settlements, in currency x (NE2). | Expenses | One row for each technology and currency | currency | Leave blank. Not read | Every year it applies |
 | CorporateTaxRate | Corporate income tax rate applied to TaxableProfit where TaxableProfit is positive, in decimals (NE3). | Expenses | One row for each technology | decimal, so 8% is 0.08 | Leave blank. Not read | Every year it applies |
-| DepreciationMethod | Depreciation method of technology t. Equal to 1 for straight-line and 2 for sinking fund (NE9). | Expenses | One row for each technology | 1 or 2 | Enter the value | Leave blank. A value overrides Time independent for that year |
-| OperationalLife | Number of years in which a vintage operates and its DepreciationBase is written down (VS1, NE9). It is entered by technology, or by asset for an existing asset. | Expenses | One row for each technology | whole number of years | Enter the value | Leave blank. A value overrides Time independent for that year |
+| DepreciationMethod | Depreciation method of technology t. Equal to 1 for straight-line and 2 for sinking fund (NE6). | Expenses | One row for each technology | 1 or 2 | Enter the value | Leave blank. A value overrides Time independent for that year |
+| OperationalLife | Number of years in which a vintage operates and its DepreciationBase is written down (VS1, NE6, NE7). It is entered by technology, or by asset for an existing asset. | Expenses | One row for each technology | whole number of years | Enter the value | Leave blank. A value overrides Time independent for that year |
 | ExistingCapacity | Capacity of existing asset a, entered in the year it was built, in units of capacity (VS1). | ExistingFinancing | One row for each asset | units of capacity | Leave blank. Not used | The year the plant was built |
 | NewCapacity | Capacity added by technology t in commitment year cy, in units of capacity (VS1). | InvestmentNeed | One row for each technology | units of capacity | Leave blank. Not read | The year the capital is committed |
-| OperationalStatus | Binary parameter equal to 1 if technology t operates in year y, and 0 otherwise. Depreciation is charged only when it equals 1 (NE9). | Expenses | One row for each technology | 0 or 1 | Leave blank. Not read | Every year it applies |
+| OperationalStatus | Binary parameter equal to 1 if technology t operates in year y, and 0 otherwise. Depreciation is charged only when it equals 1 (NE7). | Expenses | One row for each technology | 0 or 1 | Leave blank. Not read | Every year it applies |
 
 **Fuel cost example.** VariableCost is 40 and FuelVATRate is 0.16, so FuelVAT is 6.4. InputUse is 500 and ExciseDutyRate is 0.01, so ExciseDuty is 5. Total variable cost is 40 + 6.4 + 5, which is 51.4.
 
@@ -1023,6 +1023,28 @@ Use this list to match a loosely worded question to the exact MINFin name. Input
 | taxable profit | TaxableProfit | result |
 | depreciation | Depreciation | result |
 | depreciation base | DepreciationBase | result |
+| debt service existing | DebtServiceExisting | result |
+| equity holding year | EquityHoldingYear | result |
+| loan year | LoanYear | result |
+| interest year | InterestYear | result |
+| repayment year | RepaymentYear | result |
+| maturity year | MaturityYear | result |
+| capitalised volume | CapitalisedVolume | result |
+| epp principal | EPPPrincipal | result |
+| epp balance | EPPBalance | result |
+| remaining tenor | RemainingTenor | result |
+| annuity factor | AnnuityFactor | result |
+| annuity principal | AnnuityPrincipal | result |
+| annuity balance | AnnuityBalance | result |
+| lump sum principal | LumpSumPrincipal | result |
+| capitalised interest | CapitalisedInterest | result |
+| equity volume | EquityVolume | result |
+| debt volume | DebtVolume | result |
+| debt balance | DebtBalance | result |
+| contracted output revenue | ContractedOutputRevenue | result |
+| contracted capacity revenue | ContractedCapacityRevenue | result |
+| contracted output activity | ContractedOutputActivity | result |
+| depreciation rate | DepreciationRate | result |
 
 ## Existing plants and vintage contracts
 
@@ -1581,16 +1603,16 @@ Every equation in MINFin has a label. The letters say which part of the model it
 | OBJ1 to OBJ3 | Objectives | What MINFin minimises, in order |
 | IN1 to IN7 | Investment needs | Capital cost with duties, VAT and subsidies |
 | FR1 to FR6 | Financing requirement | Payments due to financiers, the coverage ratio, debt service and the terminal value |
-| EF1 to EF6 | Existing financing | Payments on loans and equity already in place |
-| NF1 to NF7 | New financing | CAPEX, and equity returns, principal and interest on new build |
+| EF1 to EF24 | Existing financing | Payments on loans and equity already in place |
+| NF1 to NF16 | New financing | CAPEX, and equity returns, principal and interest on new build |
 | FA1 to FA3 | Funding availability | Revenue minus expenses |
 | RV1 | Revenue | Operating plus non-operating revenue |
-| OR1 to OR6 | Operating revenue | Contracted revenue, penalties, market revenue, forgone output compensation |
+| OR1 to OR8 | Operating revenue | Contracted revenue, penalties, market revenue, forgone output compensation |
 | VS1, VS2 | Vintages | Capacity of each vintage and its share of the technology |
 | NR1 to NR5 | Non-operating revenue | Receivables, subsidies, carbon credits |
 | EX1 | Expenses | Operating plus non-operating expenses |
-| OE1 to OE19 | Operating expenses | Fuel, fixed costs, procurement, output tax, carbon penalty |
-| NE1 to NE10 | Non-operating expenses | Liabilities, corporate tax, taxable profit, interest, depreciation |
+| OE1 to OE20 | Operating expenses | Fuel, fixed costs, procurement, output tax, carbon penalty |
+| NE1 to NE8 | Non-operating expenses | Liabilities, corporate tax, taxable profit, interest, depreciation |
 | FG1 to FG3 | Financing gap | The gap by group, by technology, and discounted |
 | FRC1 to FRC13 | Financing requirement constraints | Limits on the gap, coverage, ceilings, shares and gearing |
 | FAC1 to FAC8 | Funding availability constraints | Limits on rates, grants and yearly rate changes |
@@ -1658,12 +1680,12 @@ Ceilings apply to each commitment year separately. They do not add up across yea
 
 | Symbol | Description |
 | --- | --- |
-| ỹ | Lookup year for InterestRate and ReturnOnEquity. Equal to the commitment year when FinMode is 1 (fixed rate) and to the current year when FinMode is 0 (floating rate) (EF6, NF7). |
+| ỹ | Lookup year for InterestRate and ReturnOnEquity. Equal to the commitment year when FinMode is 1 (fixed rate) and to the current year when FinMode is 0 (floating rate) (EF24, NF16). |
 | CYt | Commitment years of technology t, the years in which CapitalCost is non-zero. |
 | T(g) | Technologies in group g. |
 | πT(t) | Existing assets of technology t. |
 | ResetYearscy,t,t′,k | Years in which the term of vintage contract k ends for vintage cy and its rates are set again under FAC1V and FAC2V. Equal to cy + n × ContractLength for n = 1, 2, … while the vintage operates. |
-| δcondition | Equal to 1 if the condition holds and 0 otherwise. |
+| δ[condition] | Equal to 1 if the condition holds and 0 otherwise. |
 
 ## Variable reference
 
@@ -1678,9 +1700,9 @@ Everything MINFin calculates. The decision variables are the ones MINFin chooses
 | EquityCurrencyShare | Share of the equity of financier c in the tranche of technology t committed in year cy denominated in currency x, in decimals. It sums to 1 across currencies (FRC8). | cy,t,c,x |
 | DebtCurrencyShare | Share of the debt of financier c in the tranche of technology t committed in year cy denominated in currency x, in decimals. It sums to 1 across currencies (FRC7). | cy,t,c,x |
 | Grants | Grant from financier c to the tranche of technology t committed in year cy, in currency x. It is deducted from TotalCapitalCost to give CAPEX (NF2) and is bounded as a share of InvestmentNeeds (FAC4). | cy,t,c,x |
-| ContractedOutputRate | Price per unit of contracted output under contract k for vintage cy, in currency x (OR3, OE13). It is bounded by FAC1 or FAC1V and, for vintage contracts, by FAC7. | cy,y,t,t′,k,x |
-| ContractedCapacityRate | Price per unit of ContractedCapacity under contract k for vintage cy, in currency x (OR3, OE15). It is bounded by FAC2 or FAC2V and, for vintage contracts, by FAC7. | cy,y,t,t′,k,x |
-| MarketOutputRate | Price per unit of MarketOutput sold through arrangement k for vintage cy, in currency x (OR5, OE14). It is bounded by FAC3 and FAC8. | cy,y,t,t′,k,x |
+| ContractedOutputRate | Price per unit of contracted output under contract k for vintage cy, in currency x (OR4, OE13). It is bounded by FAC1 or FAC1V and, for vintage contracts, by FAC7. | cy,y,t,t′,k,x |
+| ContractedCapacityRate | Price per unit of ContractedCapacity under contract k for vintage cy, in currency x (OR5, OE15). It is bounded by FAC2 or FAC2V and, for vintage contracts, by FAC7. | cy,y,t,t′,k,x |
+| MarketOutputRate | Price per unit of MarketOutput sold through arrangement k for vintage cy, in currency x (OR7, OE14). It is bounded by FAC3 and FAC8. | cy,y,t,t′,k,x |
 
 ### Financing gap
 
@@ -1710,31 +1732,53 @@ Everything MINFin calculates. The decision variables are the ones MINFin chooses
 | FinancingRequirementNewInfrastructure | Debt service and equity returns falling due on the new financing of technology t (NF1). | y,t |
 | DiscountedFinancingRequirement | Financing requirement of technology t in year y, discounted to BaseYear at DiscountRate. In the last model year it includes TerminalFinancingRequirement (FR3). OBJ1 minimises its sum over technologies and years. | y,t |
 | DebtServiceCoverageRatio | Debt service coverage ratio of technology t in year y. Equal to FundingAvailability divided by DebtService, and defined only where DebtService is positive (FR4). | y,t |
-| DebtService | Principal and interest falling due on the existing and new debt of technology t in year y. It excludes equity returns (FR5). | y,t |
+| DebtService | Principal and interest falling due on the existing and new debt of technology t in year y. Equal to Debt summed over financiers plus DebtServiceExisting summed over the positions of its assets. It excludes equity returns (FR5). | y,t |
 | TerminalFinancingRequirement | Present value at BaseYear of the debt service and equity returns on the new financing of technology t that fall due after the last model year (FR6). Rates and exchange rates after the horizon are held at their last-year values. | t |
 
 ### Existing financing
 
 | Name | Description | Index |
 | --- | --- | --- |
-| Equity | Return paid to financier c on its equity position in existing asset a. Equal to Volume × ReturnOnEquity, converted at ExchangeRate for year y, in each year of the EquityHoldingPeriod (EF2). | y,a,c |
-| EPP | Debt service on an existing position repaid by equal principal payment. Principal is repaid in equal instalments from the end of PrincipalGrace to the end of LoanTenor, and interest is charged on the declining balance (EF3). | y,a,c |
-| Annuity | Debt service on an existing position repaid as an annuity. Interest only is paid from the end of InterestGrace to the end of PrincipalGrace. After that a level payment, recalculated each year on the outstanding balance, is paid until the end of LoanTenor (EF4). Where InterestRate equals 0, the payment equals the outstanding balance divided by the number of years remaining to the end of LoanTenor. | y,a,c |
-| LumpSum | Debt service on an existing position repaid as a lump sum. If PI equals 0, interest is paid annually and principal at maturity. If PI equals 1, principal and capitalised interest are paid at maturity (EF5). | y,a,c |
-| EPPInterest | Interest component of EPP (NE6). | y,a,c |
-| AnnuityInterest | Interest component of Annuity (NE8). Equal to 0 where InterestRate equals 0. | y,a,c |
-| LumpSumInterest | Interest component of LumpSum (NE7). | y,a,c |
-| InterestExpensesExisting | Interest on the existing debt positions of technology t in year y, taken from EPPInterest, AnnuityInterest or LumpSumInterest according to RepaymentSchedule (NE5). | y,t |
+| DebtServiceExisting | Debt service on the existing position of financier c in asset a in year y. Equal to EPP, Annuity or LumpSum according to RepaymentSchedule, and 0 for an equity position (EF2). | y,a,c |
+| EquityHoldingYear | Equal to 1 in each year of the EquityHoldingPeriod of a position or tranche, from the commitment year, and 0 otherwise (EF3, NF3). | y,a,c or cy,y,t,c |
+| LoanYear | Equal to 1 in each year of the LoanTenor of a position, from the commitment year, and 0 otherwise (EF4). | y,a,c |
+| InterestYear | Equal to 1 in each year in which interest is paid, from the end of InterestGrace to the end of LoanTenor, and 0 otherwise (EF5, NF4). | y,a,c or cy,y,t,c |
+| RepaymentYear | Equal to 1 in each year in which principal is repaid, from the end of PrincipalGrace to the end of LoanTenor, and 0 otherwise (EF6, NF5). | y,a,c or cy,y,t,c |
+| MaturityYear | Equal to 1 in the last year of the LoanTenor of a position, and 0 otherwise (EF7). | y,a,c |
+| Equity | Return paid to financier c on its equity position in existing asset a. Equal to Volume × ReturnOnEquity, converted at ExchangeRate for year y, in each year of the EquityHoldingPeriod (EF8). | y,a,c |
+| CapitalisedVolume | Balance of a debt position or tranche at the end of InterestGrace, in currency x. Equal to its Volume, or DebtVolume for new financing, compounded at InterestRate over the years of InterestGrace (EF9, NF9). | a,c,x or cy,t,c,x |
+| EPP | Debt service on an existing position repaid by equal principal payment. Principal is repaid in equal instalments from the end of PrincipalGrace to the end of LoanTenor, and interest is charged on the declining balance. It equals EPPPrincipal plus EPPInterest, summed over currencies and converted at ExchangeRate for year y (EF10). | y,a,c |
+| EPPPrincipal | Principal component of EPP, in currency x. Equal to CapitalisedVolume divided by the number of repayment years, LoanTenor minus PrincipalGrace, in each RepaymentYear (EF11). | y,a,c,x |
+| EPPBalance | Balance outstanding on an EPP position at the start of year y, in currency x. Equal to CapitalisedVolume minus the EPPPrincipal repaid in earlier years (EF12). | y,a,c,x |
+| EPPInterest | Interest component of EPP, in currency x. Equal to InterestRate × EPPBalance in each InterestYear (EF13). | y,a,c,x |
+| Annuity | Debt service on an existing position repaid as an annuity. Interest only is paid from the end of InterestGrace to the end of PrincipalGrace. After that a level payment, recalculated each year on the outstanding balance, is paid until the end of LoanTenor. It equals AnnuityPrincipal plus AnnuityInterest, summed over currencies and converted at ExchangeRate for year y (EF14). Where InterestRate equals 0, the payment equals the outstanding balance divided by the number of years remaining to the end of LoanTenor. | y,a,c |
+| RemainingTenor | Number of years from year y to the end of LoanTenor (EF15). | y,a,c |
+| AnnuityFactor | Level payment per unit of balance that repays the balance over RemainingTenor at InterestRate (EF16). | y,a,c,x |
+| AnnuityPrincipal | Principal component of Annuity, in currency x. Equal to AnnuityBalance × (AnnuityFactor minus InterestRate) in each RepaymentYear (EF17). | y,a,c,x |
+| AnnuityBalance | Balance outstanding on an annuity position at the start of year y, in currency x. Equal to CapitalisedVolume minus the AnnuityPrincipal repaid in earlier years (EF18). | y,a,c,x |
+| AnnuityInterest | Interest component of Annuity, in currency x. Equal to InterestRate × AnnuityBalance in each InterestYear (EF19). Equal to 0 where InterestRate equals 0. | y,a,c,x |
+| LumpSum | Debt service on an existing position repaid as a lump sum. If PI equals 0, interest is paid annually and principal at maturity. If PI equals 1, principal and capitalised interest are paid at maturity. It equals LumpSumPrincipal plus LumpSumInterest, summed over currencies and converted at ExchangeRate for year y (EF20). | y,a,c |
+| LumpSumPrincipal | Principal component of LumpSum, in currency x. Equal to Volume in the MaturityYear (EF21). | y,a,c,x |
+| CapitalisedInterest | Interest accumulated to maturity on a lump-sum position with PI equal to 1, in currency x. Equal to Volume compounded at InterestRate over LoanTenor, minus Volume (EF22). | a,c,x |
+| LumpSumInterest | Interest component of LumpSum, in currency x. If PI equals 0, InterestRate × Volume in each LoanYear. If PI equals 1, CapitalisedInterest in the MaturityYear (EF23). | y,a,c,x |
+| InterestExpensesExisting | Interest on the existing debt positions of technology t in year y, taken from EPPInterest, AnnuityInterest or LumpSumInterest according to RepaymentSchedule, summed over currencies and converted at ExchangeRate for year y (NE5). | y,t |
+
+The results workbook reports Equity, EPP, Annuity, LumpSum, EPPInterest, AnnuityInterest and LumpSumInterest for each position, in the reporting currency, and InterestExpensesExisting for each technology. The other names in this table are steps in the equations and are not written to the results workbook.
 
 ### New financing
 
 | Name | Description | Index |
 | --- | --- | --- |
 | CAPEX | Capital expenditure on the tranche of technology t committed in year cy, net of grants. Equal to TotalCapitalCost minus Grants, summed over currencies and converted at ExchangeRate for year cy (NF2). | cy,t |
-| Equity | Return paid to financier c on its equity in the new tranches of technology t. Each tranche pays its equity contribution × ReturnOnEquity in each year of its EquityHoldingPeriod. The equity contribution is CAPEX × EquityFinancierShare × EquityCurrencyShare (NF3). | y,t,c |
-| Debt | Debt service payable to financier c on the new tranches of technology t in year y. Equal to DebtPrincipal plus DebtInterest (NF4). | y,t,c |
-| DebtPrincipal | Principal repaid to financier c on the new tranches of technology t, in equal instalments from the end of PrincipalGrace to the end of LoanTenor. It includes interest capitalised during InterestGrace (NF5). | y,t,c |
-| DebtInterest | Interest paid to financier c on the new tranches of technology t, charged on the declining balance (NF6). | y,t,c |
+| EquityVolume | Equity of financier c in the tranche of technology t committed in year cy, in currency x. Equal to CAPEX × EquityFinancierShare × EquityCurrencyShare, divided by ExchangeRate for year cy (NF6). | cy,t,c,x |
+| Equity | Return paid to financier c on its equity in the new tranches of technology t. Each tranche pays EquityVolume × ReturnOnEquity in each EquityHoldingYear, converted at ExchangeRate for year y (NF7). | y,t,c |
+| DebtVolume | Debt of financier c in the tranche of technology t committed in year cy, in currency x. Equal to CAPEX × DebtFinancierShare × DebtCurrencyShare, divided by ExchangeRate for year cy (NF8). FinancingCeiling applies to the sum of EquityVolume and DebtVolume (FRC3, FRC4). | cy,t,c,x |
+| Debt | Debt service payable to financier c on the new tranches of technology t in year y. Equal to DebtPrincipal plus DebtInterest (NF10). | y,t,c |
+| DebtPrincipal | Principal repaid to financier c on the new tranches of technology t, in equal instalments from the end of PrincipalGrace to the end of LoanTenor. It includes interest capitalised during InterestGrace By vintage and currency it equals CapitalisedVolume divided by the number of repayment years in each RepaymentYear (NF12), and it is summed over vintages and currencies and converted at ExchangeRate for year y (NF11). | y,t,c or cy,y,t,c,x |
+| DebtBalance | Balance outstanding on the debt of a tranche at the start of year y, in currency x. Equal to CapitalisedVolume minus the DebtPrincipal repaid in earlier years (NF13). | cy,y,t,c,x |
+| DebtInterest | Interest paid to financier c on the new tranches of technology t, charged on the declining balance By vintage and currency it equals InterestRate × DebtBalance in each InterestYear (NF15), and it is summed over vintages and currencies and converted at ExchangeRate for year y (NF14). | y,t,c or cy,y,t,c,x |
+
+The results workbook reports CAPEX, Equity, Debt, DebtPrincipal and DebtInterest. EquityVolume, DebtVolume and DebtBalance are steps in the equations and are not written to the results workbook.
 
 ### Funding availability
 
@@ -1750,17 +1794,21 @@ Everything MINFin calculates. The decision variables are the ones MINFin chooses
 | Revenue | Total revenue of technology t in year y. Equal to OperatingRevenue plus NonOperatingRevenue (RV1). | y,t |
 | OperatingRevenue | Revenue of technology t in year y from sales of output and capacity. Equal to ContractedNetRevenue plus MarketGrossRevenue, summed over buyers and contracts, plus ForgoneOutputCompensation (OR1). | y,t |
 | ContractedNetRevenue | Revenue of seller t from buyer t′ under contract k in year y, net of penalties. Equal to ContractedGrossRevenue minus UnderdeliveryPenalty (OR2). OBJ3 minimises the discounted sum of ContractedNetRevenue and MarketGrossRevenue. | y,t,t′,k |
-| ContractedGrossRevenue | Revenue of seller t from buyer t′ under contract k in year y from contracted output and contracted capacity, summed over vintages and currencies (OR3). | y,t,t′,k |
+| ContractedGrossRevenue | Revenue of seller t from buyer t′ under contract k in year y from contracted output and contracted capacity. Equal to ContractedOutputRevenue plus ContractedCapacityRevenue (OR3). | y,t,t′,k |
+| ContractedOutputRevenue | Revenue of seller t from buyer t′ under contract k in year y from contracted output, at ContractedOutputRate, summed over vintages and currencies (OR4). | y,t,t′,k |
+| ContractedCapacityRevenue | Revenue of seller t from buyer t′ under contract k in year y from contracted capacity, at ContractedCapacityRate, summed over vintages and currencies (OR5). | y,t,t′,k |
 | VintageCapacity | Capacity of vintage cy of technology t in year y, in units of capacity. It equals NewCapacity for new build and ExistingCapacity for an existing asset, from the build year to the end of OperationalLife (VS1). | cy,y,t |
 | VintageShare | Share of the capacity of technology t in year y held by vintage cy. Equal to VintageCapacity divided by Capacity where Capacity is positive, and 0 otherwise (VS2). It is used to divide ContractedOutput and MarketOutput between vintages. | cy,y,t |
-| UnderdeliveryPenalty | Penalty paid by seller t on ContractedOutputShortfall under contract k in year y (OR4). It is received by buyer t′ (OE17). | y,t,t′,k |
-| MarketGrossRevenue | Revenue of seller t from merchant sales to buyer t′ through arrangement k in year y, summed over vintages and currencies (OR5). OBJ3 minimises the discounted sum of ContractedNetRevenue and MarketGrossRevenue. | y,t,t′,k |
-| ForgoneOutputCompensation | Compensation received by technology t in year y on ForgoneOutput (OR6). | y,t |
+| UnderdeliveryPenalty | Penalty paid by seller t on ContractedOutputShortfall under contract k in year y (OR6). It is received by buyer t′ (OE18). | y,t,t′,k |
+| MarketGrossRevenue | Revenue of seller t from merchant sales to buyer t′ through arrangement k in year y, summed over vintages and currencies (OR7). OBJ3 minimises the discounted sum of ContractedNetRevenue and MarketGrossRevenue. | y,t,t′,k |
+| ForgoneOutputCompensation | Compensation received by technology t in year y on ForgoneOutput (OR8). | y,t |
 | NonOperatingRevenue | Revenue of technology t in year y from sources other than sales of output and capacity. Equal to Receivables plus CapacitySubsidy, OutputSubsidy and CarbonCredits (NR1). | y,t |
 | Receivables | Non-operating receipts of technology t in year y. Equal to the Receivables parameter summed over currencies and converted at ExchangeRate for year y (NR2). | y,t |
 | CapacitySubsidy | Subsidy received by technology t in year y on Capacity (NR3). | y,t |
 | OutputSubsidy | Subsidy received by technology t in year y on TotalOutput (NR4). | y,t |
 | CarbonCredits | Revenue of technology t in year y from EmissionsSavings at CarbonPrice (NR5). | y,t |
+
+ContractedOutputRevenue and ContractedCapacityRevenue are steps in the equations. The results workbook reports their sum, ContractedGrossRevenue.
 
 ### Expenses
 
@@ -1780,16 +1828,20 @@ Everything MINFin calculates. The decision variables are the ones MINFin chooses
 | ContractedOutputProcurementCost | Cost to buyer t in year y of output bought under contract, summed over sellers, contracts, vintages and currencies (OE13). | y,t |
 | MarketOutputProcurementCost | Cost to buyer t in year y of output bought on merchant terms, summed over sellers, arrangements, vintages and currencies (OE14). | y,t |
 | ContractedCapacityProcurementCost | Capacity charges paid by buyer t in year y under contract, summed over sellers, contracts, vintages and currencies (OE15). | y,t |
-| ForgoneOutputProcurementCost | Compensation paid by buyer t in year y on the ForgoneOutput of the technologies it buys from under contract. Each seller’s ForgoneOutputCompensation is divided between its buyers in proportion to the contracted output each buys (OE16). | y,t |
-| UnderdeliveryPenaltyReceived | Penalties received by buyer t in year y on ContractedOutputShortfall, summed over sellers and contracts (OE17). | y,t |
-| OutputTax | Tax on the ContractedNetRevenue plus MarketGrossRevenue of technology t in year y (OE18). | y,t |
-| CarbonPenalty | Tax on the ExcessEmissions of technology t in year y (OE19). | y,t |
+| ContractedOutputActivity | Share of the ContractedOutput of seller t sold to buyer t′ in year y, summed over contracts and vintages. It divides ForgoneOutputCompensation between buyers (OE16). | y,t,t′ |
+| ForgoneOutputProcurementCost | Compensation paid by buyer t in year y on the ForgoneOutput of the technologies it buys from under contract. Each seller’s ForgoneOutputCompensation is divided between its buyers in proportion to the contracted output each buys (OE17). | y,t |
+| UnderdeliveryPenaltyReceived | Penalties received by buyer t in year y on ContractedOutputShortfall, summed over sellers and contracts (OE18). | y,t |
+| OutputTax | Tax on the ContractedNetRevenue plus MarketGrossRevenue of technology t in year y (OE19). | y,t |
+| CarbonPenalty | Tax on the ExcessEmissions of technology t in year y (OE20). | y,t |
 | NonOperatingExpenses | Expenses of technology t in year y outside its operations. Equal to Liabilities plus CorporateTax (NE1). | y,t |
 | Liabilities | Non-operating liabilities of technology t in year y. Equal to the Liabilities parameter summed over currencies and converted at ExchangeRate for year y (NE2). | y,t |
 | CorporateTax | Corporate income tax of technology t in year y. Equal to CorporateTaxRate × TaxableProfit where TaxableProfit is positive, and zero otherwise. Losses are not carried forward (NE3). | y,t |
 | TaxableProfit | Taxable profit of technology t in year y. Equal to Revenue minus OperatingExpenses, InterestExpensesExisting, Depreciation and DebtInterest (NE4). | y,t |
-| Depreciation | Depreciation charge of technology t in year y. The DepreciationBase of each vintage is written down over OperationalLife, straight-line or sinking fund according to DepreciationMethod, and charged only where OperationalStatus equals 1 (NE9). | y,t |
-| DepreciationBase | Capital base of vintage cy of technology t. Equal to TotalCapitalCost converted at ExchangeRate for year cy, gross of grants, plus the Volume of existing positions with commitment year cy (NE10). | cy,t |
+| DepreciationRate | Share of DepreciationBase written down in year y for vintage cy of technology t. Straight-line or sinking fund according to DepreciationMethod (NE6). | cy,y,t |
+| Depreciation | Depreciation charge of technology t in year y. The DepreciationBase of each vintage is written down over OperationalLife, at DepreciationRate, and charged only where OperationalStatus equals 1 (NE7). | y,t |
+| DepreciationBase | Capital base of vintage cy of technology t. Equal to TotalCapitalCost converted at ExchangeRate for year cy, gross of grants, plus the Volume of existing positions with commitment year cy (NE8). | cy,t |
+
+ContractedOutputActivity and DepreciationRate are steps in the equations and are not written to the results workbook.
 
 ## Scenario recipes
 
@@ -2569,4 +2621,4 @@ MINFin sits in the middle of a chain. An energy system model says what to build.
 
 **Can MINFin run online, without installing anything?** Not at present. It runs on the user's own computer.
 
-**Where are the equations?** On the Documentation page of the MINFin website, with a searchable glossary and a Word download.
+**Where are the equations?** On the Documentation page of the MINFin website, with a searchable glossary and a PDF download.
