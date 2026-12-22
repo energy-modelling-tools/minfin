@@ -31,10 +31,11 @@ permalink: /about/
  <div class="col-md-12 animate-out mb-2">
  <!-- CMS:section id=about_what_does_it_do -->
  <p class="alt-lead text-gray text-justify-between col-md-15 mx-auto">
- MINFin is an Excel-based sector cashflow model that projects the costs of building an energy system, estimates the cost of financing 
- based on real-world terms (e.g., interest rates, loan terms), and calculates likely revenue streams. It identifies financing gaps and 
- allows users to test strategies to close them—whether through tariff reforms, cost reductions, increased concessional finance, or 
- blended finance instruments.
+ MINFin is an open-source cashflow and optimisation model, written in Python. It projects the costs of building an energy system, estimates the cost of financing 
+ based on real-world terms (e.g., interest rates, loan terms), and calculates likely revenue streams. It tests whether an investment plan can be 
+ financed and repaid, asset by asset, and measures the financing gap where it cannot. Within limits set by the user, it finds the mix of financiers, 
+ currencies and tariffs that meets the plan at least cost. Users can test strategies to close the gap, whether through tariff reforms, cost reductions, 
+ increased concessional finance, or blended finance instruments.
  </p>
  <!-- /CMS:section -->
  </div>
@@ -55,8 +56,8 @@ permalink: /about/
  <!-- CMS:section id=about_who_is_the_target_audience -->
  <p class="alt-lead text-gray text-justify-between col-md-15 mx-auto">
  MINFin is tailored for governments, public planners, analysts, development partners, and financial institutions engaged in energy 
- transition strategy—especially in LMICs where public finance plays a critical role. Its intuitive interface makes it usable by both 
- finance and energy ministries, enabling joint ownership of strategy.
+ transition strategy—especially in LMICs where public finance plays a critical role. All inputs sit in one Excel workbook, so finance and energy 
+ ministries can work from the same file, enabling joint ownership of strategy.
  </p>
  <!-- /CMS:section -->
  </div>
@@ -74,7 +75,7 @@ permalink: /about/
  <li>What are the potential ways to finance these projects?</li>
  <li>Will revenues from electricity tariffs be sufficient to cover the project costs?</li>
  <li>Is the projected cash flow viable for attracting investment?</li>
- <li>How could different IRP scenarios affect Zambia’s national budget and debt?</li>
+ <li>How could different planning scenarios affect the national budget and debt?</li>
  <li>What risks arise from factors like foreign exchange rates, and how can they be mitigated?</li>
  </ul>
  <!-- /CMS:section -->
@@ -84,8 +85,10 @@ permalink: /about/
  <div class="col-md-12 animate-out mb-2">
  <!-- CMS:section id=about_how_can_you_get_started -->
  <p class="alt-lead text-gray text-justify-between col-md-15 mx-auto">
- You can access the model on GitHub and follow the free online training course via OpenLearn. These resources include 
- step-by-step guides, templates, and real-world case studies to help users apply the model in their national context.
+ The Python code will be published on GitHub soon. The full equations and glossary are on the 
+ <a href="{{ '/documentation/' | relative_url }}">Documentation</a> page, and the 
+ <a href="{{ '/assistant/' | relative_url }}">MINFin Assistant</a> can answer questions on setup, inputs and scenarios. 
+ An online training course and Starter Data Kits are upcoming.
  </p>
  <!-- /CMS:section -->
  </div>
@@ -125,15 +128,15 @@ permalink: /about/
  <div class="icon-links-wrapper">
  <!-- GitHub Repository -->
  <div class="icon-link-item">
- <a href="https://github.com/MINFinModel/MINFin-Excel/tree/main?tab=readme-ov-file" target="_blank">
+ <a href="{{ '/minfin-python/' | relative_url }}">
  <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" width="80" height="80" alt="GitHub" />
- <h3 class="aboutpage-subtitle text-primary">GitHub Repository</h3>
+ <h3 class="aboutpage-subtitle text-primary">Python Code (coming soon)</h3>
  </a>
  </div>
 
  <!-- Model Documentation -->
  <div class="icon-link-item">
- <a href="https://www.open.edu/openlearncreate/course/view.php?id=14218" target="_blank">
+ <a href="{{ '/documentation/' | relative_url }}">
  <img src="/assets/img/Rtdicon.png" width="80" height="80" alt="ReadTheDocs icon" />
  <h3 class="aboutpage-subtitle text-primary">Model Documentation</h3>
  </a>

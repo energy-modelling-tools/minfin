@@ -18,7 +18,7 @@ forum_slug: "minfin"
 remote_theme: energy-modelling-tools/page-template@main
 
 # build settings
-exclude: ["script", "vendor", "bower.json", "Gemfile", "Gemfile.lock", "Rakefile", "readme.md", "package.json", "node_modules","*_tmp.html","*_tmp.*"]
+exclude: ["assistant-relay", "script", "vendor", "bower.json", "Gemfile", "Gemfile.lock", "Rakefile", "readme.md", "package.json", "node_modules","*_tmp.html","*_tmp.*"]
 markdown: kramdown
 theme: null
 

@@ -13,12 +13,12 @@ permalink: /learning_capacity/
 
  <!-- E-Learning Material -->
  <div class="mt-4 animate-in">
- <h3 class="alt-h3 mt-3">🎓 OpenLearn Course: <strong>Financial Modelling for Energy Transitions – MINFin, FinTrack and FinCoRE</strong></h3>
+ <h3 class="alt-h3 mt-3">🎓 Online Course (upcoming): <strong>Financial Modelling for Energy Transitions – MINFin, FinTrack and FinCoRE</strong></h3>
  <!-- CMS:section id=learning_capacity_openlearn_course_financial_modelling_for -->
  <p class="animate-in content-text-md text-justify">
- The <strong>Financial Modelling for Energy Transitions</strong> course provides participants with the foundational skills to evaluate the financial viability 
+ A free online course, <strong>Financial Modelling for Energy Transitions</strong>, is upcoming. It will provide participants with the foundational skills to evaluate the financial viability 
  of energy transition investments on the national level, particularly in low- and middle-income countries. 
- The course introduces <strong>MINFin (Model for Informed National Financing)</strong>, an Excel-based cashflow model designed to identify and assess climate finance gaps 
+ The course will introduce <strong>MINFin (Model for Informed National Financing)</strong>, a cashflow and optimisation model designed to identify and assess climate finance gaps 
  at the national level. Participants will also work with two complementary data visualisation tools:
  </p>
  <!-- /CMS:section -->
@@ -31,33 +31,9 @@ permalink: /learning_capacity/
  <!-- CMS:section id=learning_capacity_openlearn_course_financial_modelling_for_3 -->
  <p class="animate-in content-text-md text-justify">
  By the end of the course, participants will be equipped to apply these tools and principles to effectively address the financial needs of climate transitions. 
+ Registration details will be posted here.
  </p>
  <!-- /CMS:section -->
- <p class="animate-in">
- <a href="https://www.open.edu/openlearncreate/course/view.php?id=14218" target="_blank" class="btn btn-outline-primary sky-blue-accent">
- Access the Course →
- </a>
- </p>
- </div>
-
- <!-- User Interface / Download Link -->
- <div class="mt-5 animate-in">
- <h3 class="alt-h3 mt-3">💻 User Interface: <strong>MINFin-Excel</strong></h3>
- <!-- CMS:section id=learning_capacity_user_interface_minfin_excel -->
- <p class="animate-in content-text-md text-justify">
- <strong>MINFin</strong> features an intuitive Excel-based interface designed for accessibility across ministries, including non-specialist users. 
- By removing the need for advanced modelling software or programming skills, MINFin enables energy and finance ministries to collaborate directly 
- in assessing the financial viability of national energy transition plans. 
- The tool includes structured templates, guided workflows, and integrated analysis dashboards, making advanced financial modelling 
- a shared and transparent function within government. 
- When paired with the OpenLearn course, MINFin offers a robust, easy-to-use foundation for credible financial planning.
- </p>
- <!-- /CMS:section -->
- <p class="animate-in">
- <a href="https://github.com/MINFinModel/MINFin-Excel/tree/main?tab=readme-ov-file" target="_blank" class="btn btn-outline-primary sky-blue-accent">
- Download MINFin-Excel →
- </a>
- </p>
  </div>
 
  <!-- EMP Events -->
@@ -65,7 +41,7 @@ permalink: /learning_capacity/
  <h3 class="alt-h3 mt-3">🌍 EMP Events</h3>
  <!-- CMS:section id=learning_capacity_emp_events -->
  <p class="animate-in content-text-md text-justify">
-Applications are now open for our first ever financial modelling track covering MINFin at the Energy Modelling Platform – Global 2026 (EMP-G): Financial Modelling for Energy Transitions. The track will introduce tools such as MINFin to assess investment needs, financing constraints, and the affordability of energy transition pathways. Applications are open until 3 April 2026.  [Apply here](https://indico.ictp.it/event/11151?#)
+The first financial modelling track at the Energy Modelling Platform – Global (EMP-G), Financial Modelling for Energy Transitions, ran from 6 to 24 July 2026, with one week online and two weeks at ICTP in Trieste. Ten participants from seven countries (Botswana, Cameroon, Ghana, Kenya, Türkiye, Uganda and Zambia) built national financing models with MINFin, FinTrack and FinCoRE.
 
 For more information, see: <a href="https://climatecompatiblegrowth.com/ccg-launches-a-new-emp-global-track-on-financing-the-energy-transition/" target="_blank" class="text-blue text-decoration-none">here</a>
 
@@ -105,8 +81,8 @@ For more information, see: <a href="https://climatecompatiblegrowth.com/ccg-laun
  <h3 class="alt-h3 mt-3">📘 Upcoming Learning Opportunities</h3>
  <!-- CMS:section id=learning_capacity_upcoming_learning_opportunities -->
  <p class="animate-in content-text-md text-justify">
- A new Open University course on <strong>national-scale financial modelling for energy transitions</strong> will launch soon. 
- Stay tuned for updates and registration details here.
+ <strong>Starter Data Kits</strong> for MINFin are upcoming. Each kit will give users a ready-made national dataset to begin building a financing model from. 
+ The online course above is also upcoming. Stay tuned for updates and registration details here.
  </p>
  <!-- /CMS:section -->
  </div>
